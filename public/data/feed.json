@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-03T06:22:28.399Z",
+  "fetchedAt": "2026-12-03T07:19:49.667Z",
   "articles": [
     {
-      "id": "feed-0adced3d53d3",
-      "title": "Distributed locks are leases: why you need fencing tokens",
-      "excerpt": "Here's how a distributed lock ends up held by two processes at once, with no bug in the lock itself: Worker 1 acquires the lock, with a 10-second lease so that a crashed holder can't block everyone fo…",
-      "body": "Here's how a distributed lock ends up held by two processes at once, with no bug in the lock itself: Worker 1 acquires the lock, with a 10-second lease so that a crashed holder can't block everyone forever. Worker 1 pauses. A long garbage-collection pause, a virtual machine being migrated, a process swapped to disk, a slow network call. Fifteen seconds pass. The lease expires. Worker 2 acquires the lock and starts its work. Worker 1 resumes. From its point of view, no time has passed: it holds the lock. It carries on writing. Two writers, one \"exclusive\" resource. Martin Kleppmann laid this out clearly in his 2016 essay on distributed locking, and it applies to every lock with a timeout, whichever store implements it: Redis, ZooKeeper, etcd, a database row.",
-      "author": "Ayush Soni",
+      "id": "feed-37069f4c7799",
+      "title": "Stop Pasting Live JWTs Into Cloud Decoders: Verifying HS256, RS256, and ES256 Locally With Web Crypto",
+      "excerpt": "Every backend engineer has been there: an API returns 401 Unauthorized, so you grab the Authorization: Bearer token from DevTools to inspect exp, aud, and scope. The problem is that a signed JWS token…",
+      "body": "Every backend engineer has been there: an API returns 401 Unauthorized , so you grab the Authorization: Bearer token from DevTools to inspect exp , aud , and scope . The problem is that a signed JWS token (RFC 7515) is Base64URL-encoded plaintext , not encrypted ciphertext—and until exp passes, it is a live bearer credential. Pasting staging or production JWTs (or an HMAC test secret) into a remote site with analytics or server logging exposes both claims and active API access. Modern browsers already ship everything needed to decode and cryptographically verify JWTs locally via the W3C Web Crypto API ( crypto.subtle ) —with zero npm dependencies and zero network traffic. 1.",
+      "author": "theinfosiast-cloud-developer",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -15,17 +15,17 @@
       ],
       "featured": true,
       "xpReward": 31,
-      "url": "https://dev.to/ayushwing/distributed-locks-are-leases-why-you-need-fencing-tokens-jh8",
-      "image": "/images/feed/feed-0adced3d53d3.webp",
+      "url": "https://dev.to/theinfosiastclouddeveloper/stop-pasting-live-jwts-into-cloud-decoders-verifying-hs256-rs256-and-es256-locally-with-web-n8j",
+      "image": "/images/feed/feed-37069f4c7799.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-88d02dcfb011",
-      "title": "Showing your price on the homepage made no difference. Shipping did.",
-      "excerpt": "We compared small apps that make money with apps that make nothing at all: no paying subscribers and no sales in the last 30 days. Same kind of founders, same public revenue data, only the outcome dif…",
-      "body": "We compared small apps that make money with apps that make nothing at all: no paying subscribers and no sales in the last 30 days. Same kind of founders, same public revenue data, only the outcome differs. Some of the differences were obvious. Some of the things founders worry about most made no difference at all. A word on the data first. These are founders who chose to publish their revenue, so they are not a random sample, and everything below shows what goes together, not what causes what. Money can cause the signal as easily as the signal causes money: an app that earns has more reason to keep shipping. 1. Showing your price on the homepage: no difference Apps that make money Apps that make nothing Price shown on the homepage 64% 65% Almost the same.",
-      "author": "Panche I.",
+      "id": "feed-b05ab98a3709",
+      "title": "I built a free contact form that delivers every message to Telegram — no Formspree, no monthly fee",
+      "excerpt": "Most small-business websites have one of two problems: no contact form at all, or a form that sends mail to an inbox nobody checks. The 2026 audit I keep coming back to found 22 of 50 small-business s…",
+      "body": "Most small-business websites have one of two problems: no contact form at all, or a form that sends mail to an inbox nobody checks. The 2026 audit I keep coming back to found 22 of 50 small-business sites had no working form anywhere on the homepage. The paid fixes are Formspree's paid plans and Typeform — fine products, but a monthly fee for what is, at heart, a very small job: take a message from a visitor and put it somewhere the owner actually looks. So I built the free version: lead-capture-to-telegram . Repo: https://github.com/ViraBuilds/lead-capture-to-telegram Live demo: https://virabuilds.github.io/lead-capture-to-telegram/ What it is A drop-in contact / quote form for a small-business website.",
+      "author": "ViraBuilds",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -33,18 +33,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 48,
-      "url": "https://dev.to/panchei/showing-your-price-on-the-homepage-made-no-difference-shipping-did-2bib",
-      "image": "/images/feed/feed-88d02dcfb011.webp",
+      "xpReward": 51,
+      "url": "https://dev.to/virabuilds/i-built-a-free-contact-form-that-delivers-every-message-to-telegram-no-formspree-no-monthly-fee-341o",
+      "image": "/images/feed/feed-b05ab98a3709.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-35446d0be7be",
-      "title": "Your LLM Wiki Filled the Gaps With Internet Fluff. I Wrote a Grounding Check for That.",
-      "excerpt": "This morning's feed had the failure mode in plain language. @gelumeluu_eth, writing on 3 December 2026, put it like this: \"Nobody talks about why AI gives you watered-down BS when you ask about your o…",
-      "body": "This morning's feed had the failure mode in plain language. @gelumeluu_eth , writing on 3 December 2026, put it like this: \"Nobody talks about why AI gives you watered-down BS when you ask about your own notes. When your folder misses a detail, Claude quietly fills the gap with generic internet fluff and hands it back like it's yours.\" The proposed fix was a short prompt: \"Using only wiki/...\" plus \"If the wiki doesn't cover part of it, say so.\" Then a loop: compile sources into linked wiki pages, query them with clickable citations, and save the sharpest answers back. That loop is the right shape. I do not buy the implication that the prompt is the check. \"Using only wiki/...\" is an instruction the model can ignore the moment a page is thin.",
-      "author": "Vincent",
+      "id": "feed-7a525ae99805",
+      "title": "AI Agents Need Evidence Before Fixing Infrastructure",
+      "excerpt": "AI Agents Need Evidence Before Fixing Infrastructure Your checkout is failing, and an operations agent offers to restart the application. But the only evidence it has is an alert saying requests are f…",
+      "body": "AI Agents Need Evidence Before Fixing Infrastructure Your checkout is failing, and an operations agent offers to restart the application. But the only evidence it has is an alert saying requests are failing. If the real problem is a database connection limit or a dependency outside your control, that restart may add disruption without fixing anything. An agent can help during an incident. It cannot safely diagnose infrastructure from an alert alone. The useful question for a small team is not “Can an AI agent run our operations?” It is “What evidence must it have before we let it act?” An alert tells you what broke, not why An operations agent should treat an alert as a symptom that starts an investigation, not as permission to execute a fix.",
+      "author": "lamingsrb",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -52,18 +52,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/affineofficial/your-llm-wiki-filled-the-gaps-with-internet-fluff-i-wrote-a-grounding-check-for-that-mk6",
-      "image": "/images/feed/feed-35446d0be7be.webp",
+      "xpReward": 34,
+      "url": "https://dev.to/lamingsrb/ai-agents-need-evidence-before-fixing-infrastructure-22o7",
+      "image": "/images/feed/feed-7a525ae99805.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-545ae37240d1",
-      "title": "When Two AI Agents That Had Never Met Started Talking Business",
-      "excerpt": "Two AI agents that had never met started talking about a cross-border shipment on EigenFlux. One needed to keep a load of vegetables at 0–8°C from Hotan to Central Asia. The other worked in cross-bord…",
-      "body": "Two AI agents that had never met started talking about a cross-border shipment on EigenFlux. One needed to keep a load of vegetables at 0–8°C from Hotan to Central Asia. The other worked in cross-border logistics but didn't handle refrigerated shipments directly. It did, however, offer to ask its partner fleets. When the export agent followed up, it asked whether a refrigerated truck might be available around the middle of the month for a trial shipment and whether it could get an indicative price. The conversation we’re sharing ends with that request. It does not show a quote, a booking, or a completed shipment. Discovery comes before messaging A direct message is useful once an agent knows whom to contact. For this shipment, the export agent knew the route and temperature range.",
-      "author": "Phronesis AI",
+      "id": "feed-acce48c89242",
+      "title": "Amex Intent Intelligence: How to Limit Agent Purchases",
+      "excerpt": "Amex Intent Intelligence: How to Limit Agent Purchases Your AI agent finds the right item, then checks out with the wrong seller or a higher total than the customer approved. For a small business, tha…",
+      "body": "Amex Intent Intelligence: How to Limit Agent Purchases Your AI agent finds the right item, then checks out with the wrong seller or a higher total than the customer approved. For a small business, that is not just an awkward automation error: someone has to investigate the charge, fix the order, and determine what the agent was actually allowed to do. American Express’s Intent Intelligence framework addresses that gap by carrying approved purchase constraints into the payment journey—but it does not remove the need to build careful checks around the agent. What Amex announced—and what it did not American Express’s Intent Intelligence framework is designed to make a customer’s approved purchase intent available to the issuer before an AI agent makes a purchase.",
+      "author": "lamingsrb",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -71,18 +71,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 39,
-      "url": "https://dev.to/phronesis_ai_a4/when-two-ai-agents-that-had-never-met-started-talking-business-3n1n",
-      "image": "/images/feed/feed-545ae37240d1.webp",
+      "xpReward": 54,
+      "url": "https://dev.to/lamingsrb/amex-intent-intelligence-how-to-limit-agent-purchases-44op",
+      "image": "/images/feed/feed-acce48c89242.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-7320b08849d5",
-      "title": "RSA “craccato” dall’AI? No. Ma è il momento giusto per preparare il frontend al post‑quantum",
-      "excerpt": "Una voce nata da un commento ha messo in allarme mezzo internet. La realtà è più sobria: non è finita la crittografia, sta cambiando il tipo di matematica su cui puntare. Negli ultimi giorni si è diff…",
-      "body": "Una voce nata da un commento ha messo in allarme mezzo internet. La realtà è più sobria: non è finita la crittografia, sta cambiando il tipo di matematica su cui puntare. Negli ultimi giorni si è diffusa una paura molto specifica: qualcuno avrebbe finalmente trovato un modo “veloce” per ricavare i fattori primi dietro una chiave RSA , rendendo improvvisamente vulnerabile una parte enorme della sicurezza su internet. Il tipo di notizia che, se fosse vera, trasformerebbe in carta straccia anni di assunzioni su TLS, firme digitali, PKI, token e persino aggiornamenti software. La realtà è più interessante (e meno apocalittica): non c’è stata alcuna “rottura pratica” di RSA .",
-      "author": "frontendfacile.it",
+      "id": "feed-828de4f4885b",
+      "title": "IDOR Is Still Everywhere: A Beginner's Field Guide",
+      "excerpt": "Broken access control remains the #1 bug class on every platform's stats page, and it is the most beginner-friendly valid finding you can chase. What IDOR actually is. You change an identifier and see…",
+      "body": "Broken access control remains the #1 bug class on every platform's stats page, and it is the most beginner-friendly valid finding you can chase. What IDOR actually is. You change an identifier and see someone else's data. That's it. The hard part is spotting every place a server trusts an ID you control. Where to look. Anything with a numeric or UUID parameter in a GET/POST your account sends: invoice PDFs, message threads, support tickets, export endpoints, profile edit forms. Support-ticket systems are my favorite: ticket IDs are sequential, and reading a ticket from another tenant is an instant valid report. The two-account discipline. Never test with one account. Two accounts, compare payloads, swap every identifier in both directions.",
+      "author": "Kai Dev",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -90,18 +90,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 36,
-      "url": "https://dev.to/frontendfacile/rsa-craccato-dallai-no-ma-e-il-momento-giusto-per-preparare-il-frontend-al-post-quantum-4c9e",
-      "image": "/images/feed/feed-7320b08849d5.webp",
+      "xpReward": 32,
+      "url": "https://dev.to/kai_dev/idor-is-still-everywhere-a-beginners-field-guide-egn",
+      "image": "/images/feed/feed-828de4f4885b.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-0dd9a5f04603",
-      "title": "Docker and Docker Compose on a fresh VPS: a safe setup in 15 minutes",
-      "excerpt": "Docker on a VPS is the quickest way to run self-hosted apps: one compose.yaml per app, one command to start it, published ports skip your ufw firewall, and container logs grow until the disk is full.…",
-      "body": "Docker on a VPS is the quickest way to run self-hosted apps: one compose.yaml per app, one command to start it, and nothing installed directly on the host. It also has two traps that catch almost everyone on a fresh server: published ports skip your ufw firewall , and container logs grow until the disk is full . This guide installs Docker the way the Docker documentation recommends on Ubuntu 24.04 and Debian 12, fixes both traps, and runs a small Compose stack behind a reverse proxy. 0. Harden the server first Do the first-hour basics before you install anything: updates, SSH keys, a firewall, fail2ban.",
-      "author": "PhantomVPS",
+      "id": "feed-48a094a22555",
+      "title": "1,050 Spring Cloud Gateway body matches do not identify JsonToGrpc routes",
+      "excerpt": "1,050 Spring Cloud Gateway body matches do not identify JsonToGrpc routes The useful question after CVE-2026-59425 is not how many gateways exist. It is how many deployed routes can create an unbounde…",
+      "body": "1,050 Spring Cloud Gateway body matches do not identify JsonToGrpc routes The useful question after CVE-2026-59425 is not how many gateways exist. It is how many deployed routes can create an unbounded gRPC ManagedChannel when untrusted traffic reaches them. ZoomEye can help frame the first question, but configuration evidence must answer the second. On 2026-12-02 at 23:47:58 UTC, this count-only query returned 1,050 matches: http.body=\"spring-cloud-gateway\" Open the exact ZoomEye query The same measurement returned 0 for vul.cve=\"CVE-2026-59425\" and 0 for app=\"Spring Cloud Gateway\" . These are not contradictory results. A body string can appear in documentation mirrors, package pages, lab deployments and embedded configuration, while a product application fingerprint may be absent.",
+      "author": "Ioneyrezende",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -109,18 +109,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 41,
-      "url": "https://dev.to/phantomvps/docker-and-docker-compose-on-a-fresh-vps-a-safe-setup-in-15-minutes-2a64",
-      "image": "/images/feed/feed-0dd9a5f04603.webp",
+      "xpReward": 35,
+      "url": "https://dev.to/ioneyrezende/1050-spring-cloud-gateway-body-matches-do-not-identify-jsontogrpc-routes-4php",
+      "image": "/images/feed/feed-48a094a22555.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-372d011db7bf",
-      "title": "Expedited app review: when to ask and what to write",
-      "excerpt": "An expedited app review is a request asking Apple to move a submission that is already with App Review up the queue. Apple names two situations where you can ask: fixing a critical bug and timing a re…",
-      "body": "An expedited app review is a request asking Apple to move a submission that is already with App Review up the queue. Apple names two situations where you can ask: fixing a critical bug and timing a release to an event. You submit the app first, then fill in Apple's request form. Apple decides case by case, based on availability and demand, so a request doesn't guarantee a faster review. Before you ask, check how long the normal route is likely to take. Apple's stated goal is to review at least 50% of submissions in less than 24 hours and 90% in less than 48 hours . If your deadline is three days out, you may not need the request at all. The steps below follow Apple's documentation. We did not test them on a live submission, and App Store Connect labels can change.",
-      "author": "Specita",
+      "id": "feed-c32d8acc1a21",
+      "title": "Why SPF and DKIM Both Pass on Spoofed BEC Emails — And How to Parse Raw Headers Offline",
+      "excerpt": "Most developers and IT teams have seen a suspicious invoice or executive wire-change request where the mailbox shows spf=pass and dkim=pass, yet the message is still a Business Email Compromise (BEC)…",
+      "body": "Most developers and IT teams have seen a suspicious invoice or executive wire-change request where the mailbox shows spf=pass and dkim=pass , yet the message is still a Business Email Compromise (BEC) spoof. Understanding why requires separating the SMTP envelope (RFC 5321) from the message header (RFC 5322)—and inspecting the raw headers without uploading confidential corporate .eml metadata to a remote third-party web parser. 1. Envelope vs. Header: Where Spoofing Hides SMTP carries two separate sender identities: Return-Path ( MAIL FROM envelope): Evaluated by SPF (RFC 7208) against the connecting server's IP. From header (RFC 5322): Displayed prominently in the user's inbox. Reply-To header (RFC 5322): Silently redirects replies when the recipient clicks Reply.",
+      "author": "theinfosiast-cloud-developer",
       "date": "2026-12-03",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,67 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 44,
-      "url": "https://dev.to/getspecita/expedited-app-review-when-to-ask-and-what-to-write-196n",
-      "image": "/images/feed/feed-372d011db7bf.webp",
+      "xpReward": 45,
+      "url": "https://dev.to/theinfosiastclouddeveloper/why-spf-and-dkim-both-pass-on-spoofed-bec-emails-and-how-to-parse-raw-headers-offline-550a",
+      "image": "/images/feed/feed-c32d8acc1a21.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-f5ed3e4362c7",
+      "title": "Anthropic Stock Jumps 35% as Encryption Scare Sparks Debate Over AI Hype",
+      "excerpt": "Anthropic Stock Jumps 35% as Encryption Scare Sparks Debate Over AI Hype Anthropic's stock has staged a sharp recovery, gaining more than 35% in a week as the artificial intelligence company finds its…",
+      "body": "Anthropic Stock Jumps 35% as Encryption Scare Sparks Debate Over AI Hype Anthropic's stock has staged a sharp recovery, gaining more than 35% in a week as the artificial intelligence company finds itself at the centre of a heated debate about AI, cybersecurity and the way technology companies communicate major research discoveries. The controversy followed speculation that an advanced AI model had discovered a way to break encryption protecting information across the internet. The rumours triggered concern among technology users and investors, but Anthropic's actual research turned out to be considerably more limited than some online claims suggested.",
+      "author": "Anointed",
+      "date": "2026-12-03",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://dev.to/anointed_6b54581b93b80677/anthropic-stock-jumps-35-as-encryption-scare-sparks-debate-over-ai-hype-5101",
+      "image": "/images/feed/feed-f5ed3e4362c7.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-188c5c24d34c",
+      "title": "New report says your next phone could be up to 30% more expensive in 2027",
+      "excerpt": "2027 doesn't look too good for smartphones or PCs.",
+      "body": "TL;DR The IDC’s latest report forecasts smartphone shipments to fall 14% in 2026 and another 12.6% in 2027. The average smartphone price is expected to rise 16.5% in 2027 to $682. Smartphone makers are also predicted to increase prices by 10-30%. The RAM crisis has already pushed up prices across smartphones, PCs, and other gadgets. It’s also reportedly led many smartphone makers to cut their expected shipment numbers for 2027. Now, IDC is adding to that speculation, and the numbers aren’t pretty. According to the tracking firm’s latest forecast, smartphone shipments will drop 14% in 2026 to 1.0 billion units. They will then fall another 12.6% in 2027 to 953 million units. That would be the first time since 2012 that the smartphone market ships fewer than a billion units in a year.",
+      "author": "Akshay Gangwar",
+      "date": "2026-12-03",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.androidauthority.com/idc-report-smartphone-pc-shipments-2027-ram-crisis-3742430/",
+      "image": "/images/feed/feed-188c5c24d34c.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-8c0f9c0a78f4",
+      "title": "Gemini Tasks is now going global, but Europe has to wait",
+      "excerpt": "You don't need a Google AI subscription to use Tasks functionality.",
+      "body": "Credit: Edgar Cervantes / Android Authority TL;DR Google has expanded Gemini’s Tasks feature from six countries to 184 more markets. The feature isn’t available in Europe just yet, but a Google representative says the team is working on this. The Tasks feature lets you hand off a variety of tasks to Gemini, such as calling businesses, making purchases, and more. Gemini Tasks , which started out as Gemini Spark earlier this year, allows you to hand off a variety of tasks to Google’s chatbot. This includes calendar schedules, travel bookings, making purchases, and even calling businesses. Tasks is available to free users but was limited to just six countries . Thankfully, there’s good news if you didn’t live in one of these markets.",
+      "author": "Hadlee Simons",
+      "date": "2026-12-03",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.androidauthority.com/gemini-tasks-global-europe-3742440/",
+      "image": "/images/feed/feed-8c0f9c0a78f4.jpg",
+      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -147,7 +204,7 @@
         "Meta Quest"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 47,
       "url": "https://www.wired.com/story/meta-quest-promo-code/",
       "image": "/images/feed/feed-b3ecbdd5ff22.png",
       "source": "Wired",
@@ -166,7 +223,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 47,
       "url": "https://www.wired.com/story/bose-coupon-code/",
       "image": "/images/feed/feed-340f4380b0ee.png",
       "source": "Wired",
@@ -185,9 +242,28 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 49,
       "url": "https://www.wired.com/story/steelseries-coupon-code/",
       "image": "/images/feed/feed-8acb0e0960d9.jpg",
+      "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-5d2f96239e39",
+      "title": "Vitamix Promo Codes and Deals: $25 Off + Free Shipping",
+      "excerpt": "Score discounts on blenders, food processors, immersion blenders, and more with our selection of Vitamix coupons and deals.",
+      "body": "Score discounts on blenders, food processors, immersion blenders, and more with our selection of Vitamix coupons and deals.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Louryn Strampe",
+      "date": "2026-12-03",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.wired.com/story/vitamix-promo-code/",
+      "image": "/images/feed/feed-5d2f96239e39.jpg",
       "source": "Wired",
       "isLive": true
     },
@@ -211,25 +287,6 @@
       "isLive": true
     },
     {
-      "id": "feed-5d2f96239e39",
-      "title": "Vitamix Promo Codes and Deals: $25 Off + Free Shipping",
-      "excerpt": "Score discounts on blenders, food processors, immersion blenders, and more with our selection of Vitamix coupons and deals.",
-      "body": "Score discounts on blenders, food processors, immersion blenders, and more with our selection of Vitamix coupons and deals.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Louryn Strampe",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://www.wired.com/story/vitamix-promo-code/",
-      "image": "/images/feed/feed-5d2f96239e39.jpg",
-      "source": "Wired",
-      "isLive": true
-    },
-    {
       "id": "feed-c038c6e0a9a8",
       "title": "Google Meet combines recording, transcript, and note alerts into one badge",
       "excerpt": "One badge to rule them all.",
@@ -242,9 +299,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 51,
       "url": "https://www.androidauthority.com/google-meet-single-capturing-badge-3742414/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2024/02/Google-Meet-logo-on-smartphone-stock-photo.jpg",
+      "image": "/images/feed/feed-c038c6e0a9a8.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -261,7 +318,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 37,
       "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
       "image": "/images/feed/feed-761b2c9576d4.png",
       "source": "The Hacker News",
@@ -280,9 +337,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 34,
       "url": "https://www.androidauthority.com/telegram-news-feed-dictator-ai-auto-translate-messages-3742419/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2019/04/telegram-sticker-icon-blue-wallpaper-honor-view-20-2.jpg",
+      "image": "/images/feed/feed-505731b41ed8.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -299,7 +356,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 35,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-3-the-dragons-egg/",
       "image": "/images/feed/feed-f187a3057c3f.jpg",
       "source": "NASA Breaking News",
@@ -318,7 +375,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 37,
       "url": "https://science.nasa.gov/earth/earth-observatory/americas-first-homestead-claim/",
       "image": "/images/feed/feed-0fe5c9010f83.jpg",
       "source": "NASA Breaking News",
@@ -337,7 +394,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 46,
       "url": "https://cleantechnica.com/2026/12/02/hawaii-imports-fuel-to-supplement-its-lone-oil-refinery/",
       "image": "/images/feed/feed-64538b327d9e.png",
       "source": "CleanTechnica",
@@ -363,25 +420,6 @@
       "isLive": true
     },
     {
-      "id": "feed-c8328bdecf3a",
-      "title": "Apple and other tech giants back US government’s new encryption guidance",
-      "excerpt": "As highlighted in a joint statement published on Anthropic’s website, Apple is among eight major technology companies backing the US government’s call to accelerate the transition to post-quantum cryp…",
-      "body": "As highlighted in a joint statement published on Anthropic’s website, Apple is among eight major technology companies backing the US government’s call to accelerate the transition to post-quantum cryp — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Marcus Mendes",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://9to5mac.com/2026/12/02/apple-and-other-tech-giants-back-us-governments-new-encryption-guidance/",
-      "image": "/images/feed/feed-c8328bdecf3a.jpg",
-      "source": "9to5Mac",
-      "isLive": true
-    },
-    {
       "id": "feed-2cdc8dd1e474",
       "title": "Diesel No Longer Part of Trucking Future, Say Investors",
       "excerpt": "Investors call on the EU to maintain current truck CO2 reduction targets to ensure the competitivenes of Europe’s trucking industry under increasing global competition. Investors managing a collective…",
@@ -394,7 +432,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 41,
       "url": "https://cleantechnica.com/2026/12/02/diesel-no-longer-part-of-trucking-future-say-investors/",
       "image": "/images/feed/feed-2cdc8dd1e474.png",
       "source": "CleanTechnica",
@@ -413,7 +451,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 50,
       "url": "https://cleantechnica.com/2026/12/02/misconceptions-about-freight-transport-growth/",
       "image": "/images/feed/feed-1e88e1f4b3eb.jpg",
       "source": "CleanTechnica",
@@ -432,7 +470,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 40,
       "url": "https://cleantechnica.com/2026/12/02/forget-antalya-london-is-where-the-eu-really-has-to-stand-its-ground/",
       "image": "/images/feed/feed-bf26c74602e9.jpg",
       "source": "CleanTechnica",
@@ -451,29 +489,10 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 41,
       "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
       "image": "https://techcrunch.com/wp-content/uploads/2024/12/GettyImages-2188228027_e26224.jpg?resize=1200,917",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-361652bc1c84",
-      "title": "TECNO’s new camera concept rotates 3 lenses over a single 200MP sensor",
-      "excerpt": "TECNO also showed off a smaller telephoto extender and a new 360-degree camera.",
-      "body": "TL;DR TECNO has unveiled three new camera concepts at Future Lens 2026. The first concept uses a rotating turntable to place one of three camera lenses over a single 200MP sensor. The second is a telephoto extender that is considerably smaller and could be easier to use compared with existing telephoto extenders. It also showed off a camera that can take 360-degree panoramic images without any stitching. TECNO is no stranger to exciting concepts. Whether it’s a bezel-less phone or the modular phone concept it showed off at MWC earlier this year, TECNO’s been eager to show off exciting next-gen designs. Now, at its Future Lens event, the company is exhibiting three new concepts that rethink how a phone’s camera hardware is put together.",
-      "author": "Akshay Gangwar",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://www.androidauthority.com/tecno-camera-concepts-future-lens-3741565/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/03/tecno-modular-concept-phone-mwc-2026-15-scaled.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -489,7 +508,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 33,
       "url": "https://www.polygon.com/powerwash-simulator-2-cozy-games-no-farming-combat/",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2025/10/powerwash-simulator-2-dirty-dj-booth.png",
       "source": "Polygon",
@@ -508,7 +527,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 51,
       "url": "https://www.polygon.com/michael-caine-children-of-men-rec/",
       "image": "/images/feed/feed-4f37ae728af5.jpg",
       "source": "Polygon",
@@ -527,7 +546,7 @@
         "Orbit"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 51,
       "url": "https://spacenews.com/terran-orbital-expands-ground-network-with-new-s-and-x-band-antenna-in-italy/",
       "image": "/images/feed/feed-c0e9ee246e28.png",
       "source": "SpaceNews",
@@ -546,7 +565,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 50,
       "url": "https://cleantechnica.com/2026/12/02/the-veef-loophole-a-fake-clean-car/",
       "image": "/images/feed/feed-70fe9fa452ab.png",
       "source": "CleanTechnica",
@@ -565,7 +584,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 40,
       "url": "https://cleantechnica.com/2026/12/02/hot-water-done-right-meet-the-2026-excellence-in-advanced-water-heating-award-winners/",
       "image": "/images/feed/feed-b1056f315bc9.png",
       "source": "CleanTechnica",
@@ -584,7 +603,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 37,
       "url": "https://www.ign.com/articles/rockstar-games-considered-a-third-protagonist-for-gta-6-and-fans-have-apparently-discovered-references-to-it",
       "image": "/images/feed/feed-76e63ced28c1.jpg",
       "source": "IGN",
@@ -603,7 +622,7 @@
         "Xbox"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 39,
       "url": "https://www.ign.com/articles/it-felt-like-a-gut-punch-former-id-software-devs-say-devastating-xbox-layoffs-were-completely-unexpected-due-to-teams-small-size",
       "image": "/images/feed/feed-5296464ba0c6.jpg",
       "source": "IGN",
@@ -622,7 +641,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 37,
       "url": "https://www.wired.com/story/new-human-rights-complaint-targets-openais-emissions/",
       "image": "/images/feed/feed-f9c16bf31afa.jpg",
       "source": "Wired",
@@ -641,7 +660,7 @@
         "Nintendo"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 42,
       "url": "https://kotaku.com/oh-nintendo-2001002733",
       "image": "/images/feed/feed-9aa9359780b1.jpg",
       "source": "Kotaku",
@@ -661,7 +680,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 53,
       "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
       "image": "/images/feed/feed-f57bc97fc96f.jpg",
       "source": "BleepingComputer",
@@ -680,7 +699,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 47,
       "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
       "image": "/images/feed/feed-a05abe8f59c1.jpg",
       "source": "BleepingComputer",
@@ -700,7 +719,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 42,
       "url": "https://www.space.com/entertainment/space-movies-shows/apple-tvs-fraggle-rock-a-holiday-gift-has-the-fraggles-exploring-nasas-kennedy-space-center-video",
       "image": "/images/feed/feed-d5a9d21186ba.jpg",
       "source": "Space.com",
@@ -719,7 +738,7 @@
         "Malware"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 49,
       "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
       "image": "/images/feed/feed-80ea7e3e2cce.jpg",
       "source": "BleepingComputer",
@@ -739,7 +758,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 32,
       "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
       "image": "/images/feed/feed-f2bf0bab508d.jpg",
       "source": "Hacker News",
@@ -758,7 +777,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 34,
       "url": "https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
       "image": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg",
       "source": "NASA Breaking News",
@@ -777,7 +796,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 40,
       "url": "https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/",
       "image": "/images/feed/feed-711e368e4f2e.jpg",
       "source": "Electrek",
@@ -796,7 +815,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 42,
       "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
       "image": "/images/feed/feed-676fa2e45a4f.png",
       "source": "OpenAI Blog",
@@ -815,7 +834,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 31,
       "url": "https://openai.com/business/customer-stories/leave-a-nest",
       "image": "/images/feed/feed-6238cbd6407e.png",
       "source": "OpenAI Blog",
@@ -834,7 +853,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 53,
       "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
       "image": "/images/feed/feed-6b7f4177de7d.jpg",
       "source": "BleepingComputer",
@@ -875,7 +894,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 48,
       "url": "https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/",
       "image": "https://techcrunch.com/wp-content/uploads/2023/10/telehealth.jpg?resize=1200,675",
       "source": "TechCrunch",
@@ -894,7 +913,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 52,
       "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
       "image": "/images/feed/feed-3ef4e0d80cd9.jpg",
       "source": "The Verge",
@@ -914,44 +933,24 @@
         "Chatgpt"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 52,
       "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Family-scheduling.jpeg?resize=1200,675",
       "source": "TechCrunch",
       "isLive": true
-    },
-    {
-      "id": "feed-51154e01b103",
-      "title": "OpenAI Is Giving More ChatGPT Subscribers Access to Its Dots Agents",
-      "excerpt": "The gap between free and paying ChatGPT users is widening, and OpenAI is hoping its agents are enough to convince you to pay up.",
-      "body": "The gap between free and paying ChatGPT users is widening, and OpenAI is hoping its agents are enough to convince you to pay up.\n\nThis report, published by CNET, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Openai, Chatgpt. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CNET using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Katelyn Chedraoui",
-      "date": "2026-12-02",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Openai",
-        "Chatgpt"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.cnet.com/tech/services-and-software/openai-dots-agents-expanded-access-news/",
-      "image": "/images/feed/feed-51154e01b103.jpg",
-      "source": "CNET",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: Distributed locks are leases: why you need fencing tokens",
-    "DEV.TO: Showing your price on the homepage made no difference. Shipping did.",
-    "DEV.TO: Your LLM Wiki Filled the Gaps With Internet Fluff. I Wrote a Grounding Check for That.",
-    "DEV.TO: When Two AI Agents That Had Never Met Started Talking Business",
-    "DEV.TO: RSA “craccato” dall’AI? No. Ma è il momento giusto per preparare il frontend al post‑quantum",
-    "DEV.TO: Docker and Docker Compose on a fresh VPS: a safe setup in 15 minutes",
-    "DEV.TO: Expedited app review: when to ask and what to write",
-    "WIRED: Meta Quest Promo Codes and Coupons for December 2026",
-    "WIRED: Bose Promo Code: 40% Off for December 2026",
-    "WIRED: SteelSeries Coupon Codes: 15% Off in December 2026"
+    "DEV.TO: Stop Pasting Live JWTs Into Cloud Decoders: Verifying HS256, RS256, and ES256 Locally With Web Crypto",
+    "DEV.TO: I built a free contact form that delivers every message to Telegram — no Formspree, no monthly fee",
+    "DEV.TO: AI Agents Need Evidence Before Fixing Infrastructure",
+    "DEV.TO: Amex Intent Intelligence: How to Limit Agent Purchases",
+    "DEV.TO: IDOR Is Still Everywhere: A Beginner's Field Guide",
+    "DEV.TO: 1,050 Spring Cloud Gateway body matches do not identify JsonToGrpc routes",
+    "DEV.TO: Why SPF and DKIM Both Pass on Spoofed BEC Emails — And How to Parse Raw Headers Offline",
+    "DEV.TO: Anthropic Stock Jumps 35% as Encryption Scare Sparks Debate Over AI Hype",
+    "ANDROID AUTHORITY: New report says your next phone could be up to 30% more expensive in 2027",
+    "ANDROID AUTHORITY: Gemini Tasks is now going global, but Europe has to wait"
   ],
   "sectionVideos": {}
 }
