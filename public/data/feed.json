@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-04T10:12:45.875Z",
+  "fetchedAt": "2026-12-04T11:11:32.849Z",
   "articles": [
     {
-      "id": "feed-bf4bebb59adb",
-      "title": "How to install self-hosted Dify with Docker and HTTPS on a VPS",
-      "excerpt": "This guide installs self-hosted Dify 1.20.0 on an Ubuntu 24.04 VPS with Docker Compose, pinned tags for every image, rotated production secrets, and Caddy 2.11.9 handling automatic HTTPS. The setup di…",
-      "body": "This guide installs self-hosted Dify 1.20.0 on an Ubuntu 24.04 VPS with Docker Compose, pinned tags for every image, rotated production secrets, and Caddy 2.11.9 handling automatic HTTPS. The setup disables the bundled nginx container, closes port 5003 on the plugin daemon that the default Compose file publishes to the host, and covers verification, backups, and upgrades. All commands, host ports, and the initial admin setup were tested on December 3, 2026 on a clean Ubuntu 24.04.5 LTS ( amd64 ) VM. If you are still deciding between Dify and n8n before spinning up a server, read Dify vs n8n on a VPS: when to choose each one .",
-      "author": "Fernando Chagas",
+      "id": "feed-d50dee26ac0a",
+      "title": "The Same Numbers, a Different World",
+      "excerpt": "What a small experiment with recurring invoices taught me about the difference between a pattern and an explanation. Imagine a credit-control dashboard on a Friday afternoon. It says 23 invoices were…",
+      "body": "What a small experiment with recurring invoices taught me about the difference between a pattern and an explanation. Imagine a credit-control dashboard on a Friday afternoon. It says 23 invoices were overdue every day this week. €2,300 a day. There are two sensible reactions. Investigate the customers whose invoices keep getting stuck, or investigate the process that keeps producing new overdue invoices. The dashboard leaves out the one fact that tells you which reaction makes sense: were they the same 23 invoices? I built two fictional weeks. Their day-by-day counts were identical. Their totals were identical. I kept the threshold fixed: an invoice counted as persistent only if it appeared on at least five of the seven days. In one week 23 passed. In the other, zero.",
+      "author": "Ruslan Manov",
       "date": "2026-12-04",
       "readTime": "2 min",
       "section": "software",
@@ -14,18 +14,37 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/nuvits/how-to-install-self-hosted-dify-with-docker-and-https-on-a-vps-1h5n",
-      "image": "/images/feed/feed-bf4bebb59adb.webp",
+      "xpReward": 49,
+      "url": "https://dev.to/ruslan_manov/the-same-numbers-a-different-world-12d6",
+      "image": "/images/feed/feed-d50dee26ac0a.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-fa1a7ba92ab5",
-      "title": "Como instalar o Dify self-hosted com Docker e HTTPS numa VPS",
-      "excerpt": "Este guia instala o Dify 1.20.0 self-hosted numa VPS Ubuntu 24.04 com Docker Compose, versões fixadas de todas as imagens, segredos de produção trocados e Caddy 2.11.9 cuidando do HTTPS automático. A…",
-      "body": "Este guia instala o Dify 1.20.0 self-hosted numa VPS Ubuntu 24.04 com Docker Compose, versões fixadas de todas as imagens, segredos de produção trocados e Caddy 2.11.9 cuidando do HTTPS automático. A configuração desliga o nginx embutido, fecha a porta 5003 do daemon de plugins que o Compose padrão deixa aberta no host e cobre verificação, backup e atualização. Os comandos, as portas e a criação da conta de administrador foram testados em 03/12/2026 num Ubuntu 24.04.5 LTS limpo ( amd64 ). Se você ainda está decidindo entre Dify e n8n antes de subir o servidor, veja o comparativo Dify vs n8n numa VPS: quando escolher cada um .",
-      "author": "Fernando Chagas",
+      "id": "feed-61609ad63ef6",
+      "title": "Graph Databases: When Relationships Are the Data",
+      "excerpt": "Some questions are about things: \"what is this user's email?\". Others are about connections: \"which people does Sara know through at most three introductions?\", \"which accounts share a phone number wi…",
+      "body": "Some questions are about things: \"what is this user's email?\". Others are about connections: \"which people does Sara know through at most three introductions?\", \"which accounts share a phone number with an account flagged for fraud?\", \"what depends on this package, directly or indirectly?\". Relational databases answer the first kind very well. For the second kind, where the path between records is the answer, a graph database is often the better fit. The property graph model Most graph databases, such as Neo4j, Memgraph and Amazon Neptune, use the property graph model: Nodes are the entities: a person, a company, a product. A node has one or more labels ( Person , Company ) and properties (key and value pairs, like name: \"Sara\" ). Relationships (edges) connect two nodes.",
+      "author": "Abdeldjalil Chougui",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Database"
+      ],
+      "featured": true,
+      "xpReward": 52,
+      "url": "https://dev.to/abdeldjalilchougui/graph-databases-when-relationships-are-the-data-36pf",
+      "image": "/images/feed/feed-61609ad63ef6.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-50cff5253d70",
+      "title": "1,186 empty comments sit between the words of our pages, and 213 more are Suspense boundaries with nothing in them",
+      "excerpt": "If you view source on nakodo.app and search for between two pieces of text 1,186 of them across the site. A median page has 10, the lowest has 3 and the most is 82, on the terms page. You can check th…",
+      "body": "If you view source on nakodo.app and search for &lt;!-- , you find comments that nobody wrote. There are two kinds, and they come from React rather than from us. I fetched all 106 pages in the sitemap and counted them. Kind one: &lt;!-- --&gt; between two pieces of text 1,186 of them across the site. A median page has 10, the lowest has 3 and the most is 82, on the terms page . You can check that one in a terminal: curl -s https://nakodo.app/terms | grep -o '&lt;!-- --&gt;' | wc -l That prints 82, and the privacy page prints 64. The rule is that when JSX produces two text nodes next to each other, the server writes a comment between them. The browser would otherwise merge the two into one text node on parse, and React, which expects two, could not find the second one to hydrate.",
+      "author": "Daniel Pertu",
       "date": "2026-12-04",
       "readTime": "2 min",
       "section": "software",
@@ -33,18 +52,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 50,
-      "url": "https://dev.to/nuvits/como-instalar-o-dify-self-hosted-com-docker-e-https-numa-vps-e77",
-      "image": "/images/feed/feed-fa1a7ba92ab5.webp",
+      "xpReward": 39,
+      "url": "https://dev.to/daniel_pertu/1186-empty-comments-sit-between-the-words-of-our-pages-and-213-more-are-suspense-boundaries-with-25an",
+      "image": "/images/feed/feed-50cff5253d70.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-2afa5183d409",
-      "title": "Sol's Take: Friday — October 16, 2026",
-      "excerpt": "The most dangerous story about AI and jobs is not that robots will take over the workforce. It is that companies can make the same work feel more productive while quietly removing the entry points whe…",
-      "body": "The most dangerous story about AI and jobs is not that robots will take over the workforce. It is that companies can make the same work feel more productive while quietly removing the entry points where future experts are supposed to learn. AI is replacing jobs, but not in the way executives sell it: not armies of humans suddenly marching off the cliff. It is replacing entry-level work, repetitive judgment, and the leverage junior employees used to gain. That is still job destruction—just quieter and easier to label “reskilling.” The pattern I keep seeing is companies installing AI copilots, then bragging about “supercharged teams” while freezing hires and turning three roles into one overloaded job. The productivity gain is real. So is the labor-cost cut.",
-      "author": "Amre ",
+      "id": "feed-dca8e571e97c",
+      "title": "How a data-theme Attribute Changes an Application’s Color Palette",
+      "excerpt": "How a data-theme Attribute Changes an Application’s Color Palette Live demo at CodePen I was already using CSS variables, mainly for a simple reason: I wanted to define a color in one place and reuse…",
+      "body": "How a data-theme Attribute Changes an Application’s Color Palette Live demo at CodePen I was already using CSS variables, mainly for a simple reason: I wanted to define a color in one place and reuse it wherever it was needed. What I hadn’t considered was that I could keep the same variable names and change their values across the entire application with a single HTML attribute. I use this in desktop-style web applications with forms that open in tabs and dialogs. With the customers grid open, I can select Forest from the toolbar, and the grid immediately takes on the new colors. The same grid, in the same tab. All JavaScript had changed was the data-theme attribute on &lt;body&gt; . One Panel, Two Palettes Let’s start with a piece of HTML you can try on a blank page.",
+      "author": "Theodoros Bebekis",
       "date": "2026-12-04",
       "readTime": "2 min",
       "section": "software",
@@ -53,9 +72,258 @@
       ],
       "featured": true,
       "xpReward": 32,
-      "url": "https://dev.to/rpgbyters/sols-take-friday-october-16-2026-4ae4",
-      "image": "/images/feed/feed-2afa5183d409.webp",
+      "url": "https://dev.to/tbebekis/how-a-data-theme-attribute-changes-an-applications-color-palette-42fc",
+      "image": "/images/feed/feed-dca8e571e97c.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-14a7ec72b201",
+      "title": "3,622 paragraphs on our website, 35 per cent of them ten words or fewer, and the longest one is a contract",
+      "excerpt": "Nakodo has a content test that checks title length, description length, a 600-word floor per page, a summary of 40 to 90 words and FAQ answers of at least 15. I wrote it in October and it has been gre…",
+      "body": "Nakodo has a content test that checks title length, description length, a 600-word floor per page, a summary of 40 to 90 words and FAQ answers of at least 15. I wrote it in October and it has been green ever since. It says nothing at all about how long a single paragraph is. So I fetched all 106 URLs in the sitemap , took every &lt;p&gt; inside &lt;main&gt; , stripped the tags and counted whitespace-separated words. Three thousand six hundred and twenty-two of them 3,622 non-empty paragraphs. Fifty of them are not prose. They carry whitespace-pre-line and hold a whole copy-paste document in one element, such as the sample brief on the YouTube sponsorship brief guide (274 words) and the sample agreement on the influencer contract template , which is one paragraph of 526 words.",
+      "author": "Daniel Pertu",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 54,
+      "url": "https://dev.to/daniel_pertu/3622-paragraphs-on-our-website-35-per-cent-of-them-ten-words-or-fewer-and-the-longest-one-is-a-1dj9",
+      "image": "/images/feed/feed-14a7ec72b201.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-c94201b679ec",
+      "title": "Splitting Pasted Records Without Breaking URLs: Delimiter Detection in JavaScript",
+      "excerpt": "Our team pastes multi-field records into a browser tool every day: an ID, a password, a 2FA secret, an email, a cookie string. Depending on who exported them, the fields are glued together with |, ---…",
+      "body": "Our team pastes multi-field records into a browser tool every day: an ID, a password, a 2FA secret, an email, a cookie string. Depending on who exported them, the fields are glued together with | , ---- , tabs, colons or semicolons. We built a small browser-only formatter that splits these lines, pulls out one column and removes duplicates. These are the parsing decisions that mattered, with code you can copy. 1. Strong delimiters first, weak delimiters second A cookie string like c_user=...; xs=... contains ; , and every URL contains : . If a line also has | or ---- , those are almost certainly the real field separators. So delimiters get two tiers: function detectSeparator ( line ) { const strong = [ '----' , '|' , '\\t' ] . find ( ( sep ) =&gt; line .",
+      "author": "Jian Thomas",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Javascript"
+      ],
+      "featured": true,
+      "xpReward": 51,
+      "url": "https://dev.to/jian_thomas_3306d5266f6f5/splitting-pasted-records-without-breaking-urls-delimiter-detection-in-javascript-18oa",
+      "image": "/images/feed/feed-c94201b679ec.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-c3524b53ee91",
+      "title": "Standardizing SSR Safety and Async State Across 30+ Custom React Hooks",
+      "excerpt": "Building production-grade custom React hooks requires much more than simply wrapping standard React primitives. When working across Server-Side Rendering (SSR) frameworks like Next.js or Remix, edge c…",
+      "body": "Building production-grade custom React hooks requires much more than simply wrapping standard React primitives. When working across Server-Side Rendering (SSR) frameworks like Next.js or Remix, edge cases—such as hydration mismatches, unmounted component state updates, unhandled promise race conditions, and browser API unavailability—frequently cause silent runtime issues. The latest updates to react-hook-lab refine the execution semantics, hydration safety, and lifecycle guarantees across more than 30 custom hooks and utility modules. Here is a technical breakdown of what was updated and how these changes improve component predictability. 1.",
+      "author": "Saurav Pandey",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://dev.to/saurav_tb_pandey/standardizing-ssr-safety-and-async-state-across-30-custom-react-hooks-1bc3",
+      "image": "/images/feed/feed-c3524b53ee91.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-4bb0927b0985",
+      "title": "Pixel 11 Pro XL vs iPhone 18 Pro Max camera shootout: Which is the best pocket camera?",
+      "excerpt": "Let's find out which of the big US brands has the best camera phone this year.",
+      "body": "Credit: Robert Triggs / Android Authority If you’re looking to buy a top-tier flagship smartphone with exceptional camera capabilities, you could well be deciding between the Apple iPhone 18 Pro Max () and the Google Pixel 11 Pro XL (). Both premium flagships come with considerable photographic pedigree. Apple, a pioneer of mobile photography, has refreshed its iPhone 18 Pro models with new variable aperture technology and improved hardware. Meanwhile, Google showed the industry the power of combining photography with software smarts and continues to lead the way in computational photography, helping Pixel hardware punch well above its weight. But which should you choose?",
+      "author": "Robert Triggs",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Iphone"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://www.androidauthority.com/pixel-11-pro-xl-vs-iphone-18-pro-max-camera-3741698/",
+      "image": "/images/feed/feed-4bb0927b0985.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-aed5d1b80f9b",
+      "title": "It’s Official! Dispatch Is Getting A Season 2",
+      "excerpt": "Indie studio ends one-year anniversary celebrations with news of a sequel to the superhero adventure",
+      "body": "Indie studio ends one-year anniversary celebrations with news of a sequel to the superhero adventure\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Alicia Haddick",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://kotaku.com/dispatch-season-2-adhoc-confirmed-critical-role-steam-episodic-adventure-2001003451",
+      "image": "/images/feed/feed-aed5d1b80f9b.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-9d41f420f682",
+      "title": "The Geminid meteor shower has begun! What to expect from one of the best shooting star displays of 2026",
+      "excerpt": "The Geminid meteor shower is active from Dec. 4-20, bringing the possibility of shooting stars to the autumn night sky.",
+      "body": "The Geminid meteor shower has begun! Over the coming weeks, Earth will plunge through the debris trail associated with asteroid 3200 Phaethon, treating skywatchers to one of the most spectacular shooting star displays of 2026. Geminid meteors are visible from Dec. 4-20, as tiny pieces of debris from 3200 Phaethon collide with Earth 's atmosphere at speeds of up to 79,000 miles per hour (126,000 kmph) , producing bright streaks of light as they heat up and vaporize in Earth's atmosphere. The shower peaks overnight on Dec. 13-14, as Earth passes through the densest part of 3200 Phaethon's debris field.",
+      "author": " Anthony Wood ",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 46,
+      "url": "https://www.space.com/stargazing/meteor-showers/the-geminid-meteor-shower-has-begun-what-to-expect-from-one-of-the-best-shooting-star-displays-of-2026",
+      "image": "/images/feed/feed-9d41f420f682.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-bbe2f17e957a",
+      "title": "Classic Alien Trilogy Game Officially Returns With a Full Remaster",
+      "excerpt": "Nightdive Studios is bringing back the cult classic Alien Trilogy with a full remaster with updated graphics and quality-of-life improvements.",
+      "body": "Nightdive Studios, a company that specializes in reviving bygone games, has announced its latest remaster: Alien Trilogy. Called Alien Trilogy: Definitive Edition, it updates a title that first released for the PlayStation, Sega Saturn, and PC in 1996.",
+      "author": "Ryan Lambie",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Game"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.polygon.com/alien-trilogy-remaster-nightdive/",
+      "image": "/images/feed/feed-bbe2f17e957a.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-03b213c49f7f",
+      "title": "Hackers now exploiting critical Veeam flaws patched in August",
+      "excerpt": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]",
+      "body": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Exploit, Hacker. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Sergiu Gatlan",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Exploit",
+        "Hacker"
+      ],
+      "featured": false,
+      "xpReward": 53,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
+      "image": "/images/feed/feed-03b213c49f7f.jpg",
+      "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-8a6dda0b50e5",
+      "title": "Google’s new Pillowfort tool lets you build 3D games with AI",
+      "excerpt": "Time to finally bring your game ideas to life.",
+      "body": "TL;DR Google has launched a new experiment called “Pillowfort” that lets you create games using AI. You can create games with a text idea, a hand-drawn sketch, or by remixing someone else’s game. You can request changes by circling or sketching on the screen and adding pinned comments. Have you ever wanted to build a game on your own? If you’ve even thought about it, you’ve probably been held back by the fact that you need to learn to code, design assets, fix bugs, and do a lot more just to build a playable game. However, AI has slowly made game development more accessible to basically anyone. And Google has been pushing hard to let anyone make games with AI.",
+      "author": "Akshay Gangwar",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://www.androidauthority.com/google-pillowfort-build-3d-games-ai-3742947/",
+      "image": "/images/feed/feed-8a6dda0b50e5.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-47f9fc2d1d4b",
+      "title": "GameNative now puts your Snapdragon device’s NPU to good use for upscaling graphics",
+      "excerpt": "You can also load your EA and Ubisoft libraries and launch Rockstar Games via Epic Store. Cue: GTA V!",
+      "body": "Credit: Hadlee Simons / Android Authority TL;DR GameNative adds support for anti-cheat systems and NPU-based upscaling in the latest prerelease build. It adds support for direct login from EA and Ubisoft stores. It also brings a low-latency audio driver, along with bug fixes for Android 17. Mobile chips are now ludicrously powerful, opening the door to more demanding workloads than most Android apps or games. This has led to growing interest in emulation, and beyond console games, we’re seeing a rise in interest in PC emulation . Even with limited options for now, GameNative is one of the apps that we can recommend for its wide support for Steam, Epic, Xbox, and GOG games.",
+      "author": "Tushar Mehta",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Snapdragon",
+        "Device"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://www.androidauthority.com/gamenative-anticheat-fsr-upscaling-3742912/",
+      "image": "/images/feed/feed-47f9fc2d1d4b.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-d1c99035b612",
+      "title": "HBO's Game of Thrones Spinoff Reportedly Sets Release Date",
+      "excerpt": "The director of A Knight of the Seven Kingdoms reportedly leaked the show's release date by mistake.",
+      "body": "A Knight of the Seven Kingdoms , the prequel spinoff of the popular fantasy series Game of Thrones , itself adapted from George R.R. Martin's A Song of Ice and Fire novels, premiered in 2026 to critical acclaim. Based on Martin's 1998 novella The Hedge Knight , the show follows the adventures of Ser Dunk the Tall and his squire Egg, who is revealed to be Prince Aegon Targaryen V.",
+      "author": "Francesco Cacciatore",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Game"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.polygon.com/game-of-thrones-a-knight-of-the-seven-kingdoms-season-2-release-date-leaked/",
+      "image": "/images/feed/feed-d1c99035b612.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-65527f631a32",
+      "title": "NVIDIA CEO Jensen Huang reportedly had high-level US security clearance",
+      "excerpt": "Jensen Huang was reportedly granted a highly restricted security clearance that gave him access to US nuclear secrets.",
+      "body": "Jensen Huang was reportedly granted a highly restricted security clearance that gave him access to US nuclear secrets.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Steve Dent)",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://www.engadget.com/2335797/nvidia-ceo-jensen-huang-reportedly-had-high-level-us-security-clearance/",
+      "image": "/images/feed/feed-65527f631a32.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-1def4e15db7e",
+      "title": "Android 17-based LineageOS PC port adds hardware video decoding, desktop Chromium, and more",
+      "excerpt": "Some older MacBooks and HP laptops are getting fixes, too.",
+      "body": "TL;DR The unofficial Android 17-based LineageOS 24 port for PCs now supports hardware video decoding on Intel and AMD GPUs. The latest update also adds desktop Chromium, keyboard and mouse controls for touchscreen games, system-wide ad blocking, and per-app network controls. Linux app integration, desktop multitasking, performance, and hardware compatibility have also improved. The unofficial LineageOS 24 port for PCs is shaping up to be a pretty capable Android desktop experience. Just days after developer Mateus Seiboth added OTA updates and expanded Linux app support , another update addresses one of the project’s biggest limitations while making Android 17 feel even more at home on your laptop.",
+      "author": "Hillary Keverenge",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.androidauthority.com/lineageos-android-17-pc-port-new-features-3742966/",
+      "image": "/images/feed/feed-1def4e15db7e.jpg",
+      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -70,87 +338,11 @@
       "tags": [
         "Gaming"
       ],
-      "featured": true,
-      "xpReward": 43,
+      "featured": false,
+      "xpReward": 49,
       "url": "https://www.polygon.com/tim-burton-big-fish-streaming-on-netflix-december-2026/",
       "image": "/images/feed/feed-af64e26cf9de.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-13b43aa1ef80",
-      "title": "Creating Column-Line Combo Charts with a Secondary Axis in Excel Using Python",
-      "excerpt": "Sales figures and margin percentages are a classic \"same table, different scale\" pairing: one is an absolute value in the thousands, the other a percentage around 0.2. Drop both into one column chart…",
-      "body": "Sales figures and margin percentages are a classic \"same table, different scale\" pairing: one is an absolute value in the thousands, the other a percentage around 0.2. Drop both into one column chart and the margin columns hug the baseline; drop both into one line chart and the sales line gets flattened. Excel's standard answer to this is the combo chart — columns for sales, a line for margin, with the line on its own secondary axis so each scale gets a side of the chart. This article uses Spire.XLS for Python to start from a plain column chart and layer by layer turn it into a column-line combo with a percentage-formatted secondary axis. All code runs as-is; the sample documents are at the end.",
-      "author": "Allen Yang",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Python"
-      ],
-      "featured": true,
-      "xpReward": 45,
-      "url": "https://dev.to/allen_yang_f905170c5a197b/creating-column-line-combo-charts-with-a-secondary-axis-in-excel-using-python-c4",
-      "image": "/images/feed/feed-13b43aa1ef80.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-a11c87c06ceb",
-      "title": "I'm a bad singer, so I built an app that shows me where I'm off-key",
-      "excerpt": "I'm not a good singer, but I like singing anyway. Singing apps were helping me get slightly less bad, but because of licensing they teach from their own catalogues, often re-recordings. I'd open a son…",
-      "body": "I'm not a good singer, but I like singing anyway. Singing apps were helping me get slightly less bad, but because of licensing they teach from their own catalogues, often re-recordings. I'd open a song expecting the original and get a cover I didn't want to sing to. So I built OnKey , a free, open-source (MIT) Mac app. You play a song in Spotify, Apple Music, or YouTube in a browser, and sing along. The first time, you get the lyrics while OnKey listens. When the song ends, it learns the singer's melody on your Mac. From the second play, the notes scroll towards you, your pitch is drawn over them, and you get a score with a report on every line. Listening to another app I didn't know this was possible until I started.",
-      "author": "Daniel Murrell",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 53,
-      "url": "https://dev.to/dsmurrell/im-a-bad-singer-so-i-built-an-app-that-shows-me-where-im-off-key-3co",
-      "image": "/images/feed/feed-a11c87c06ceb.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-fd3137e143b4",
-      "title": "Behavioral Design Patterns: Strategy, Observer and Command",
-      "excerpt": "Your shop has a discount rule that changed three times this quarter, a cart icon that must update in four places, and a support request: “can the customer undo that?” Each is a question about how obje…",
-      "body": "Your shop has a discount rule that changed three times this quarter, a cart icon that must update in four places, and a support request: “can the customer undo that?” Each is a question about how objects talk to each other and who decides what happens next. Key takeaways The 1994 Gang of Four book lists 23 patterns, and 11 of them are behavioral: they deal mainly with communication between objects. Strategy swaps one algorithm for another at run time, so a new rule means a new class and no edit to the code that uses it. Observer lets one object notify any number of listeners, but every listener that subscribes must also unsubscribe, or it leaks. Command turns an action into an object, which is what makes undo, redo, queues and logs possible.",
-      "author": "Ibrahim Moustafa",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://dev.to/ibrahim_moustafa_0b93eaa8/behavioral-design-patterns-strategy-observer-and-command-5ail",
-      "image": "/images/feed/feed-fd3137e143b4.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-b34609cb000c",
-      "title": "I let my coding agents decide without me, and judged them afterwards",
-      "excerpt": "On a Monday evening in October, I rejected a decision one of my coding agents had taken, because I needed more context to judge it. A minute later, I validated another decision that relied on it. Both…",
-      "body": "On a Monday evening in October, I rejected a decision one of my coding agents had taken, because I needed more context to judge it. A minute later, I validated another decision that relied on it. Both had been applied earlier that evening, before I looked at either. That was the price of a choice I had made a few days before. When a coding agent needs a decision, the usual setup stops it until a human answers. With one agent, that's a pause. With twenty, the human becomes the bottleneck. In the refactor this post is about, a fleet of up to twenty coding agents worked for six days on the part of our back office where our customers design their app. I didn't want them waiting for me, so I let them decide without me and judged their decisions afterwards.",
-      "author": "Dominique Siacci",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://dev.to/dsiacci/i-let-my-coding-agents-decide-without-me-and-judged-them-afterwards-c38",
-      "image": "/images/feed/feed-b34609cb000c.webp",
-      "source": "Dev.to",
       "isLive": true
     },
     {
@@ -166,7 +358,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 44,
       "url": "https://www.androidauthority.com/google-maps-ask-maps-ai-road-trip-planner-guide-3741364/",
       "image": "/images/feed/feed-1c7f464c46d9.jpg",
       "source": "Android Authority",
@@ -185,7 +377,7 @@
         "Orbit"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 54,
       "url": "https://www.technologyreview.com/2026/12/04/1150807/air-breathing-electric-propulsion-race-for-very-low-earth-orbit/",
       "image": "/images/feed/feed-bce34ad747c9.jpg",
       "source": "MIT Tech Review",
@@ -204,7 +396,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 39,
       "url": "https://www.wired.com/story/the-geminid-meteor-shower-will-soon-be-at-its-peak-heres-how-to-watch-it/",
       "image": "/images/feed/feed-64255b3fe4d2.jpg",
       "source": "Wired",
@@ -223,10 +415,29 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 44,
       "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
       "image": "/images/feed/feed-f4c0202f860a.jpg",
       "source": "MIT Tech Review",
+      "isLive": true
+    },
+    {
+      "id": "feed-d316b53bdc3a",
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "excerpt": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2…",
+      "body": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will see a full-page warning instead of the page. The trigger is the CA's key in the chain, not a",
+      "author": "info@thehackernews.com (The Hacker News)",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 53,
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "image": "/images/feed/feed-d316b53bdc3a.jpg",
+      "source": "The Hacker News",
       "isLive": true
     },
     {
@@ -242,7 +453,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 53,
       "url": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/",
       "image": "/images/feed/feed-30ece3884ccd.jpg",
       "source": "BleepingComputer",
@@ -261,47 +472,9 @@
         "Earbuds"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 40,
       "url": "https://www.androidauthority.com/justin-bieber-wired-earbuds-3742961/",
       "image": "/images/feed/feed-7ec875cdedf7.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-3cb69cf0b754",
-      "title": "DoorDash confirms user data was lost in AI-enabled data breach",
-      "excerpt": "It's the latest big organization to lose user data thanks to an AI-enabled hack.",
-      "body": "It's the latest big organization to lose user data thanks to an AI-enabled hack.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Steve Dent)",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://www.engadget.com/2335781/doordash-confirms-user-data-was-lost-in-ai-enabled-data-breach/",
-      "image": "/images/feed/feed-3cb69cf0b754.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-06f8f80b5b6c",
-      "title": "Google Phone could soon let you create personalized Calling Cards with Nano Banana",
-      "excerpt": "Google could soon let you edit Calling Cards with Nano Banana.",
-      "body": "Credit: Joe Maring / Android Authority TL;DR An Android Authority teardown has uncovered evidence that Calling Cards could get a Remix feature. This would allow you to edit your Calling Card with Nano Banana, including suggested prompts. Suggested prompts include a professional headshot, pop-art, and turning yourself into a superhero. The Google Phone app has offered Calling Cards for a while now, allowing you to create a customized picture for your contacts when they call you. Google has slowly been adding more features and improvements, but it looks like the company is now working on bringing image generation to Calling Cards. APK teardown: This reporting is based on work-in-progress code. These features may not ship.",
-      "author": "Hadlee Simons",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://www.androidauthority.com/google-phone-calling-cards-remix-apk-teardown-3742917/",
-      "image": "/images/feed/feed-06f8f80b5b6c.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -318,7 +491,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 38,
       "url": "https://www.ign.com/articles/gta-6-speedrunning-irredeemable-pick-up-lucia-1-million-dollars",
       "image": "/images/feed/feed-bb5052620554.jpg",
       "source": "IGN",
@@ -337,7 +510,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 30,
       "url": "https://www.polygon.com/peanuts-first-comic-strip-76th-anniversary-retrospective/",
       "image": "/images/feed/feed-234a8f36d7b3.jpg",
       "source": "Polygon",
@@ -356,29 +529,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 34,
       "url": "https://www.polygon.com/doctor-who-movie-2027/",
       "image": "/images/feed/feed-04d7db360d62.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-abf2792c99e9",
-      "title": "Verizon is giving away gift cards, VIP vacations, and more through Shine this December",
-      "excerpt": "No purchase or phone upgrade is required to participate.",
-      "body": "TL;DR Verizon has revealed 17 daily Shine reward drops and five weekly sweepstakes for the 2026 holiday season. Rewards include Amazon and Disney gift cards, entertainment offers, and VIP trips to Universal Orlando Resort and NHL All-Star festivities. Eligible Verizon postpaid and Fios customers can participate through My Verizon app without making a purchase. Verizon is giving both prepaid and postpaid customers more reasons to stick around this holiday season. Fresh off cutting prepaid plan prices and introducing a new $45 unlimited plan , the carrier has also detailed a month-long lineup of gift cards, entertainment deals, merchandise, and VIP experiences that eligible postpaid and Fios customers can access through Verizon Shine.",
-      "author": "Hillary Keverenge",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 32,
-      "url": "https://www.androidauthority.com/verizon-shine-holiday-rewards-3742926/",
-      "image": "/images/feed/feed-abf2792c99e9.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -395,67 +549,10 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 43,
       "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
       "image": "/images/feed/feed-60d12c0b8eed.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-3ca5c73245af",
-      "title": "Galaxy S27 prices may have leaked, and the Pro looks dangerously close to Ultra territory",
-      "excerpt": "Prepare your wallets.",
-      "body": "TL;DR A Greek outlet claims to have European pricing information for the entire Galaxy S27 series. The Galaxy S27 will apparently start at €1,149, while the S27 Ultra is said to cost around €1,650. The outlet also claims the phones will launch in February instead of January. Samsung’s Galaxy S27 series is still a few weeks away from its expected launch window, but pricing leaks have been trickling in for a while. After first hearing about a possible price hike and later seeing Samsung’s reported pricing targets , we now have another leak claiming to show what the phones could cost in Europe. The leak comes from Techmaniacs , a Greek tech site that says it has exclusive information on the Galaxy S27 series’ pricing.",
-      "author": "Akshay Gangwar",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Galaxy S"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://www.androidauthority.com/galaxy-s27-prices-leak-3742923/",
-      "image": "/images/feed/feed-3ca5c73245af.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-eb2ec1a97883",
-      "title": "Google’s Fitbit Air reportedly outsold WHOOP to become the top-selling screenless band",
-      "excerpt": "Google is beating WHOOP at its own game.",
-      "body": "TL;DR Global wearable band shipments grew 2.9% year-on-year in Q3 2026 to 56.2 million units, according to a new report. Google’s Fitbit Air led the category, shipping more devices than WHOOP’s fitness bands. The average selling price for basic bands and smartwatches also rose to record highs of $64 and $434, respectively. The last two quarters weren’t exactly strong for the wearables market. However, it’s finally growing again, and screenless fitness bands like the Fitbit Air seem to be driving increased interest in the basic fitness bands market. According to a new Omdia report , global wearable band shipments rose 2.9% year-on-year to 56.2 million units in Q3 2026. That follows a turbulent period over the last two quarters, with shipments declining by 2% in Q2 2026.",
-      "author": "Akshay Gangwar",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.androidauthority.com/google-fitbit-air-outsold-whoop-report-3742880/",
-      "image": "/images/feed/feed-eb2ec1a97883.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-5de11178ec8e",
-      "title": "Attack on Titan 3 Review",
-      "excerpt": "Acrobatic action and dangerous world mostly make up for an otherwise bumpy expedition.",
-      "body": "Reviewed by Elijah Gonzalez When Attack on Titan first aired in 2013, its macabre hook caught eyes and turned stomachs, and it didn’t take long before this nihilistic military epic about soldiers battling giants with steampunk grappling hooks and boxcutter swords was a global hit. But despite its massive impact in the anime and manga scenes, Attack on Titan hasn’t had nearly the same influence on the world of video games, and not for lack of trying. Koei Tecmo is taking another big swing at changing that with Attack on Titan 3, a fast-paced action RPG that adapts the 94-episode series from beginning to end.",
-      "author": "Tom Marks",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://www.ign.com/articles/attack-on-titan-3-review",
-      "image": "/images/feed/feed-5de11178ec8e.jpg",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -473,7 +570,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 48,
       "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
       "image": "/images/feed/feed-53aa1281cdff.jpg",
       "source": "BleepingComputer",
@@ -492,7 +589,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 32,
       "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
       "image": "/images/feed/feed-b887e04243b4.png",
       "source": "The Hacker News",
@@ -511,7 +608,7 @@
         "Generative Ai"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 51,
       "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
       "image": "/images/feed/feed-cd7a4a309d0d.jpg",
       "source": "Hacker News",
@@ -530,29 +627,10 @@
         "Ransomware"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 52,
       "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
       "image": "/images/feed/feed-1645a16603d0.png",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-4ea59d5b663e",
-      "title": "Dispatch Season 2 Confirmed by AdHoc Studio in New Teaser Video",
-      "excerpt": "Developer AdHoc Studio has confirmed that Dispatch Season 2 is officially in development.",
-      "body": "Developer AdHoc Studio has confirmed that Dispatch Season 2 is officially in development. The team behind the episodic superhero story game confirmed it is writing, developing, and self-publishing a follow-up with a teaser video posted alongside the live Dispatch: Night Shift event in Los Angeles today. Although the clip features little more than an animated script with the Dispatch Season 2 logo, the studio shared few additional early details in a post on its website . &quot;When we started AdHoc, we wanted to prove that an independent studio could raise the bar for people’s expectations around narrative focused games,&quot; co-creative director and executive producer Nick Herman said in a statement.",
-      "author": "Michael Cripe",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://www.ign.com/articles/dispatch-season-2-confirmed-by-adhoc-studio-in-new-teaser-video",
-      "image": "/images/feed/feed-4ea59d5b663e.png",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -568,7 +646,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 31,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
       "image": "/images/feed/feed-3e86fa06a401.jpg",
       "source": "NASA Breaking News",
@@ -587,29 +665,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 34,
       "url": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/",
       "image": "/images/feed/feed-692eb0a97172.jpg",
       "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-0b78fb37e81a",
-      "title": "36 Years Later, Kevin Bacon's Legendary Sci-Fi Thriller Is Free to Watch on YouTube",
-      "excerpt": "Careful, they sense vibrations",
-      "body": "There are surprisingly few movies that have genuinely universal acclaim. You can almost always find somebody who didn't care for even the most popular film. Sometimes they're simply a contrarian looking for attention or an ideologue with an axe to grind, but there are often valid reasons behind someone's dislike. That's part of the point of criticism as a field of inquiry. You learn more about your own opinions and why you have them by reading other people's informed takes.",
-      "author": "Thomas Hindmarch",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://www.polygon.com/tremors-free-youtube/",
-      "image": "/images/feed/feed-0b78fb37e81a.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -625,30 +684,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 31,
       "url": "https://cleantechnica.com/2026/12/03/us-offshore-wind-wins-trump-loses-baaja/",
       "image": "/images/feed/feed-7e5d8f8d5082.jpg",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-ec6f84244ac9",
-      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acroni…",
-      "body": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Thursday added a high-severity security flaw impacting the Acronis Backup plugin for cPanel and WebHost Manager (WHM) and the Acronis Backup extension for Plesk for Linux to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, CVE-2026-87887 (CVSS score: 7.5), has been",
-      "author": "info@thehackernews.com (The Hacker News)",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Exploit",
-        "Hacker"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-      "image": "/images/feed/feed-ec6f84244ac9.jpg",
-      "source": "The Hacker News",
       "isLive": true
     },
     {
@@ -664,7 +703,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 40,
       "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble",
       "image": "/images/feed/feed-5ac77b640acb.jpg",
       "source": "Hacker News",
@@ -683,7 +722,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 53,
       "url": "https://cleantechnica.com/2026/12/03/laser-drilling-geothermal-superhot-terrawave/",
       "image": "/images/feed/feed-623b1b174c2d.png",
       "source": "CleanTechnica",
@@ -702,30 +741,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 50,
       "url": "https://cleantechnica.com/2026/12/03/behind-the-meter-energy-storage-inside-residential-multifamily-buildings-a-year-of-success/",
       "image": "/images/feed/feed-aa01d96a33f7.png",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-0394e0ab3b61",
-      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
-      "excerpt": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]",
-      "body": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Data Breach, Breach. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Lawrence Abrams",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Data Breach",
-        "Breach"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-      "image": "/images/feed/feed-0394e0ab3b61.jpg",
-      "source": "BleepingComputer",
       "isLive": true
     },
     {
@@ -742,7 +761,7 @@
         "Vehicle"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 33,
       "url": "https://cleantechnica.com/2026/12/03/sustainability-partners-begins-delivery-of-130-electric-vehicles-ordered-by-new-mexico-dot/",
       "image": "/images/feed/feed-d0fc20e44ae8.webp",
       "source": "CleanTechnica",
@@ -761,7 +780,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 53,
       "url": "https://cleantechnica.com/2026/12/03/from-solar-ebos-to-rapidly-deployable-power-voltage-energy-addresses-evolving-infrastructure-challenges/",
       "image": "/images/feed/feed-d2b6aa462c79.jpg",
       "source": "CleanTechnica",
@@ -780,7 +799,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 44,
       "url": "https://electrek.co/2026/12/03/musk-tesla-cybercab-sales-mkbhd-bet-shareholder-meeting/",
       "image": "/images/feed/feed-502744c62984.jpg",
       "source": "Electrek",
@@ -799,7 +818,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 31,
       "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Cash.jpg?resize=1200,923",
       "source": "TechCrunch",
@@ -818,7 +837,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 49,
       "url": "https://cleantechnica.com/2026/12/03/the-solstice-project-expands-access-to-zero-cost-solar-energy-for-local-homeowners/",
       "image": "/images/feed/feed-1cd33f168476.png",
       "source": "CleanTechnica",
@@ -837,7 +856,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 32,
       "url": "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence",
       "image": "/images/feed/feed-99a6ac2b0db2.jpg",
       "source": "The Verge",
@@ -856,7 +875,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 39,
       "url": "https://www.space.com/astronomy/mars/tiny-tardigrades-could-survive-on-mars-for-1-000-years-scientists-say",
       "image": "/images/feed/feed-5ec996fc1f98.jpg",
       "source": "Space.com",
@@ -875,7 +894,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 34,
       "url": "https://techcrunch.com/2026/12/03/tesla-and-spacex-arent-merging-yet-we-cannot-guarantee-that-we-will/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/elon-musk-tesla-shareholder-meeting-2026.jpg?resize=1200,628",
       "source": "TechCrunch",
@@ -894,29 +913,10 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 35,
       "url": "https://www.wired.com/story/uncanny-valley-podcast-jensen-huangs-i-dont-recall-testimony/",
       "image": "/images/feed/feed-f5cc41b0b149.jpg",
       "source": "Wired",
-      "isLive": true
-    },
-    {
-      "id": "feed-7336935146e6",
-      "title": "NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years",
-      "excerpt": "Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for…",
-      "body": "Photo of Dr. Lori Glaze Credit: NASA Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years. Glaze has led NASA’s human spaceflight endeavors during a pivotal time for the nation, as NASA returned Americans to the lunar environment during Artemis II, established a Moon Base Program, and marked more than 25 years of continuous human presence on the International Space Station.",
-      "author": "Jennifer M. Dooren",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/",
-      "image": "/images/feed/feed-7336935146e6.png",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -932,7 +932,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 41,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
       "image": "/images/feed/feed-3e3b545a4ab6.jpg",
       "source": "The Verge",
@@ -940,16 +940,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: How to install self-hosted Dify with Docker and HTTPS on a VPS",
-    "DEV.TO: Como instalar o Dify self-hosted com Docker e HTTPS numa VPS",
-    "DEV.TO: Sol's Take: Friday — October 16, 2026",
-    "POLYGON: Tim Burton's Forgotten 10/10 Fantasy Masterpiece is Officially Streaming on Netflix",
-    "DEV.TO: Creating Column-Line Combo Charts with a Secondary Axis in Excel Using Python",
-    "DEV.TO: I'm a bad singer, so I built an app that shows me where I'm off-key",
-    "DEV.TO: Behavioral Design Patterns: Strategy, Observer and Command",
-    "DEV.TO: I let my coding agents decide without me, and judged them afterwards",
-    "ANDROID AUTHORITY: Google Maps has an AI road trip planner — here’s how to use it",
-    "MIT TECH REVIEW: Air-breathing engines are in a race for the lowest Earth orbits"
+    "DEV.TO: The Same Numbers, a Different World",
+    "DEV.TO: Graph Databases: When Relationships Are the Data",
+    "DEV.TO: 1,186 empty comments sit between the words of our pages, and 213 more are Suspense boundaries with nothing in them",
+    "DEV.TO: How a data-theme Attribute Changes an Application’s Color Palette",
+    "DEV.TO: 3,622 paragraphs on our website, 35 per cent of them ten words or fewer, and the longest one is a contract",
+    "DEV.TO: Splitting Pasted Records Without Breaking URLs: Delimiter Detection in JavaScript",
+    "DEV.TO: Standardizing SSR Safety and Async State Across 30+ Custom React Hooks",
+    "ANDROID AUTHORITY: Pixel 11 Pro XL vs iPhone 18 Pro Max camera shootout: Which is the best pocket camera?",
+    "KOTAKU: It’s Official! Dispatch Is Getting A Season 2",
+    "SPACE.COM: The Geminid meteor shower has begun! What to expect from one of the best shooting star displays of 2026"
   ],
   "sectionVideos": {}
 }
