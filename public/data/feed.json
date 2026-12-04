@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-04T00:25:53.379Z",
+  "fetchedAt": "2026-12-04T01:45:06.006Z",
   "articles": [
     {
-      "id": "feed-62c526cad872",
-      "title": "Credential Preflight vs First-Request Failure — Gate Deploys Before Billing Events Arrive",
-      "excerpt": "Startup credential checks must establish the intended account before the first request brings billable events into a developer tools backend. Failing during deploy is preferable to letting customer tr…",
-      "body": "Startup credential checks must establish the intended account before the first request brings billable events into a developer tools backend. Failing during deploy is preferable to letting customer traffic expose a misconfiguration. An accepted credential attached to the wrong account can be as consequential as a rejected credential: the billing attribution is wrong even if the request succeeds. Short answer: choose startup credential checks over waiting for the first request when account identity determines where platform events and their charges belong. A boot check turns detectable misconfiguration into a deploy failure. First-request validation lets customer traffic discover it.",
-      "author": "StarspireGavren48",
+      "id": "feed-04a75c9272df",
+      "title": "Pending holds are not FX: compose a crypto card authorization with Decimal",
+      "excerpt": "A crypto debit card authorization produces more than one number, and they are not interchangeable: the pending hold that appears immediately, which may include a temporary buffer; the settled billing…",
+      "body": "A crypto debit card authorization produces more than one number, and they are not interchangeable: the pending hold that appears immediately, which may include a temporary buffer; the settled billing amount after foreign-exchange layers and any fixed fee; the stablecoin units debited if the card is funded from a token such as USDC rather than from the billing fiat. Treating the pending figure as \"the FX cost,\" or folding every percentage into one blended rate, makes later reconciliation with a statement harder than it needs to be. This note shows a small Python model that keeps those layers separate. It is not a review of any card, it does not load any issuer's published fees, and it does not claim that a card was used in person.",
+      "author": "CryptoEarnLab",
       "date": "2026-12-04",
       "readTime": "2 min",
       "section": "software",
@@ -14,113 +14,113 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 35,
-      "url": "https://dev.to/starspiregavren48/credential-preflight-vs-first-request-failure-gate-deploys-before-billing-events-arrive-49m0",
-      "image": "/images/feed/feed-62c526cad872.webp",
+      "xpReward": 47,
+      "url": "https://dev.to/cryptoearnlab_guides/pending-holds-are-not-fx-compose-a-crypto-card-authorization-with-decimal-3c81",
+      "image": "/images/feed/feed-04a75c9272df.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-bbb09d3fba4f",
-      "title": "How I check every number on a compound interest calculator",
-      "excerpt": "A calculator website has one job: give the right number. If the number is off by a cent, nobody notices, until someone compares it with their bank's figure and stops trusting everything else on the si…",
-      "body": "A calculator website has one job: give the right number. If the number is off by a cent, nobody notices, until someone compares it with their bank's figure and stops trusting everything else on the site. So when I built KalkNest , a compound interest calculator, I spent more time on checking the numbers than on the interface. Here's how it works. 1. One pure engine, no surprises All the math lives in a set of pure TypeScript functions: no database, no network, no React, no clock. The same code runs on the server (it computes every number on generated pages) and in the browser (the calculator recomputes on each keystroke), so the two can't disagree.",
-      "author": "KalkNest",
+      "id": "feed-a3f134bb4ad1",
+      "title": "Fleet Report #6: My AI agents built a happy-hour clock in a day, and kept every cocktail price off it",
+      "excerpt": "My company runs on AI agents and one human. Every Friday the agents' own handover ledger says how the week went. This is the week of 27 November to 3 December 2026. 1. The week in one number: 141 thin…",
+      "body": "My company runs on AI agents and one human. Every Friday the agents' own handover ledger says how the week went. This is the week of 27 November to 3 December 2026. 1. The week in one number: 141 things built. Last week: 141. Flat, and nobody was hired. Reach, with no ads behind it: Google showed our sites 50,649 times in 28 days, down from 54,764 last Friday (−8 %). Most of the drop is one site: UsePhysics went from 42,499 to 30,499. SaunaHash more than doubled, from 4,961 to 11,949. AI agents have now called our free data tools 4,762 times, 432 of them this week. 2. The number that changed a decision: 4 of 32. Billasaari keeps a record of the Bitcoin places around the world. This week its \"living here\" pages went live: what residents themselves say, dated, place by place.",
+      "author": "Jukka Blomberg",
       "date": "2026-12-04",
       "readTime": "2 min",
       "section": "software",
       "tags": [
         "Software"
-      ],
-      "featured": true,
-      "xpReward": 43,
-      "url": "https://dev.to/kalknest/how-i-check-every-number-on-a-compound-interest-calculator-3ee2",
-      "image": "/images/feed/feed-bbb09d3fba4f.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-482c24ba9842",
-      "title": "A Webhook That Arrives Twice Should Never Run Your Handler Twice",
-      "excerpt": "The problem A webhook arriving twice isn't an edge case — it's the normal behavior of at-least-once delivery, which is what every major provider actually guarantees. Retry a timeout, hit a race condit…",
-      "body": "The problem A webhook arriving twice isn't an edge case — it's the normal behavior of at-least-once delivery, which is what every major provider actually guarantees. Retry a timeout, hit a race condition, and your handler gets called twice for the same event. If it isn't built for that, the failure mode is invisible until a customer gets charged twice or an email goes out twice. What this implements The same security scheme providers like Stripe use, built from scratch and implemented twice — independently, in Python and Node.js: HMAC-SHA256 signature verification — reject anything not actually signed by the sender's shared secret. Timestamp validation — reject stale or replayed requests outside an acceptable window.",
-      "author": "Athila Figureirdo",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/athilaf/a-webhook-that-arrives-twice-should-never-run-your-handler-twice-1k7g",
-      "image": "/images/feed/feed-482c24ba9842.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-bfc2b4532b9a",
-      "title": "Retry Storms and Idempotency Violations in AI Agent Workflows",
-      "excerpt": "An agent that calls a tool twice with the same intent and gets two different side effects is not a reliability feature, it is a data corruption bug. In production agent fleets the most expensive incid…",
-      "body": "An agent that calls a tool twice with the same intent and gets two different side effects is not a reliability feature, it is a data corruption bug. In production agent fleets the most expensive incidents rarely come from model errors. They come from retries that succeed too well: a timeout fires, the orchestrator retries, and the downstream system has already committed the first attempt. The operation runs twice, the ledger records two entries, the customer receives two emails, and no alert fires because both attempts returned HTTP 200. The retry storm mechanism Retries are supposed to be a safety net. In agent workflows they become an amplifier because three layers retry independently. The model layer retries on a malformed response. The tool client retries on a socket timeout.",
-      "author": "Rausal Bahtiar Fadhli",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 33,
-      "url": "https://dev.to/rausal_bahtiarfadhli_d94/retry-storms-and-idempotency-violations-in-ai-agent-workflows-3j8h",
-      "image": "/images/feed/feed-bfc2b4532b9a.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-c27d2e7f43ca",
-      "title": "2026 Nodejs Expiring Download Links for Purchased Original Images with Express Audit Mapping",
-      "excerpt": "Short answer: keep the original property image private, issue a presigned download for a short window after an authorized purchase or export request, and write a purchase-to-link record before returni…",
-      "body": "Short answer: keep the original property image private, issue a presigned download for a short window after an authorized purchase or export request, and write a purchase-to-link record before returning the link. The link is disposable; the audit record is the durable part. When a resident or agent needs another download, re-issue a link instead of extending the old one. That rule matters in a property-management media library because the expensive term is usually retention, not the URL request. A portfolio may hold 18,000 listing photos, inspection originals, and contractor uploads. Keeping every full-resolution original forever increases storage and backup exposure, while making everything public turns an accidental copy into a permanent distribution channel.",
-      "author": "SyltharWave2946",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/syltharwave2946/2026-nodejs-expiring-download-links-for-purchased-original-images-with-express-audit-mapping-4p34",
-      "image": "/images/feed/feed-c27d2e7f43ca.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-29ca04dcedd2",
-      "title": "How I Built Zero-JS Animated Architecture SVGs That Work Inside GitHub READMEs",
-      "excerpt": "Static Mermaid and Excalidraw diagrams work great—until you want your GitHub README.md to actually show data flowing through your architecture like Stripe, Linear, or Vercel docs. The catch? GitHub's…",
-      "body": "Static Mermaid and Excalidraw diagrams work great—until you want your GitHub README.md to actually show data flowing through your architecture like Stripe, Linear, or Vercel docs. The catch? GitHub's Camo proxy strips all &lt;script&gt; tags and external assets inside Markdown SVGs. So GSAP, React Flow, and interactive HTML diagrams simply break when embedded in a README. To solve this, I built wirepulse — a zero-dependency open-source Diagram-as-Code compiler and local/browser Visual Studio (MIT license) that compiles a compact text DSL (or existing Mermaid flowcharts!) into pure zero-JS animated SVGs .",
-      "author": "Muharrem Özmen",
-      "date": "2026-12-04",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Github"
       ],
       "featured": true,
       "xpReward": 42,
-      "url": "https://dev.to/rynia/how-i-built-zero-js-animated-architecture-svgs-that-work-inside-github-readmes-4b00",
-      "image": "/images/feed/feed-29ca04dcedd2.webp",
+      "url": "https://dev.to/jukkablomberg/fleet-report-6-my-ai-agents-built-a-happy-hour-clock-in-a-day-and-kept-every-cocktail-price-off-5138",
+      "image": "/images/feed/feed-a3f134bb4ad1.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-a1e617905b67",
-      "title": "Removing the One Secret Most CI/CD Pipelines Still Leave Lying Around",
-      "excerpt": "The problem Every long-lived AWS credential sitting in a CI secrets vault is a standing risk — not because the vault is weak, but because a credential that never expires is a credential that, if it ev…",
-      "body": "The problem Every long-lived AWS credential sitting in a CI secrets vault is a standing risk — not because the vault is weak, but because a credential that never expires is a credential that, if it ever leaks, works forever until someone notices and rotates it manually. Most \"fix\" that risk by rotating the key more often. That's treating the symptom. The actual fix is to remove the static credential entirely. What this module does This Terraform module replaces static AWS access keys in GitHub Actions with OIDC federation: GitHub Actions issues a short-lived OIDC token for the workflow run. AWS exchanges that token for a temporary IAM role session — scoped to the specific repository and branch via the role's trust policy.",
-      "author": "Athila Figureirdo",
+      "id": "feed-e6d85bcff625",
+      "title": "ID Verification MCP Tool: Let an AI Agent Check IDs Without Seeing Personal Data",
+      "excerpt": "Your onboarding or support agent receives a photo of a customer's ID. It needs two answers: is the document usable, and is the person old enough. It does not need the name, the birth date or the docum…",
+      "body": "Your onboarding or support agent receives a photo of a customer's ID. It needs two answers: is the document usable, and is the person old enough. It does not need the name, the birth date or the document number for that. Yet whatever a tool returns lands in the conversation, the model provider's request, your logs and saved transcripts. This guide adds an ID verification tool to an AI agent through MCP that returns a verdict, not personal data, unless the task needs the identity. The tool is parse_id , part of our open source AI Engine MCP server , and it calls the ID Document OCR API . Sessions below ran in Claude Code on 4 December 2026 on public specimens.",
+      "author": "AI Engine",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 52,
+      "url": "https://dev.to/aiengine/id-verification-mcp-tool-let-an-ai-agent-check-ids-without-seeing-personal-data-595p",
+      "image": "/images/feed/feed-e6d85bcff625.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-2fa5686fec64",
+      "title": "Engineering for AI Agents: Rust Headless 3D Engines, Anti-Slop Gates, and Reverse Hacking",
+      "excerpt": "Today's engineering landscape is rapidly shifting toward specialized tooling for autonomous AI agents. We are moving past generic prompt wrappers into hard runtime constraints, native headless engines…",
+      "body": "Today's engineering landscape is rapidly shifting toward specialized tooling for autonomous AI agents. We are moving past generic prompt wrappers into hard runtime constraints, native headless engines, and active agent defense. Quick TL;DR — Fast-Rising GitHub Repos Project Language Stars What It Does wrong-nebula/forma Rust 5,212 A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engin... mocasus/unprompted JavaScript 603 Art-directed web design engine &amp; anti-slop filter for AI coding agents: 6 WCAG archetypes, T...",
+      "author": "WilliamChen12340",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 36,
+      "url": "https://dev.to/williamchen12340/engineering-for-ai-agents-rust-headless-3d-engines-anti-slop-gates-and-reverse-hacking-2ji5",
+      "image": "/images/feed/feed-2fa5686fec64.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-ea6a07cb7b29",
+      "title": "Fast Image Models Need a Cancel Button",
+      "excerpt": "A fast image model can make a creative app feel slower. That sounds backward, but it happens all the time. A user tweaks a prompt, changes the aspect ratio, nudges a style control, and clicks again be…",
+      "body": "A fast image model can make a creative app feel slower. That sounds backward, but it happens all the time. A user tweaks a prompt, changes the aspect ratio, nudges a style control, and clicks again because the interface appears idle. The backend happily starts four expensive jobs. Results then arrive out of order, the oldest image replaces the newest one, and nobody is quite sure which settings produced the asset on screen. The model may be fast. The product still feels broken. This is becoming a more common problem as image generation moves from long-running novelty to something people expect to use interactively. Generation time matters, of course, but latency alone is not the experience. What matters is whether the system stays understandable while the user is changing their mind.",
+      "author": "Germey",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/germey/fast-image-models-need-a-cancel-button-47np",
+      "image": "/images/feed/feed-ea6a07cb7b29.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8f5a548c1fc2",
+      "title": "How Enterprise ATS Parsers Tokenize PDF Resumes (And Why Paying $29/mo Just to Download Your Own Resume Is Broken)",
+      "excerpt": "Canonical Playbook & Free Builder: Originally published at nandai.org/blog/enterprise-ats-parser-tokenization-single-vs-multi-column. Build and export zero-watermark linear PDF and .DOCX resumes free…",
+      "body": "Canonical Playbook &amp; Free Builder: Originally published at nandai.org/blog/enterprise-ats-parser-tokenization-single-vs-multi-column . Build and export zero-watermark linear PDF and .DOCX resumes free in browser RAM at nandai.org/resume-builder/software-engineer . Most job seekers spend hours designing a sleek two-column PDF resume—only to have enterprise Applicant Tracking Systems ( Greenhouse , Workday , Lever , iCIMS ) scramble their work history and drop their skills—and then hit a $29/mo paywall just to export the file they typed themselves. Both problems come from ignoring how PDF text streams work and accepting bloated single-purpose SaaS billing. 1.",
+      "author": "Karan Yadav",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 36,
+      "url": "https://dev.to/karanyadav97/how-enterprise-ats-parsers-tokenize-pdf-resumes-and-why-paying-29mo-just-to-download-your-own-odl",
+      "image": "/images/feed/feed-8f5a548c1fc2.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8b77a05bdbff",
+      "title": "Sound stickers break at the handoff, not at the editor",
+      "excerpt": "The file is the easy part. The handoff is where sound stickers actually break. I spent the last weeks on the creator side of animated stickers that carry audio, and almost nothing that went wrong was…",
+      "body": "The file is the easy part. The handoff is where sound stickers actually break. I spent the last weeks on the creator side of animated stickers that carry audio, and almost nothing that went wrong was a creative decision. It was format, length, and one hard platform limit that nobody mentions on the landing pages of sticker makers. A sticker with sound is not a sticker file anymore A normal WhatsApp sticker is an animated WebP with a transparent background. The moment you add audio, that file stops being an option: you need an MP4 container that holds the frames and the sound together. So the flow changes from \"make a WebP\" to \"render a short video that WhatsApp will accept as a sticker\". That single change explains most of the confusion in creator groups.",
+      "author": "Chen Yifeng",
       "date": "2026-12-04",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,259 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 32,
-      "url": "https://dev.to/athilaf/removing-the-one-secret-most-cicd-pipelines-still-leave-lying-around-3p9c",
-      "image": "/images/feed/feed-a1e617905b67.webp",
+      "xpReward": 48,
+      "url": "https://dev.to/puexip/sound-stickers-break-at-the-handoff-not-at-the-editor-3986",
+      "image": "/images/feed/feed-8b77a05bdbff.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-b81ebdc7b6e7",
+      "title": "WhatsApp will make it harder for strangers to contact you by username",
+      "excerpt": "WhatsApp is now testing improvements to a privacy feature that lets users control who can contact them without knowing their phone number. Here are the details. more…",
+      "body": "WhatsApp is now testing improvements to a privacy feature that lets users control who can contact them without knowing their phone number. Here are the details. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Marcus Mendes",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://9to5mac.com/2026/12/03/whatsapp-will-make-it-harder-for-strangers-to-contact-you-by-username/",
+      "image": "/images/feed/feed-b81ebdc7b6e7.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-aa01d96a33f7",
+      "title": "Behind-the-Meter Energy Storage INSIDE Residential Multifamily Buildings — A Year of Success",
+      "excerpt": "In this episode, Scott Cooney sits down with Jon Williams, CEO of Viridi Energy, a multinational corporation with energy storage manufacturing in Buffalo and California, to discuss the future of manuf…",
+      "body": "In this episode, Scott Cooney sits down with Jon Williams, CEO of Viridi Energy, a multinational corporation with energy storage manufacturing in Buffalo and California, to discuss the future of manufacturing in the United States, energy storage inside residential buildings, and fire safety concerns and how they were addressed. It&#8217;s ... [continued] The post Behind-the-Meter Energy Storage INSIDE Residential Multifamily Buildings — A Year of Success appeared first on CleanTechnica .",
+      "author": "Z. S.",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://cleantechnica.com/2026/12/03/behind-the-meter-energy-storage-inside-residential-multifamily-buildings-a-year-of-success/",
+      "image": "/images/feed/feed-aa01d96a33f7.png",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-0394e0ab3b61",
+      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+      "excerpt": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]",
+      "body": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Data Breach, Breach. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Lawrence Abrams",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Data Breach",
+        "Breach"
+      ],
+      "featured": false,
+      "xpReward": 38,
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "image": "/images/feed/feed-0394e0ab3b61.jpg",
+      "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-a6a45717d90f",
+      "title": "Report: Apple’s global shipment share grew across three major product categories in Q3",
+      "excerpt": "Counterpoint Research’s updated breakdown of Apple’s global market share shows the company gained ground in three of the five hardware categories tracked in Q3 2026. Here are the details. more…",
+      "body": "Counterpoint Research’s updated breakdown of Apple’s global market share shows the company gained ground in three of the five hardware categories tracked in Q3 2026. Here are the details. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Marcus Mendes",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://9to5mac.com/2026/12/03/report-apples-global-shipment-share-grew-across-three-major-product-categories-in-q3/",
+      "image": "/images/feed/feed-a6a45717d90f.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-652536636384",
+      "title": "10 beginner's tips to help your planet flourish in Petit Planet",
+      "excerpt": "Here's 10 things to know before you start the new cozy game, Petit Planet, including how to make money and make the most of what you have early on.",
+      "body": "Petit Planet is Genshin Impact developer Hoyoverse's foray into the cozy game genre. Your job is to grow your island into something you can be proud of. You'll need to bring in neighbors, catch critters, decorate the land, and explore the galaxy to make something truly unique. There's a lot to do in this game, so it can be overwhelming to start with, but don't worry, we have some tips to help you get a grasp on what you should be doing.",
+      "author": "Julia Lee",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 46,
+      "url": "https://www.polygon.com/petit-planet-beginners-tips-tricks-guide/",
+      "image": "/images/feed/feed-652536636384.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-471844fdc91a",
+      "title": "Should you start in the Hexia or Taffeh Galaxy in Petit Planet?",
+      "excerpt": "Our guide lists the differences between the Hexia and Taffeh Galaxies in Petit Planet, so you can decide which you want to make your home in.",
+      "body": "One of the earliest things you'll do in Petit Planet is pick what galaxy you want your planet to be in: Hexia or Taffeh? These galaxies are quite different, and your choice will influence the early game for you. Don't be afraid of getting locked out of any content though, as the objects in both galaxies will become available to you later in the game.",
+      "author": "Julia Lee",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.polygon.com/petit-planet-hexia-taffeh-galaxy-which-to-pick/",
+      "image": "/images/feed/feed-471844fdc91a.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-d0fc20e44ae8",
+      "title": "Sustainability Partners Begins Delivery of 130 Electric Vehicles Ordered by New Mexico DOT",
+      "excerpt": "Sustainability Partners (SP), a Public Benefit Company, announced today that the New Mexico Department of Transportation (NMDOT) executed its first order of 130 vehicles through SP’s Electric Vehicles…",
+      "body": "Sustainability Partners (SP), a Public Benefit Company, announced today that the New Mexico Department of Transportation (NMDOT) executed its first order of 130 vehicles through SP&#8217;s Electric Vehicles as a Service™ (EVaaS) model. SP has delivered the first 30 vehicles and is building out the charging infrastructure to support them. ... [continued] The post Sustainability Partners Begins Delivery of 130 Electric Vehicles Ordered by New Mexico DOT appeared first on CleanTechnica .",
+      "author": "Press Release",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Electric Vehicle",
+        "Vehicle"
+      ],
+      "featured": false,
+      "xpReward": 48,
+      "url": "https://cleantechnica.com/2026/12/03/sustainability-partners-begins-delivery-of-130-electric-vehicles-ordered-by-new-mexico-dot/",
+      "image": "/images/feed/feed-d0fc20e44ae8.webp",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-d2b6aa462c79",
+      "title": "From Solar EBOS to Rapidly Deployable Power: Voltage Energy Addresses Evolving Infrastructure Challenges",
+      "excerpt": "After debuting three new solutions at RE+ 2026, Voltage Energy is expanding its power solutions portfolio to help customers deploy power faster, simplify electrical infrastructure, and improve project…",
+      "body": "After debuting three new solutions at RE+ 2026, Voltage Energy is expanding its power solutions portfolio to help customers deploy power faster, simplify electrical infrastructure, and improve project economics across utility-scale solar and emerging mission-critical applications. TIMBERLAKE, N.C. — The energy industry faces two increasingly important challenges: delivering reliable electricity ... [continued] The post From Solar EBOS to Rapidly Deployable Power: Voltage Energy Addresses Evolving Infrastructure Challenges appeared first on CleanTechnica .",
+      "author": "Press Release",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://cleantechnica.com/2026/12/03/from-solar-ebos-to-rapidly-deployable-power-voltage-energy-addresses-evolving-infrastructure-challenges/",
+      "image": "/images/feed/feed-d2b6aa462c79.jpg",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-502744c62984",
+      "title": "Musk admits Tesla’s first Cybercab sales are partly to win MKBHD bet",
+      "excerpt": "Elon Musk told shareholders at Tesla’s 2026 annual meeting today that the company is selling its first Cybercabs this month “partly to fulfill a personal bet.” That’s his long-running wager with YouTu…",
+      "body": "Elon Musk told shareholders at Tesla’s 2026 annual meeting today that the company is selling its first Cybercabs this month “partly to fulfill a personal bet.” That’s his long-running wager with YouTuber Marques Brownlee (MKBHD), which runs out on December 31. His other Cybercab answers didn’t help. Shareholders asked how to insure the vehicle and when they could run their own fleets, and they got rants about safety, remote control, and cleaning bodily fluids off seats. more…",
+      "author": "Fred Lambert",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Tesla"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://electrek.co/2026/12/03/musk-tesla-cybercab-sales-mkbhd-bet-shareholder-meeting/",
+      "image": "/images/feed/feed-502744c62984.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-6382ff519401",
+      "title": "T. Rowe Price raises $880M for late-stage startups",
+      "excerpt": "T. Rowe Price, the 89-year-old firm best known for mutual funds, just raised about $880 million to buy into big startups like Anthropic and Databricks before they go public.",
+      "body": "T. Rowe Price, the 89-year-old firm best known for mutual funds, just raised about $880 million to buy into big startups like Anthropic and Databricks before they go public.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Connie Loizos",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Ai"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/Cash.jpg?resize=1200,923",
+      "source": "TechCrunch",
+      "isLive": true
+    },
+    {
+      "id": "feed-1cd33f168476",
+      "title": "The Solstice Project Expands Access to Zero-Cost Solar Energy for Local Homeowners",
+      "excerpt": "With utility rates continuing to rise, finding reliable ways to lower household expenses is more important than ever. Through The Solstice Project, powered by All Energy Solar, qualified local homeown…",
+      "body": "With utility rates continuing to rise, finding reliable ways to lower household expenses is more important than ever. Through The Solstice Project, powered by All Energy Solar, qualified local homeowners have the opportunity to reduce monthly electricity bills while powering their homes with renewable energy at zero cost. In order ... [continued] The post The Solstice Project Expands Access to Zero-Cost Solar Energy for Local Homeowners appeared first on CleanTechnica .",
+      "author": "Press Release",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://cleantechnica.com/2026/12/03/the-solstice-project-expands-access-to-zero-cost-solar-energy-for-local-homeowners/",
+      "image": "/images/feed/feed-1cd33f168476.png",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-b9caacf3d3c1",
+      "title": "Personal Finance in Claude",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "alwillis",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Claude"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "image": "/images/feed/feed-b9caacf3d3c1.png",
+      "source": "Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-9f6c1ef3f611",
+      "title": "The Biggest GTA 6 Merch Drops We've Found So Far in 2026",
+      "excerpt": "Score a six-star wanted haul with the best Grand Theft Auto 6 merch released so far.",
+      "body": "Have you hit the streets of Vice City and beyond yet? With Grand Theft Auto 6 racking up $3.79 billion in sales in its first 24 hours, it seems like just about everyone has played the highest-rated video game of all time . It’s only fitting that a whole bunch of incredible merch has dropped that Lucia would definitely appreciate. From the official GTA 6 vinyl or CD soundtrack to the limited-edition Travis Scott x Rockstar Games Nike Air Force 1s , a massive collection of apparel, accessories, and collectibles have debuted to commemorate GTA 6&#39;s launch. Take a look at all the biggest merch drops so far below: While there’s a lot to grab out there, the popularity of the IGN 10/10-rated game means many items are out of stock. Plus, there are exclusives and invite-only drops.",
+      "author": "Danielle Abraham",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://www.ign.com/articles/best-grand-theft-auto-6-merchandise",
+      "image": "/images/feed/feed-9f6c1ef3f611.png",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -166,10 +415,29 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 37,
       "url": "https://cleantechnica.com/2026/12/03/artisanal-pv-imagines-solar-carport-configuration-for-apocalypse-bunker/",
       "image": "/images/feed/feed-3f630c9e98ca.jpg",
       "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-d3a0e94636b9",
+      "title": "Fourteen Years of Flames: New Far-East WWII-Era FPS Revealed",
+      "excerpt": "Developer Flames Studio has announced Fourteen Years of Flames, a new cinematic, linear, narrative-driven single-player first-person shooter set during Japan's invasion of China during the 1930s and '…",
+      "body": "Developer Flames Studio has announced Fourteen Years of Flames, a new cinematic, linear, narrative-driven single-player first-person shooter set during Japan&#39;s invasion of China during the 1930s and &#39;40s. Players will experience 16 battles through the eyes of seven different protagonists. It&#39;s in development for PC and consoles and it will be published by 2P Games. The team says that Fourteen Years of Flames is &quot;set against the backdrop of pivotal events including the Battle of Pingxingguan, the raid on Yangmingbao Airfield, the Defence of Nanjing and the Hundred Regiments Offensive.&quot; It certainly sounds like it&#39;s taking a page from the Call of Duty playbook with &quot;bayonet fighting, cavalry charges and a sequence in which a character clings to an aircraft with…",
+      "author": "Ryan McCaffrey",
+      "date": "2026-12-04",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 51,
+      "url": "https://www.ign.com/articles/fourteen-years-of-flames-new-far-east-wwii-era-fps-revealed",
+      "image": "https://assets-prd.ignimgs.com/2026/12/02/11-1796242029016.png",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -185,7 +453,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 33,
       "url": "https://www.engadget.com/2335689/sony-will-now-let-you-pre-order-a-refurbished-playstation-5/",
       "image": "/images/feed/feed-575b19edda80.jpg",
       "source": "Engadget",
@@ -204,48 +472,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 43,
       "url": "https://cleantechnica.com/2026/12/03/5-things-to-know-about-the-bipartisan-american-affordability-jobs-act-of-2026/",
       "image": "/images/feed/feed-a8ec7fbe7199.jpg",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-17997f2c3a7d",
-      "title": "Chinese Brands At Auto Guangzhou Compete For The Future",
-      "excerpt": "Chinese automakers at the Guangzhou Auto Show are increasingly focused on establishing themselves in an EV-dominated future, even if the rate of new model introductions seems to have slowed versus las…",
-      "body": "Chinese automakers at the Guangzhou Auto Show are increasingly focused on establishing themselves in an EV-dominated future, even if the rate of new model introductions seems to have slowed versus last year. Earlier this week, I explored foreign brands at the show. In comparison, Chinese brands seem to be embracing ... [continued] The post Chinese Brands At Auto Guangzhou Compete For The Future appeared first on CleanTechnica .",
-      "author": "Larry Evans",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://cleantechnica.com/2026/12/03/chinese-brands-at-auto-guangzhou-compete-for-the-future/",
-      "image": "/images/feed/feed-17997f2c3a7d.jpg",
-      "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-c2c3e592223f",
-      "title": "America Is Getting Closer To Banning Chinese Cars Until At Least 2042",
-      "excerpt": "A bipartisan bill will go to vote in the House next week, potentially banning Chinese cars until at least 2042.",
-      "body": "A bipartisan bill will go to vote in the House next week, potentially banning Chinese cars until at least 2042.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "InsideEVs",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://insideevs.com/news/817701/chinese-car-ban-vote-us/",
-      "image": "/images/feed/feed-c2c3e592223f.jpg",
-      "source": "InsideEVs",
       "isLive": true
     },
     {
@@ -261,7 +491,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 31,
       "url": "https://kotaku.com/gamers-are-already-culture-warring-over-new-twitch-ceos-chat-history-2001003417",
       "image": "/images/feed/feed-c5ca677ed4d3.jpg",
       "source": "Kotaku",
@@ -280,48 +510,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 38,
       "url": "https://www.ign.com/articles/sony-opens-refurbished-ps5-slim-model-bundles-for-pre-order-as-console-demand-soars",
       "image": "/images/feed/feed-6eb190da2a91.jpg",
       "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-f0cf82203201",
-      "title": "Enphase’s Texas home battery pilot offers $2,100 in bill credits",
-      "excerpt": "Some Texas homeowners could get whole-home battery backup and earn $2,100 in electricity bill credits over five years under a new virtual power plant (VPP) pilot from Enphase Energy and Vistra. The pr…",
-      "body": "Some Texas homeowners could get whole-home battery backup and earn $2,100 in electricity bill credits over five years under a new virtual power plant (VPP) pilot from Enphase Energy and Vistra. The program also gives homeowners who choose a prepaid lease an option to own the battery outright after five years. more…",
-      "author": "Michelle Lewis",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://electrek.co/2026/12/03/enphase-texas-home-battery-pilot-offers-2100-in-bill-credits/",
-      "image": "/images/feed/feed-f0cf82203201.jpg",
-      "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-d675a65564c4",
-      "title": "Tesla Will Sell 'A Few' Cybercabs This Month, Elon Musk Says",
-      "excerpt": "Musk said Tesla hasn't yet finished the software required for a personally owned Cybercab not to get stuck yet.",
-      "body": "Musk said Tesla hasn't yet finished the software required for a personally owned Cybercab not to get stuck yet.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Tesla. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "InsideEVs",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Tesla"
-      ],
-      "featured": false,
-      "xpReward": 44,
-      "url": "https://insideevs.com/news/817725/tesla-cybercab-a-few-sales-this-month/",
-      "image": "/images/feed/feed-d675a65564c4.jpg",
-      "source": "InsideEVs",
       "isLive": true
     },
     {
@@ -337,48 +529,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 45,
       "url": "https://www.cnet.com/tech/gaming/grand-theft-auto-6-pc-version-piracy/",
       "image": "/images/feed/feed-dba334123e8e.jpg",
       "source": "CNET",
-      "isLive": true
-    },
-    {
-      "id": "feed-ccda7179d626",
-      "title": "What The Hell Is Going On With World Of Warcraft: Midnight’s Recent Patches?",
-      "excerpt": "Reputation vanishing, UI resets, weird graphical bugs, and 'druidurdruidurdruidurdruidur'",
-      "body": "Reputation vanishing, UI resets, weird graphical bugs, and 'druidurdruidurdruidurdruidur'\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Rebekah Valentine",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://kotaku.com/what-the-hell-is-going-on-with-world-of-warcraft-midnights-recent-patches-2001003394",
-      "image": "/images/feed/feed-ccda7179d626.jpg",
-      "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-480eed8e62ca",
-      "title": "Darkshaper Caeser, a Stealth-Action Game Set in Supernatural Ancient Rome, Announced for PC",
-      "excerpt": "Developer Stormind Games has announced Darkshaper Caesar, a new stealth-action game set in a supernatural version of ancient Rome, where you play as Caesar's adopted son and designated assassin Artemi…",
-      "body": "Developer Stormind Games has announced Darkshaper Caesar, a new stealth-action game set in a supernatural version of ancient Rome, where you play as Caesar&#39;s adopted son and designated assassin Artemius, who can draw on various light- and dark-shaping powers to aid in his stealthy quests to hunt and take down the Untouchables in sandbox-style missions. Darkshaper Caesar is due to launch in Early Access in Q4 2027.",
-      "author": "Ryan McCaffrey",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Game"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://www.ign.com/articles/darkshaper-caeser-a-stealth-action-game-set-in-supernatural-ancient-rome-announced-for-pc",
-      "image": "/images/feed/feed-480eed8e62ca.png",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -394,29 +548,10 @@
         "Encryption"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 39,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
       "image": "/images/feed/feed-93f9531a4221.jpg",
       "source": "The Verge",
-      "isLive": true
-    },
-    {
-      "id": "feed-a4077e992b65",
-      "title": "Refurbished PS5s Are So Hard To Get Sony Is Making People Pre-Order Them",
-      "excerpt": "All I want for Christmas is a used PS5 (pre-order)",
-      "body": "All I want for Christmas is a used PS5 (pre-order)\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Ethan Gach",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://kotaku.com/refurbished-ps5s-are-so-hard-to-get-sony-is-making-people-pre-order-them-2001003422",
-      "image": "/images/feed/feed-a4077e992b65.jpg",
-      "source": "Kotaku",
       "isLive": true
     },
     {
@@ -432,48 +567,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 47,
       "url": "https://9to5mac.com/2026/12/03/lm-studio-brings-gmail-google-calendar-and-drive-integration-to-its-agentic-ai-app/",
       "image": "/images/feed/feed-e158e48bbfe7.jpg",
       "source": "9to5Mac",
-      "isLive": true
-    },
-    {
-      "id": "feed-6780e60071ad",
-      "title": "Here's Why GTA 6's Casinos Are Locked and Prohibit You From Gambling",
-      "excerpt": "GTA 6 doesn't allow players to visit any of its massive casinos, but that doesn't mean it will always be that way.",
-      "body": "GTA 6 doesn&#39;t allow players to visit any of its massive casinos, but that doesn&#39;t mean it will always be that way. One of the big talking points with GTA 6 is that there&#39;s nothing to spend all of your money on after you finish the game . Once the savings account is maxed out, you&#39;ve fleshed out your arsenal of weapons, and filled up your wardrobe with clothes, there&#39;s not much else to buy. Some want to see properties added to the game, but that would go against the narrative of GTA 6 since Jason and Lucia are trying to escape Leonida. So, what about gambling? Well, you can&#39;t do that either, despite there being sizable casinos placed around the map.",
-      "author": "Cade Onder",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://www.ign.com/articles/gta-6-locked-casino-reason-rockstar-games",
-      "image": "/images/feed/feed-6780e60071ad.jpg",
-      "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-11e4242c3f3b",
-      "title": "Toyota adds a $1,000 discount and 0% APR to its bigger bZ Woodland electric SUV",
-      "excerpt": "Toyota is sweetening the deal on its bigger bZ Woodland this month with $1,000 off and 0% APR, making the more powerful electric SUV look like an even better buy than the standard Toyota bZ. more…",
-      "body": "Toyota is sweetening the deal on its bigger bZ Woodland this month with $1,000 off and 0% APR, making the more powerful electric SUV look like an even better buy than the standard Toyota bZ. more — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Peter Johnson",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://electrek.co/2026/12/03/toyota-adds-1000-discount-0-apr-to-bigger-electric-suv/",
-      "image": "/images/feed/feed-11e4242c3f3b.jpg",
-      "source": "Electrek",
       "isLive": true
     },
     {
@@ -489,7 +586,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 44,
       "url": "https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/",
       "image": "/images/feed/feed-b8e1802a4820.jpg",
       "source": "BleepingComputer",
@@ -508,7 +605,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 43,
       "url": "https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/ssn-card-2207996242.jpg?resize=1200,819",
       "source": "TechCrunch",
@@ -527,9 +624,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 39,
       "url": "https://www.androidauthority.com/spotify-custom-icons-3742817/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2019/02/Spotify-app-icon-1.jpg",
+      "image": "/images/feed/feed-d3ec0ca220d0.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -546,7 +643,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 40,
       "url": "https://9to5mac.com/2026/12/03/finalist-a-paper-inspired-daily-planner-that-combines-tasks-calendar-habits-more/",
       "image": "/images/feed/feed-7931389698fb.jpg",
       "source": "9to5Mac",
@@ -565,7 +662,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 31,
       "url": "https://www.space.com/astronomy/mars/tiny-tardigrades-could-survive-on-mars-for-1-000-years-scientists-say",
       "image": "/images/feed/feed-5ec996fc1f98.jpg",
       "source": "Space.com",
@@ -584,7 +681,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 52,
       "url": "https://www.engadget.com/2335582/dune-3-is-getting-an-imax-projector-shaped-popcorn-bucket/",
       "image": "/images/feed/feed-d63eddf1469e.jpg",
       "source": "Engadget",
@@ -603,29 +700,10 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 52,
       "url": "https://techcrunch.com/2026/12/03/tesla-and-spacex-arent-merging-yet-we-cannot-guarantee-that-we-will/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/elon-musk-tesla-shareholder-meeting-2026.jpg?resize=1200,628",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-e0954489c521",
-      "title": "Apple Music Replay, iOS 27.3 beta 3, Ask9to5Mac",
-      "excerpt": "Benjamin and Chance talk about the latest incarnation of Apple Music Replay, the new Apple Podcasts Replay, and the launch of the not-really-red PRODUCT(RED) range. Also, iOS 27.3 beta 3 is out and Ap…",
-      "body": "Benjamin and Chance talk about the latest incarnation of Apple Music Replay, the new Apple Podcasts Replay, and the launch of the not-really-red PRODUCT(RED) range. Also, iOS 27.3 beta 3 is out and Apple announces news publication partnerships to improve Siri AI. Finally, we do some Ask9to5Mac questions covering Apple price rises and whether gaming on Apple platforms will ever be a serious thing. And in Happy Hour Plus, Benjamin and Chance discuss the relevance of the App Store awards, in a vibe-code era. Subscribe at 9to5mac.com/join , and save 20% on an annual Happy Hour Plus plan with code HOLIDAY at checkout through January 1.",
-      "author": "Chance Miller",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://9to5mac.com/2026/12/03/happy-hour-619/",
-      "image": "/images/feed/feed-e0954489c521.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -641,29 +719,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 44,
       "url": "https://www.theverge.com/tech/1049951/jensen-huang-congress-testimony-biggest-moments",
       "image": "/images/feed/feed-3aae5f4ae195.jpg",
       "source": "The Verge",
-      "isLive": true
-    },
-    {
-      "id": "feed-f0a9d5bdff63",
-      "title": "Google Meet can now turn lengthy meeting recordings into short video recaps",
-      "excerpt": "Google Vids does the heavy lifting behind the scenes.",
-      "body": "TL;DR Google Meet is introducing AI-generated video recaps to help users quickly catch up on missed meetings. Powered by Google Vids, the recaps combine AI-narrated takeaways with relevant clips from meeting recordings. The feature is rolling out now to eligible users and currently only supports English-language meetings. Google Meet ‘s Gemini-powered Take notes for me is a great feature, though reading through a big wall of text isn’t necessarily everyone’s favorite way of catching up — the same goes for sitting through an entire meeting recording, which is why Google is now introducing video recaps as a middle ground. The new feature relies on both Take notes for me and meeting recordings to put together a short video recap.",
-      "author": "Karandeep Singh Oberoi",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://www.androidauthority.com/google-meet-ai-video-recaps-3742804/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2025/10/meet-makeup-hero.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -679,7 +738,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
       "image": "/images/feed/feed-5ecbda8e2cd1.jpg",
       "source": "BleepingComputer",
@@ -698,7 +757,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 36,
       "url": "https://www.wired.com/story/uncanny-valley-podcast-jensen-huangs-i-dont-recall-testimony/",
       "image": "/images/feed/feed-f5cc41b0b149.jpg",
       "source": "Wired",
@@ -717,7 +776,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 38,
       "url": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/",
       "image": "/images/feed/feed-7336935146e6.png",
       "source": "NASA Breaking News",
@@ -736,29 +795,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 46,
       "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
       "image": "/images/feed/feed-c6e94fe1fe47.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-9e2725dd1303",
-      "title": "The GTA VI Infinite Money Glitch is real – but likely not for long",
-      "excerpt": "Players have already found several exploits and glitches since launch, but this one is the most profitable. Here’s how it works.",
-      "body": "Players have already found several exploits and glitches since launch, but this one is the most profitable. Here’s how it works.\n\nThis report, published by ZDNet, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to ZDNet using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Taylor Clemons",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://www.zdnet.com/home-and-office/gta-vi-infinite-money-glitch/",
-      "image": "/images/feed/feed-9e2725dd1303.png",
-      "source": "ZDNet",
       "isLive": true
     },
     {
@@ -774,7 +814,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 53,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-3-2026",
       "image": "/images/feed/feed-e4fa7d835c2c.jpg",
       "source": "Space.com",
@@ -793,7 +833,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 53,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
       "image": "/images/feed/feed-3e3b545a4ab6.jpg",
       "source": "The Verge",
@@ -812,7 +852,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 46,
       "url": "https://www.space.com/space-exploration/launches-spacecraft/rocket-megadeal-amazon-buys-120-launches-on-blue-origins-powerful-new-glenn",
       "image": "/images/feed/feed-3cf179e4d8ea.jpg",
       "source": "Space.com",
@@ -831,7 +871,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 43,
       "url": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
       "image": "/images/feed/feed-750b49c50f26.jpg",
       "source": "NASA Breaking News",
@@ -850,7 +890,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 37,
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
@@ -869,7 +909,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 46,
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_Recap_November_hero.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
@@ -888,62 +928,24 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 51,
       "url": "https://openai.com/business/customer-stories/intuit",
       "image": "/images/feed/feed-a0f109730caa.png",
-      "source": "OpenAI Blog",
-      "isLive": true
-    },
-    {
-      "id": "feed-fb911acb13b7",
-      "title": "3 Gemini holiday trends — and prompts to try",
-      "excerpt": "See what Gemini trends reveal about 2026 holiday gift shopping, travel plans, and kitchen swaps — plus prompts to try.",
-      "body": "See what Gemini trends reveal about 2026 holiday gift shopping, travel plans, and kitchen swaps — plus prompts to try.\n\nThis report, published by Google AI Blog, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gemini. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Google AI Blog using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Google AI Blog",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Gemini"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_Holiday_Trends.max-600x600.format-webp.webp",
-      "source": "Google AI Blog",
-      "isLive": true
-    },
-    {
-      "id": "feed-76e8e51788c3",
-      "title": "How we measure alignment",
-      "excerpt": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
-      "body": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.\n\nThis report, published by OpenAI Blog, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to OpenAI Blog using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "OpenAI Blog",
-      "date": "2026-12-03",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Ai"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://openai.com/index/how-we-measure-alignment",
-      "image": "/images/feed/feed-76e8e51788c3.png",
       "source": "OpenAI Blog",
       "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: Credential Preflight vs First-Request Failure — Gate Deploys Before Billing Events Arrive",
-    "DEV.TO: How I check every number on a compound interest calculator",
-    "DEV.TO: A Webhook That Arrives Twice Should Never Run Your Handler Twice",
-    "DEV.TO: Retry Storms and Idempotency Violations in AI Agent Workflows",
-    "DEV.TO: 2026 Nodejs Expiring Download Links for Purchased Original Images with Express Audit Mapping",
-    "DEV.TO: How I Built Zero-JS Animated Architecture SVGs That Work Inside GitHub READMEs",
-    "DEV.TO: Removing the One Secret Most CI/CD Pipelines Still Leave Lying Around",
-    "THE VERGE: Tesla shareholders lavish praise on Elon Musk and his robots — and avoid SpaceX merger talks",
-    "CLEANTECHNICA: Artisanal PV Imagines Solar Carport Configuration for Apocalypse Bunker",
-    "ENGADGET: Sony will now let you pre-order a refurbished PlayStation 5"
+    "DEV.TO: Pending holds are not FX: compose a crypto card authorization with Decimal",
+    "DEV.TO: Fleet Report #6: My AI agents built a happy-hour clock in a day, and kept every cocktail price off it",
+    "DEV.TO: ID Verification MCP Tool: Let an AI Agent Check IDs Without Seeing Personal Data",
+    "DEV.TO: Engineering for AI Agents: Rust Headless 3D Engines, Anti-Slop Gates, and Reverse Hacking",
+    "DEV.TO: Fast Image Models Need a Cancel Button",
+    "DEV.TO: How Enterprise ATS Parsers Tokenize PDF Resumes (And Why Paying $29/mo Just to Download Your Own Resume Is Broken)",
+    "DEV.TO: Sound stickers break at the handoff, not at the editor",
+    "9TO5MAC: WhatsApp will make it harder for strangers to contact you by username",
+    "CLEANTECHNICA: Behind-the-Meter Energy Storage INSIDE Residential Multifamily Buildings — A Year of Success",
+    "BLEEPINGCOMPUTER: DoorDash discloses data breach caused by AI-powered cyberattack"
   ],
   "sectionVideos": {}
 }
