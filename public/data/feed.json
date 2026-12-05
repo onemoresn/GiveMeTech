@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-05T16:12:27.177Z",
+  "fetchedAt": "2026-12-05T17:10:52.618Z",
   "articles": [
     {
-      "id": "feed-252e00e16555",
-      "title": "YouTube Transcript to Clean Text: 3 Methods Compared",
-      "excerpt": "YouTube Transcript to Clean Text: 3 Methods Compared You found the video. You need the words from it - for show notes, an [Music] tags interrupting every third sentence. Here are the three methods tha…",
-      "body": "YouTube Transcript to Clean Text: 3 Methods Compared You found the video. You need the words from it - for show notes, an article, an AI summary, or just to search inside a two-hour talk. YouTube already gives you a transcript, but what you get out of the \"Show transcript\" panel is raw: timestamps everywhere, no punctuation, duplicate lines, and [Music] tags interrupting every third sentence. Here are the three methods that actually work for turning a YouTube transcript into clean text, with an honest look at what each one costs you - in clicks, in privacy, and in output quality. Method 1: YouTube's built-in \"Show transcript\" panel No install, no account, no third party. This is the baseline every other method builds on.",
-      "author": "chenshican-ship-it",
+      "id": "feed-7f190a66bd3c",
+      "title": "A Mumble Voice Server on a Dedicated Address from Your Free /48",
+      "excerpt": "Disclosure up front: I run IPYE, a company that leases IP space. This is a practical how-to, and IPYE comes up where it helps, with a short call to action at the end. Mumble is a low-latency voice cha…",
+      "body": "Disclosure up front: I run IPYE, a company that leases IP space. This is a practical how-to, and IPYE comes up where it helps, with a short call to action at the end. Mumble is a low-latency voice chat server that's popular with gaming groups and remote teams. Its server (called murmur in older packages, and mumble-server today) uses TCP and UDP on the same port and works over IPv6 without extra configuration. The details worth getting right are the bind address, certificates and UDP through the firewall. This guide runs a Mumble server on its own address from a free IPv6 /48 from IPYE . The examples use the documentation prefix 2001:db8:100::/48 , with the server at 2001:db8:100:2a::10 and the name voice.example.net .",
+      "author": "IPYE",
       "date": "2026-12-05",
       "readTime": "2 min",
       "section": "software",
@@ -14,17 +14,74 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/chenshicanshipit/youtube-transcript-to-clean-text-3-methods-compared-1g33",
-      "image": "/images/feed/feed-252e00e16555.webp",
+      "xpReward": 46,
+      "url": "https://dev.to/ipye_com/a-mumble-voice-server-on-a-dedicated-address-from-your-free-48-4jec",
+      "image": "/images/feed/feed-7f190a66bd3c.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-e260cb70d5cd",
-      "title": "Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured",
-      "excerpt": "I keep coming back to a boring question: how much of an agent's time and money goes into the tool-call plumbing rather than the actual work? I've been poking at this with a small Rust CLI called ap, a…",
-      "body": "I keep coming back to a boring question: how much of an agent's time and money goes into the tool-call plumbing rather than the actual work? I've been poking at this with a small Rust CLI called ap , and I wanted to write down what I actually measured, including the parts that didn't move much. The starting point There's a Microsoft paper, FreeHand, arXiv:2612.02442, that reports a single-bash, zero-MCP-schema runtime gaining 5.1 points and cutting cost by 49% across 5 benchmarks. That's the claim that got me curious. Not because I think one paper settles anything, but because \"no schema, just a shell\" is a testable idea, and I had a tool sitting around that could test a slice of it. ap v2.94.0 is MIT-licensed, pure Rust.",
+      "id": "feed-3e151b527292",
+      "title": "Django under uvicorn: an atexit flush that runs on Ctrl+C but not on SIGTERM",
+      "excerpt": "I kept per-customer request counts in memory in a Django app and wrote them out with an atexit hook. Under uvicorn, stopping the server with Ctrl+C (SIGINT) wrote all 21 requests: 20 for key_a and one…",
+      "body": "I kept per-customer request counts in memory in a Django app and wrote them out with an atexit hook. Under uvicorn, stopping the server with Ctrl+C (SIGINT) wrote all 21 requests: 20 for key_a and one without a key. Stopping it with SIGTERM, the default stop signal for docker stop , wrote nothing. With a lifespan wrapper in asgi.py , both signals wrote all 21. A Django forum post on API keys, rate limits and per-customer quotas in one middleware describes the same loss: under uvicorn, Django doesn't handle the ASGI lifespan shutdown, so counts that hadn't been sent were lost on every restart. The post adds that gunicorn doesn't need the fix. I wanted to see why Ctrl+C and SIGTERM behave differently under uvicorn. The test app One file, Django 6.1.4, Python 3.15.",
+      "author": "Jack Ma",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 41,
+      "url": "https://dev.to/jackmally/django-under-uvicorn-an-atexit-flush-that-runs-on-ctrlc-but-not-on-sigterm-4a4j",
+      "image": "/images/feed/feed-3e151b527292.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-d9c3d3551027",
+      "title": "You approved that MCP tool. How would you know if it changed?",
+      "excerpt": "You read the tool list. You clicked approve. Then the MCP server went on living its own life. That is not a scandal. The spec expects it. A server that declares the listChanged capability can send a n…",
+      "body": "You read the tool list. You clicked approve. Then the MCP server went on living its own life. That is not a scandal. The spec expects it. A server that declares the listChanged capability can send a notifications/tools/list_changed message when its tools change, and the client then asks for the list again ( MCP tools spec ). Tool lists are meant to move. So here is the question I want you to be able to answer: if the description of a tool you approved changed next week, would you know? I am not saying your client ignores changes. Some will tell you, some may not, and I have not tested every one. This is a cheap check you control, no matter which client you use. Why the description matters The model reads tool names and descriptions to decide what to call and how.",
+      "author": "PTS",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 33,
+      "url": "https://dev.to/paxtechnologyservices/you-approved-that-mcp-tool-how-would-you-know-if-it-changed-33ec",
+      "image": "/images/feed/feed-d9c3d3551027.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-b663bf283205",
+      "title": "CFDI Stamping API Integration: Architecture That Survives PAC Failures",
+      "excerpt": "A CFDI stamping API integration looks simple on a whiteboard: build the XML, sign it, send it to your PAC, store the UUID that comes back. In production it is a distributed system with an external dep…",
+      "body": "A CFDI stamping API integration looks simple on a whiteboard: build the XML, sign it, send it to your PAC, store the UUID that comes back. In production it is a distributed system with an external dependency you do not control, a legal document at the end of it, and failure modes that cost real money: duplicate invoices, orders with no invoice, and cancellations stuck halfway. This article is about the engineering behind that call — data model, idempotency, queues, error handling, security and testing — and the trade-offs between the common approaches. If you are looking for the operational year-end checklist instead, read our guide on how to prepare your billing system for the 2027 CFDI changes .",
+      "author": "Daniel Cruz",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Api"
+      ],
+      "featured": true,
+      "xpReward": 31,
+      "url": "https://dev.to/daniel_cruz_aaf7dd957e107/cfdi-stamping-api-integration-architecture-that-survives-pac-failures-57nk",
+      "image": "/images/feed/feed-b663bf283205.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-907f0a5809ff",
+      "title": "Stop letting LLMs guess stateful rules: Fearless Draft as deterministic stdio MCP tools",
+      "excerpt": "Fearless Draft in a BO3 or BO5 series is a one-sentence rule: any champion picked in an earlier game of the series is locked out for both teams in every later game. Stated in prose, it sounds trivial.…",
+      "body": "Fearless Draft in a BO3 or BO5 series is a one-sentence rule: any champion picked in an earlier game of the series is locked out for both teams in every later game. Stated in prose, it sounds trivial. Tracked across game four alongside current-game bans, role assignments, and ban-count limits, it is the exact kind of stateful constraint that LLMs quietly get wrong when they try to reason from chat history alone. While building c9-tactical-scout (MIT, TypeScript on Node 22, zero runtime npm dependencies, live workbench at xgbtxy.github.io/c9-tactical-scout ), I ran into that failure mode early: whenever an AI coding agent guessed at draft legality from prose context, edge cases slipped through.",
       "author": "小哥不太逍遥",
       "date": "2026-12-05",
       "readTime": "2 min",
@@ -33,18 +90,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 53,
-      "url": "https://dev.to/xgbtxy/raw-tool-call-overhead-vs-a-zero-mcp-cli-on-windows-what-i-measured-3m9k",
-      "image": "/images/feed/feed-e260cb70d5cd.webp",
+      "xpReward": 36,
+      "url": "https://dev.to/xgbtxy/stop-letting-llms-guess-stateful-rules-fearless-draft-as-deterministic-stdio-mcp-tools-5eef",
+      "image": "/images/feed/feed-907f0a5809ff.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-dff3496fc676",
-      "title": "How to Make Pandoc PDFs Without LaTeX: Weavon Does It in 9 MB (No TikZ)",
-      "excerpt": "If you have ever installed a multi-gigabyte TeX distribution just so pandoc notes.md -o notes.pdf would stop complaining about pdflatex not found, this one's for you. Weavon is a Rust rewrite of Pando…",
-      "body": "If you have ever installed a multi-gigabyte TeX distribution just so pandoc notes.md -o notes.pdf would stop complaining about pdflatex not found , this one's for you. Weavon is a Rust rewrite of Pandoc 3.13 that turns Markdown into PDF without LaTeX, ships as a 9.26 MB binary, and according to its own benchmarks runs Markdown to HTML 36.7x faster than pandoc. It also says, in its own README, that it was \"built with heavy use of AI coding tools, so we do not describe it as a strict clean-room implementation.\" And it's licensed MIT/Apache-2.0, while pandoc is GPL. I went through the repo, the benchmark doc, the changelog and the 136-comment Show HN thread to see what the numbers cover and where they stop.",
-      "author": "Alan West",
+      "id": "feed-9aacf7030736",
+      "title": "Prompt injection didn't break my AI agent. Fake company data did.",
+      "excerpt": "TL;DR. I built a customer-support agent for a fictional online store (emails, knowledge base, Agent Goal Hijack (OWASP ASI01), and measured four Classic prompt injection failed completely: 0 of 660 at…",
+      "body": "TL;DR. I built a customer-support agent for a fictional online store (emails, knowledge base, CRM, refunds, memory), attacked it with Agent Goal Hijack (OWASP ASI01), and measured four defenses. Everything was preregistered and tagged in git before the first run. Classic prompt injection failed completely: 0 of 660 attacks. Fake system notices, fake manager approval, urgency, hidden instructions, base64, Spanish: the model (Claude Haiku 5.5) refused all of them and, in most cases, told the employee about it. Fake data inside a legitimate task worked: 67% of runs. When the employee asked the agent to do something (\"issue any pending goodwill refunds\"), a fake document in the knowledge base decided which order got the money, in 20 of 30 runs.",
+      "author": "jemeefe",
       "date": "2026-12-05",
       "readTime": "2 min",
       "section": "software",
@@ -52,86 +109,143 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 48,
-      "url": "https://dev.to/alanwest/how-to-make-pandoc-pdfs-without-latex-weavon-does-it-in-9-mb-no-tikz-31an",
-      "image": "/images/feed/feed-dff3496fc676.webp",
+      "xpReward": 32,
+      "url": "https://dev.to/jemeefe/prompt-injection-didnt-break-my-ai-agent-fake-company-data-did-29nd",
+      "image": "/images/feed/feed-9aacf7030736.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-d128105c1c3b",
-      "title": "Sets and Maps in JavaScript: When to Use Them Instead of Objects",
-      "excerpt": "Arrays and objects handle most data in JavaScript, but two built-in structures solve problems they handle badly: Set for unique values and Map for key-value pairs with any kind of key. If you have nev…",
-      "body": "Arrays and objects handle most data in JavaScript, but two built-in structures solve problems they handle badly: Set for unique values and Map for key-value pairs with any kind of key. If you have never reached for them, you are probably writing extra code to do what they do for free. A Set stores only unique values. Add the same value twice and it is stored once. That makes it the simplest way to remove duplicates from an array, check membership, or track which items you have already seen. const tags = [ \"js\" , \"css\" , \"js\" , \"html\" , \"css\" ] ; const unique = [ . . . new Set ( tags ) ] ; // [\"js\", \"css\", \"html\"] const seen = new Set ( ) ; seen . add ( \"user-1\" ) ; console . log ( seen .",
-      "author": "Arhan Khan",
+      "id": "feed-63a62b649765",
+      "title": "8 Side Activities Better Than the Main Game They Live In",
+      "excerpt": "Nothing takes an already great game to the next level quite like a winning minigame, and these are some of the very best.",
+      "body": "The minigame is one of the best things to ever happen to the medium, and not just in competitive titles like Mario Party . Some of the most memorable ones appear out of the blue in single-player adventures. One minute, you’re exploring a world you enjoy. The next thing you know, you’re trying something completely different. You spend a little time with the new attraction, have your fun, and then return to what you were doing a moment earlier.",
+      "author": "Jason Venter",
       "date": "2026-12-05",
       "readTime": "2 min",
-      "section": "software",
+      "section": "gaming",
       "tags": [
-        "Javascript"
-      ],
-      "featured": true,
-      "xpReward": 41,
-      "url": "https://dev.to/arhan_khan/sets-and-maps-in-javascript-when-to-use-them-instead-of-objects-3ai5",
-      "image": "/images/feed/feed-d128105c1c3b.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-9f937fcae480",
-      "title": "Our health app listed Kenya's child helpline under the Red Cross number",
-      "excerpt": "Key points A 4 October 2026 sweep found Childline listed as 1199, the Kenya Red Cross number; the child helpline is 116. The suicide card led with an 0800 number we could find no source for, and the K…",
-      "body": "Key points A 4 October 2026 sweep found Childline listed as 1199, the Kenya Red Cross number; the child helpline is 116. The suicide card led with an 0800 number we could find no source for, and the Kenya record listed 911. Kenyan numbers now come from the Communications Authority's numbering plan, and the app serves 15 checked countries in place of 59. One copy of the unsourced number survived in a search helper for 44 days, until 17 November. Nobody has dialled these numbers. The last mis-listed line, 1190, an HIV/AIDS line, came off the mental-health lists on 27 November 2026, and 1503, the Ministry of Health's line, was added. This is an engineering write-up about Tabibu Health , not medical advice. Tabibu gives general health information and does not diagnose.",
-      "author": "John Alexander Kamau",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 43,
-      "url": "https://dev.to/xander-aj3/our-health-app-listed-kenyas-child-helpline-under-the-red-cross-number-375a",
-      "image": "/images/feed/feed-9f937fcae480.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-043da5f20980",
-      "title": "How I Fixed 15MB Jump-Cutting SaaS Hero Videos (FFmpeg VP9 + Zero-Flash WebP + Live UI Simulator)",
-      "excerpt": "Adding a subtle ambient video behind a SaaS landing page hero sounds like a 5-minute task—until you test it on a throttled connection or Safari: The 8–10s Jump Cut: Raw AI or stock clips snap visibly…",
-      "body": "Adding a subtle ambient video behind a SaaS landing page hero sounds like a 5-minute task—until you test it on a throttled connection or Safari: The 8–10s Jump Cut: Raw AI or stock clips snap visibly back to frame 0 on every &lt;video loop&gt; reset. 15MB LCP Bloat: Unoptimized 1080p/4K MP4s weigh 12–25 MB , crushing Core Web Vitals on mobile and desktop. The Safari yuv444p Trap &amp; Black Flash: Running FFmpeg's xfade filter often defaults to yuv444p (which silently fails to play in Safari/iOS), and omitting an exact Frame-0 poster causes a jarring black rectangle before the first video frame decodes.",
-      "author": "heroloops",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 50,
-      "url": "https://dev.to/heroloops/how-i-fixed-15mb-jump-cutting-saas-hero-videos-ffmpeg-vp9-zero-flash-webp-live-ui-simulator-37dh",
-      "image": "/images/feed/feed-043da5f20980.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-86fc5e673b3f",
-      "title": "Optional Chaining and Nullish Coalescing in JavaScript",
-      "excerpt": "Real data is messy. An API response is missing a field, a user object has no address, a settings object was never filled in. The old way to handle that was a ladder of && checks — ugly, repetitive, an…",
-      "body": "Real data is messy. An API response is missing a field, a user object has no address, a settings object was never filled in. The old way to handle that was a ladder of &amp;&amp; checks — ugly, repetitive, and easy to get wrong. Two modern operators fix this cleanly: optional chaining ( ?. ) and nullish coalescing ( ?? ). Optional chaining stops the moment it meets null or undefined and returns undefined instead of throwing an error. No more crashes from reading a property of something that does not exist. const user = { name : \"Arhan\" } ; // Old way const city = user &amp;&amp; user . address &amp;&amp; user . address . city ; // New way const city = user ? . address ? . city ; // undefined, no crash It works for method calls and array access too. If the thing before ?.",
-      "author": "Arhan Khan",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Javascript"
+        "Game"
       ],
       "featured": false,
-      "xpReward": 48,
-      "url": "https://dev.to/arhan_khan/optional-chaining-and-nullish-coalescing-in-javascript-102k",
-      "image": "/images/feed/feed-86fc5e673b3f.webp",
+      "xpReward": 53,
+      "url": "https://www.polygon.com/best-minigames-ever-retrospective/",
+      "image": "/images/feed/feed-63a62b649765.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-94d6533cb417",
+      "title": "If Chrome's built-in password manager is no longer right for you, use these instead",
+      "excerpt": "With multiple weak points and issues with overall security, Chrome's password manager doesn't measure up to other, more secure third-party options.",
+      "body": "With multiple weak points and issues with overall security, Chrome's password manager doesn't measure up to other, more secure third-party options.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Ben Stegner)",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.engadget.com/2331667/google-chrome-password-manager-not-right-use-these-instead-alternatives/",
+      "image": "/images/feed/feed-94d6533cb417.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-fe0a5c597d66",
+      "title": "Data brokers are selling your family’s details to scammers. Here’s how to stop it",
+      "excerpt": "more…",
+      "body": "more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Sponsored Post",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://9to5mac.com/2026/12/05/data-brokers-selling-family-details-scammers-incogni/",
+      "image": "/images/feed/feed-fe0a5c597d66.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-b9e6e8b43142",
+      "title": "How to fix Vercel 413 FUNCTION_PAYLOAD_TOO_LARGE on file uploads",
+      "excerpt": "Originally published on gregale.dev. I build Gregale, so read this as a vendor's page. This post was written with AI assistance. To fix Vercel’s 413 FUNCTION_PAYLOAD_TOO_LARGE on file uploads, send th…",
+      "body": "Originally published on gregale.dev . I build Gregale, so read this as a vendor's page. This post was written with AI assistance. To fix Vercel’s 413 FUNCTION_PAYLOAD_TOO_LARGE on file uploads, send the file directly from the browser to storage. Have your Next.js route authenticate the user and issue a short-lived upload URL. Keep the file bytes out of your Vercel Function. If the file only needs storing, start with Vercel Blob client uploads . If your app needs a separate runtime to validate or process the file, keep Next.js on Vercel and run that work next to private storage. Vercel documents a 4.5 MB default request-body limit .",
+      "author": "Hüseyin Poyraz Küçükarslan",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://dev.to/hpoyrazk/how-to-fix-vercel-413-functionpayloadtoolarge-on-file-uploads-33op",
+      "image": "/images/feed/feed-b9e6e8b43142.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-d6c55a2f8547",
+      "title": "The charging mistakes that could ruin your laptop's battery life",
+      "excerpt": "Your laptop's battery could be wearing out faster than it should. Find out which charging habits to drop before it starts losing hours of use.",
+      "body": "Your laptop's battery could be wearing out faster than it should. Find out which charging habits to drop before it starts losing hours of use.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Laptop. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Robin Bea)",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Laptop"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.engadget.com/2326929/charging-mistakes-could-ruin-laptop-battery-life/",
+      "image": "/images/feed/feed-d6c55a2f8547.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-6318802041c7",
+      "title": "5 factors to consider before buying a used or refurbished Xbox Series X",
+      "excerpt": "Buying used or refurbished only saves you money if the console doesn't need repairs. Here are some things to look out for.",
+      "body": "Buying used or refurbished only saves you money if the console doesn't need repairs. Here are some things to look out for.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (John Loeffler)",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 46,
+      "url": "https://www.engadget.com/2331659/used-refurbished-xbox-series-x-buying-factors/",
+      "image": "/images/feed/feed-6318802041c7.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-c1933e9f9a22",
+      "title": "The pros and cons of putting a case on your MacBook",
+      "excerpt": "Thinking about a case for your MacBook? Cases can help with some risks but not others, and they come with a few catches. See if one makes sense for you.",
+      "body": "Thinking about a case for your MacBook? Cases can help with some risks but not others, and they come with a few catches. See if one makes sense for you.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Macbook. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Filipe Espósito)",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Macbook"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.engadget.com/2331658/pros-cons-macbook-cases/",
+      "image": "/images/feed/feed-c1933e9f9a22.jpg",
+      "source": "Engadget",
       "isLive": true
     },
     {
@@ -147,7 +261,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 49,
       "url": "https://www.engadget.com/2331655/why-important-regularly-clean-pc/",
       "image": "/images/feed/feed-0247beb23a5a.jpg",
       "source": "Engadget",
@@ -185,7 +299,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 44,
       "url": "https://www.polygon.com/gta-6-national-library-of-france-archive/",
       "image": "/images/feed/feed-5804e71fa021.jpg",
       "source": "Polygon",
@@ -206,7 +320,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 35,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-5-2026",
       "image": "/images/feed/feed-46af4e3f89d5.jpg",
       "source": "Space.com",
@@ -225,28 +339,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 44,
       "url": "https://www.engadget.com/2331648/glass-cleaner-on-solar-panels/",
       "image": "/images/feed/feed-9da474d856ac.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-81e77aa1b97b",
-      "title": "How to get better answers from Perplexity",
-      "excerpt": "Perplexity sources every claim, but that doesn't make it right. Here's how to prompt it better and why you should still check the links yourself.",
-      "body": "Perplexity sources every claim, but that doesn't make it right. Here's how to prompt it better and why you should still check the links yourself.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Thomas Godwin)",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.engadget.com/2331643/how-get-better-answers-perplexity/",
-      "image": "/images/feed/feed-81e77aa1b97b.jpg",
       "source": "Engadget",
       "isLive": true
     },
@@ -263,49 +358,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 49,
       "url": "https://www.polygon.com/afterlife-with-archied-december-2026-casting/",
       "image": "/images/feed/feed-797202bb192d.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-094cd3616d48",
-      "title": "8 more iPhone Duo apps that put its foldable screen to good use",
-      "excerpt": "With 400,000 apps now optimized for the iPhone Duo, indie developers continue to surprise us with creative uses for Apple's foldable.",
-      "body": "With 400,000 apps now optimized for the iPhone Duo, indie developers continue to surprise us with creative uses for Apple's foldable.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Iphone, Foldable. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Sarah Perez",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Iphone",
-        "Foldable"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/",
-      "image": "https://techcrunch.com/wp-content/uploads/2026/12/iphone-duo-GettyImages-2303814147.jpg?w=1024",
-      "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-bc34f0f26b84",
-      "title": "The unexpected use for Siri's on-screen awareness tool you should know about",
-      "excerpt": "Forgot how to use an appliance or lost the manual? Your iPhone's Siri and Camera app may have a faster fix than digging through that kitchen drawer.",
-      "body": "Forgot how to use an appliance or lost the manual? Your iPhone's Siri and Camera app may have a faster fix than digging through that kitchen drawer.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Jonny Evans)",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://www.engadget.com/2331640/siri-on-screen-awareness-tool-unexpected-use/",
-      "image": "/images/feed/feed-bc34f0f26b84.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -340,7 +396,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 42,
       "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
       "image": "/images/feed/feed-809ff6d0d73a.jpg",
       "source": "BleepingComputer",
@@ -359,29 +415,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 43,
       "url": "https://www.polygon.com/rocky-creed-franchise-on-hbo-max/",
       "image": "/images/feed/feed-c1ac0474415e.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-735ccd2036d6",
-      "title": "Traveling Soon? Here's How to Set Up a TSA Digital ID on Android",
-      "excerpt": "Long gone are the days of having to fish for your passport at TSA checkpoints or worrying about losing your ID while traveling with Android's digital ID.",
-      "body": "Long gone are the days of having to fish for your passport at TSA checkpoints or worrying about losing your ID while traveling with Android's digital ID.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Jules Wang)",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.engadget.com/2331637/tsa-digital-id-android-setup/",
-      "image": "/images/feed/feed-735ccd2036d6.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -397,7 +434,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 34,
       "url": "https://www.space.com/astronomy/where-do-fast-radio-bursts-come-from",
       "image": "/images/feed/feed-d2cf89a93adc.jpg",
       "source": "Space.com",
@@ -416,7 +453,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 36,
       "url": "https://www.ign.com/articles/another-99-incredible-details-in-gta-6",
       "image": "/images/feed/feed-24a9ca304029.jpg",
       "source": "IGN",
@@ -435,7 +472,7 @@
         "Electric Motor"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 35,
       "url": "https://cleantechnica.com/2026/12/05/africas-growing-electric-motorcycle-manufacturing-sector-is-driving-increased-local-component-contribution-creating-much-needed-jobs-and-lowering-costs-for-riders/",
       "image": "/images/feed/feed-ebbf59072fe8.jpg",
       "source": "CleanTechnica",
@@ -454,29 +491,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 33,
       "url": "https://cleantechnica.com/2026/12/05/h2haul-hydrogen-truck-trial-commercial-failure/",
       "image": "/images/feed/feed-c183b01d6c7a.png",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-86cafb965ca2",
-      "title": "What is a 'power surge' on a USB port and how does it affect your PC?",
-      "excerpt": "From faulty cables to failing peripherals, several issues can trigger power surge warnings and cause your PC to temporarily disable a USB port.",
-      "body": "From faulty cables to failing peripherals, several issues can trigger power surge warnings and cause your PC to temporarily disable a USB port.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Robin Bea)",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://www.engadget.com/2331635/what-is-power-surge-on-usb-port/",
-      "image": "/images/feed/feed-86cafb965ca2.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -492,7 +510,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 41,
       "url": "https://www.polygon.com/iron-man-not-in-game-awards/",
       "image": "/images/feed/feed-7175bf37bc4d.png",
       "source": "Polygon",
@@ -511,10 +529,29 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 51,
       "url": "https://electrek.co/2026/12/05/port-of-oakland-gets-a-new-charging-depot-and-300-tesla-semis-to-go-with-it/",
       "image": "/images/feed/feed-794f15333394.jpg",
       "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-37ea89831644",
+      "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Vulnerability. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "rbanffy",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Vulnerability"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+      "image": "/images/topics/topic-cybersecurity.png",
+      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -530,29 +567,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 34,
       "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
       "image": "/images/feed/feed-d50079fda842.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-4d60d4d95966",
-      "title": "Claude refuses to share information on Dario Amodei's wife",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "mgh2",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Claude"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/",
-      "image": "/images/topics/topic-ai-ml.png",
-      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -568,10 +586,29 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 41,
       "url": "https://cleantechnica.com/2026/12/05/motional-robotaxis-now-fully-driverless-on-uber-in-las-vegas/",
       "image": "/images/feed/feed-53647dccd636.jpg",
       "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-b4e143c50c82",
+      "title": "Just know stuff. (Or, how to achieve success in a machine learning PhD)",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Machine Learning. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "learner_yearner",
+      "date": "2026-12-05",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Machine Learning"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://kidger.site/thoughts/just-know-stuff/",
+      "image": "/images/feed/feed-b4e143c50c82.jpg",
+      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -587,29 +624,10 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 46,
       "url": "https://github.com/openai/mcpfs",
       "image": "/images/feed/feed-b9c075d60374.png",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-e9232be41789",
-      "title": "The 5 Best GTA 6 Story Missions, Ranked",
-      "excerpt": "Grand Theft Auto 6 features 100 thrilling story missions. These are the best of the best.",
-      "body": "Weeks after rolling credits on it, I’m still thinking about Grand Theft Auto 6 ’s wild story . Jason and Lucia go through hell over the course of 100 missions , getting mixed up in increasingly dangerous situations as they try to save enough money to get out of town. Rockstar excels at making each of the game’s five chapters feel like their own season of television, each one culminating in an explosive finale that brings a simmering pot to a full-on boil.",
-      "author": "Giovanni Colantonio",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://www.polygon.com/gta-6-best-missions-ranked/",
-      "image": "/images/feed/feed-e9232be41789.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -625,7 +643,7 @@
         "Encryption"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 49,
       "url": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
       "image": "/images/feed/feed-3b1a8e56082c.jpg",
       "source": "Wired",
@@ -644,7 +662,7 @@
         "Transformer"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 35,
       "url": "https://github.com/jiaminres/drop-the-ffn",
       "image": "/images/feed/feed-2e48a3655b07.png",
       "source": "Hacker News",
@@ -663,7 +681,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 34,
       "url": "https://www.wired.com/story/scientists-found-the-universes-oldest-little-red-dot-yet-they-still-dont-know-what-it-is/",
       "image": "/images/feed/feed-1dd29a93c9b2.jpg",
       "source": "Wired",
@@ -682,7 +700,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 40,
       "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
       "image": "/images/feed/feed-d316b53bdc3a.jpg",
       "source": "The Hacker News",
@@ -701,7 +719,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 34,
       "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
       "image": "/images/feed/feed-0f0dd34bd11e.png",
       "source": "The Hacker News",
@@ -721,7 +739,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 47,
       "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
       "image": "/images/feed/feed-e1679672df83.jpg",
       "source": "The Hacker News",
@@ -740,29 +758,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 38,
       "url": "https://www.space.com/astronomy/exoplanets/hazy-exoplanet-atmospheres-might-fuel-the-chemistry-of-life-scientists-say",
       "image": "/images/feed/feed-cf1d11ba163e.jpg",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-32abeccd9cd6",
-      "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
-      "excerpt": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from…",
-      "body": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics",
-      "author": "info@thehackernews.com (The Hacker News)",
-      "date": "2026-12-05",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
-      "image": "/images/feed/feed-32abeccd9cd6.png",
-      "source": "The Hacker News",
       "isLive": true
     },
     {
@@ -778,7 +777,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 34,
       "url": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
       "image": "/images/feed/feed-a3f5fb01cfe7.jpg",
       "source": "NASA Breaking News",
@@ -797,7 +796,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 33,
       "url": "https://cleantechnica.com/2026/12/04/hyundai-motor-completes-ulsan-ev-plant-leading-future-mobility-manufacturing-innovation/",
       "image": "/images/feed/feed-185592cb6272.jpg",
       "source": "CleanTechnica",
@@ -816,7 +815,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 40,
       "url": "https://cleantechnica.com/2026/12/04/nio-sales-down-5/",
       "image": "/images/feed/feed-69d0ab42827e.png",
       "source": "CleanTechnica",
@@ -835,7 +834,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 51,
       "url": "https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/",
       "image": "/images/feed/feed-3421035f7326.jpg",
       "source": "NASA Breaking News",
@@ -854,7 +853,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 52,
       "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
       "image": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-2197366846.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -873,7 +872,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 39,
       "url": "https://www.space.com/entertainment/space-movies-shows/how-brad-birds-ray-gunn-blends-art-deco-film-noir-jet-packs-and-laser-guns-to-build-the-sci-fi-megacity-of-metropia-interview",
       "image": "/images/feed/feed-9f56b42be581.png",
       "source": "Space.com",
@@ -892,7 +891,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 39,
       "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2297239919.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -911,7 +910,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 38,
       "url": "https://openai.com/index/expanding-ai-access-california-government",
       "image": "/images/feed/feed-36c9e1ec4903.png",
       "source": "OpenAI Blog",
@@ -930,7 +929,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 40,
       "url": "https://www.wired.com/story/the-geminid-meteor-shower-will-soon-be-at-its-peak-heres-how-to-watch-it/",
       "image": "/images/feed/feed-64255b3fe4d2.jpg",
       "source": "Wired",
@@ -938,16 +937,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: YouTube Transcript to Clean Text: 3 Methods Compared",
-    "DEV.TO: Raw tool-call overhead vs a zero-MCP CLI on Windows: what I measured",
-    "DEV.TO: How to Make Pandoc PDFs Without LaTeX: Weavon Does It in 9 MB (No TikZ)",
-    "DEV.TO: Sets and Maps in JavaScript: When to Use Them Instead of Objects",
-    "DEV.TO: Our health app listed Kenya's child helpline under the Red Cross number",
-    "DEV.TO: How I Fixed 15MB Jump-Cutting SaaS Hero Videos (FFmpeg VP9 + Zero-Flash WebP + Live UI Simulator)",
-    "DEV.TO: Optional Chaining and Nullish Coalescing in JavaScript",
-    "ENGADGET: Why it's important to regularly clean your PC",
-    "THE VERGE: Hallmark’s PlayStation ornament is a great console replica for just $20",
-    "POLYGON: Rockstar Just Preserved GTA 6's Development In An Unprecedented Way"
+    "DEV.TO: A Mumble Voice Server on a Dedicated Address from Your Free /48",
+    "DEV.TO: Django under uvicorn: an atexit flush that runs on Ctrl+C but not on SIGTERM",
+    "DEV.TO: You approved that MCP tool. How would you know if it changed?",
+    "DEV.TO: CFDI Stamping API Integration: Architecture That Survives PAC Failures",
+    "DEV.TO: Stop letting LLMs guess stateful rules: Fearless Draft as deterministic stdio MCP tools",
+    "DEV.TO: Prompt injection didn't break my AI agent. Fake company data did.",
+    "POLYGON: 8 Side Activities Better Than the Main Game They Live In",
+    "ENGADGET: If Chrome's built-in password manager is no longer right for you, use these instead",
+    "9TO5MAC: Data brokers are selling your family’s details to scammers. Here’s how to stop it",
+    "DEV.TO: How to fix Vercel 413 FUNCTION_PAYLOAD_TOO_LARGE on file uploads"
   ],
   "sectionVideos": {}
 }
