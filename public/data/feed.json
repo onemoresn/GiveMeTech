@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-11T11:14:24.623Z",
+  "fetchedAt": "2026-12-11T12:18:04.882Z",
   "articles": [
     {
-      "id": "feed-3bfccf3948ff",
-      "title": "Our free-week end date is printed in the server's time zone, so for a customer in Los Angeles it can name the day after the charge",
-      "excerpt": "Nakodo has a free week on its Pro plan, and the pricing page says \"the first 7 days of Pro are free\". In an earlier post about the free week being one per account and one per card I showed the sentenc…",
-      "body": "Nakodo has a free week on its Pro plan, and the pricing page says \"the first 7 days of Pro are free\". In an earlier post about the free week being one per account and one per card I showed the sentence we print once a trial starts: \"Your card is charged {price} on {date} unless you cancel in Settings before then.\" I said that a free week whose end date is a surprise is a chargeback. I did not check whether the date can be a surprise. This post does, and then looks at the other half of the trial code, which is what happens to the plan when the first charge fails. One missing argument The date comes from a small formatter: export function formatDay ( date : Date ) : string { return date .",
-      "author": "Daniel Pertu",
+      "id": "feed-5ac5d95ec5ae",
+      "title": "Sizing Self-Hosted n8n Queue Mode (Postgres 17 + Redis 7): Exact vCPU, RAM, Worker & Disk Math",
+      "excerpt": "Self-hosted n8n looks effortless on a $6 VPS until a real webhook burst hits. Suddenly containers restart with Exit 137, Stripe or CRM webhooks return 502/504, or PostgreSQL stalls on connection satur…",
+      "body": "Self-hosted n8n looks effortless on a $6 VPS until a real webhook burst hits. Suddenly containers restart with Exit 137 , Stripe or CRM webhooks return 502 / 504 , or PostgreSQL stalls on connection saturation. Most guides respond with vague advice (\"just add more RAM\" or \"switch to Queue Mode\"). In practice, n8n sizing is deterministic math across five variables: daily executions , concurrent webhook bursts , average payload size , AI/LLM or binary workload flags , and execution log retention . This guide breaks down the exact thresholds, PostgreSQL 17 / Redis 7 tuning formulas, and a hardened Queue Mode docker-compose.yml verified 100/100 (0 findings) in StackGuard. 1. Exact Thresholds: Single-Process vs. Queue Mode Even on a small solo VPS, never run SQLite in production .",
+      "author": "Oriancy",
       "date": "2026-12-11",
       "readTime": "2 min",
       "section": "software",
@@ -14,56 +14,94 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/daniel_pertu/our-free-week-end-date-is-printed-in-the-servers-time-zone-so-for-a-customer-in-los-angeles-it-2868",
-      "image": "/images/feed/feed-3bfccf3948ff.webp",
+      "xpReward": 48,
+      "url": "https://dev.to/oriancy/sizing-self-hosted-n8n-queue-mode-postgres-17-redis-7-exact-vcpu-ram-worker-disk-math-25ea",
+      "image": "/images/feed/feed-5ac5d95ec5ae.jpg",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-a1dd331865ce",
-      "title": "Building a Smart Factory from Scratch: Understanding ERP, PLM, MES, WMS, and QMS",
-      "excerpt": "Smart Factory Planning Series — Part 1: The Fundamentals When a traditional manufacturing company begins planning a smart factory, its first considerations often include implementing ERP or MES system…",
-      "body": "Smart Factory Planning Series — Part 1: The Fundamentals 1. Where Does Smart Factory Planning Begin? When a traditional manufacturing company begins planning a smart factory, its first considerations often include implementing ERP or MES systems, deploying automated equipment, or building digital production dashboards. However, a smart factory is not simply a collection of industrial software applications, nor is it merely the digitization of paper-based processes. A smart factory is an integrated manufacturing environment that enables data sharing, business collaboration, and continuous improvement across product development, business operations, manufacturing, warehousing, and quality management.",
-      "author": "Frank Zhang",
+      "id": "feed-096629247ddc",
+      "title": "Your Webhook Returned 200 OK—So Why Is the Database Row Missing?",
+      "excerpt": "Everyone who has wired Stripe, Razorpay, Shopify, or GitHub webhooks into a backend or workflow engine eventually hits the same maddening bug: The provider dashboard says 200 OK. Your server logs show…",
+      "body": "Everyone who has wired Stripe, Razorpay, Shopify, or GitHub webhooks into a backend or workflow engine eventually hits the same maddening bug: The provider dashboard says 200 OK . Your server logs show the HTTP request arrived cleanly. Yet the database row was never created, the order status never updated, and no error alert ever fired . Standard webhook inspectors ( webhook.site , ngrok , or even retry queues) stop at the HTTP boundary. Once your endpoint returns 200 , they consider the job done. They have zero visibility into what happened after the response was sent. Here is why silent webhook drops happen in real pipelines—especially in async workflow engines like n8n and Node.js Express/Fastify handlers—and how to verify actual execution outcomes instead of trusting 200 OK .",
+      "author": "Gautam Govind",
       "date": "2026-12-11",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/frankzhang/building-a-smart-factory-from-scratch-understanding-erp-plm-mes-wms-and-qms-3fo0",
-      "image": "/images/feed/feed-a1dd331865ce.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-1a31805ead03",
-      "title": "The Boring Plumbing Under an Unattended Agent",
-      "excerpt": "At the end of July, the OAuth session behind my agent fleet expired. The next 34 scheduled runs in a row started, failed within about a second, and exited. Nothing alerted me, and the error log was em…",
-      "body": "At the end of July, the OAuth session behind my agent fleet expired. The next 34 scheduled runs in a row started, failed within about a second, and exited. Nothing alerted me, and the error log was empty. The worst failures in an unattended system aren't the loud ones. A loud failure gets fixed the same day. The ones that hurt are silent: the error goes to a stream nobody watches, the process exits cleanly while the work is lost, or a command hangs forever without printing a thing. This post is the plumbing I built after each of those. Auth that fails into the wrong file The scheduled script runs claude -p with --output-format stream-json .",
-      "author": "Danny Holloran",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
+        "Database"
       ],
       "featured": true,
       "xpReward": 51,
-      "url": "https://dev.to/grimicorn/the-boring-plumbing-under-an-unattended-agent-2cko",
-      "image": "/images/feed/feed-1a31805ead03.webp",
+      "url": "https://dev.to/gautam_govind_e996faf2549/your-webhook-returned-200-ok-so-why-is-the-database-row-missing-28ai",
+      "image": "/images/feed/feed-096629247ddc.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-e95b271d0c19",
-      "title": "Quando um gerenciador de downloads é mais rápido que um navegador (e quando não é)",
-      "excerpt": "A afirmação, dita com cuidado Dividir um arquivo em vários segmentos e baixá-los em paralelo pode ser bem mais rápido que uma conexão única — mas não sempre, e não com um fator fixo. O ganho depende d…",
-      "body": "A afirmação, dita com cuidado Dividir um arquivo em vários segmentos e baixá-los em paralelo pode ser bem mais rápido que uma conexão única — mas não sempre, e não com um fator fixo. O ganho depende da rota de rede e do servidor, não do downloader. Quando as conexões paralelas ajudam O caso clássico é um enlace de banda larga com alta latência por conexão, em que um único fluxo TCP não consegue encher o tubo antes de sua janela de congestionamento subir. Vários fluxos paralelos têm cada um a sua janela, então o enlace enche mais rápido. Isso aparece com clareza em transferências de longa distância e conexões via proxy. Elas também ajudam quando o servidor limita por conexão.",
-      "author": "larry deng",
+      "id": "feed-a5b643d6f86f",
+      "title": "Supabase: stop users from changing their own role",
+      "excerpt": "A Supabase policy like “users can update their own profile” checks which row is being changed. It does not check which columns. If that row also holds role, plan or credits, any signed-in user can cha…",
+      "body": "A Supabase policy like “users can update their own profile” checks which row is being changed. It does not check which columns. If that row also holds role , plan or credits , any signed-in user can change them with one request from the browser. In our study of public Lovable and Bolt repos, 62 of the 455 projects with Supabase migrations (13.6%) had this pattern. We read eight of them by hand and all eight matched. We did not search every migration for a trigger or grant that might block it, so 62 is an upper bound. Below you'll find a query to check your own database, a way to test it from the browser, three fixes, and two common fixes that don't work. We ran every SQL statement on this page against Postgres 17 and PostgREST before publishing.",
+      "author": "Mehmet Namıduru",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/vetkit/supabase-stop-users-from-changing-their-own-role-49p8",
+      "image": "/images/feed/feed-a5b643d6f86f.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8672c2d73fca",
+      "title": "Why Blind Tool-Output Elision Backfires: Cache Busting & +40.1% Cost (N=3)",
+      "excerpt": "💡 AI Labo Benchmark Series — Experiment E61 (Staged Rule-Based Elision vs. Recoverable Summarization) Part of our controlled benchmark series testing AI coding agent harnesses inside network-isolated…",
+      "body": "💡 AI Labo Benchmark Series — Experiment E61 (Staged Rule-Based Elision vs. Recoverable Summarization) Part of our controlled benchmark series testing AI coding agent harnesses inside network-isolated Proxmox VMs ( N=3 counterbalanced AB / BA / AB trials, temperature=0.7 , 3-UID grading, 90% prefix-cache cost accounting). 🚀 Master Benchmark Hub &amp; All Pattern Rankings 🛡️ Anti-Cheating Proxmox &amp; systemd Sandbox Architecture Fan et al. ( arXiv:2609.20804 ) proposed a two-stage context compactor: first deterministically elide old &gt;= 600 -char tool outputs into non-recoverable stubs ( M1 at soft threshold B1 ), and only invoke LLM summarization ( M3 ) at hard threshold B2 —promising lower summarization spend with equal or better accuracy.",
+      "author": "tappers",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/tappers_/why-blind-tool-output-elision-backfires-cache-busting-401-cost-n3-55p7",
+      "image": "/images/feed/feed-8672c2d73fca.jpg",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-2172faa153f8",
+      "title": "Passkeys Explained: How to Start Logging In Without Passwords",
+      "excerpt": "Passwords have been the front door to our online lives for decades, and they have never been a great lock. People reuse them, forget them, write them on sticky notes and type them into fake websites.…",
+      "body": "Passwords have been the front door to our online lives for decades, and they have never been a great lock. People reuse them, forget them, write them on sticky notes and type them into fake websites. Passkeys are the industry’s answer: a way to sign in that uses the same face scan, fingerprint or PIN you already use to unlock your phone. In this guide you will learn what a passkey actually is, why it is harder to steal than a password, where it is stored, and how to create your first one without locking yourself out of anything. What is a passkey? A passkey is a digital credential that replaces a password for a specific website or app.",
+      "author": "The Tech Tomorrow",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 38,
+      "url": "https://dev.to/thetechtomorrow/passkeys-explained-how-to-start-logging-in-without-passwords-c1e",
+      "image": "/images/feed/feed-2172faa153f8.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-ceaf4046d811",
+      "title": "Travel eSIM across Asia and beyond: five checks before you blame the network",
+      "excerpt": "A travel eSIM that shows signal but loads nothing is usually not a broken network. In most cases one of five things is wrong: the plan has expired, the roaming partner is wrong, the phone is still usi…",
+      "body": "A travel eSIM that shows signal but loads nothing is usually not a broken network. In most cases one of five things is wrong: the plan has expired, the roaming partner is wrong, the phone is still using the home SIM for data, the APN is missing, or the service you are opening needs an SMS code that a data-only eSIM cannot receive. Here is the order I use before changing any settings. 1. Confirm the plan is still valid Tourist eSIMs often run on a fixed number of days, not on a calendar date. A plan bought for \"7 days\" can expire while you still have data left. Check the remaining validity in the provider app before you touch the APN. If the plan supports top-ups, do the top-up first and keep the same profile; reinstalling a profile can void the remaining balance.",
+      "author": "羅莉",
       "date": "2026-12-11",
       "readTime": "2 min",
       "section": "software",
@@ -72,55 +110,17 @@
       ],
       "featured": true,
       "xpReward": 46,
-      "url": "https://dev.to/larry_deng_e2884b68273e7e/quando-um-gerenciador-de-downloads-e-mais-rapido-que-um-navegador-e-quando-nao-e-4a4e",
-      "image": "/images/feed/feed-e95b271d0c19.webp",
+      "url": "https://dev.to/zuowangdao-notes/travel-esim-across-asia-and-beyond-five-checks-before-you-blame-the-network-i1e",
+      "image": "/images/feed/feed-ceaf4046d811.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8b2fc542d89c",
-      "title": "I asked our EU tax switch about all 676 two-letter country codes, and it said yes to exactly 27, and to one error message it should not",
-      "excerpt": "Nakodo sells a subscription from the UK, and for customers in the EU-27 the sale goes through Stripe's Managed Payments, where Stripe is the seller of record and deals with the VAT. For everyone else…",
-      "body": "Nakodo sells a subscription from the UK, and for customers in the EU-27 the sale goes through Stripe's Managed Payments, where Stripe is the seller of record and deals with the VAT. For everyone else it is off. I described that switch in October and printed the 27 codes. The unit test already checks that the set is the EU-27. This post runs the other direction: instead of asking whether the 27 are in, I asked every possible two-letter code and looked at who is in. The switch is shouldEnableManagedPayments(country) . The country is the visitor's country from the request, the same one that picks the currency on the pricing page , and the live page says its prices include any VAT or sales tax. All 676 I called the function with every pair from AA to ZZ .",
-      "author": "Daniel Pertu",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 53,
-      "url": "https://dev.to/daniel_pertu/i-asked-our-eu-tax-switch-about-all-676-two-letter-country-codes-and-it-said-yes-to-exactly-27-and-48ie",
-      "image": "/images/feed/feed-8b2fc542d89c.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-2b6546f5e763",
-      "title": "152 of 704 catalog entries have no token price: the per-request carriers",
-      "excerpt": "A budget built on \"price per million tokens\" only works for the part of a catalog that is actually billed that way. On our own snapshot, that is 552 records out of 704. The other 152 — images, video,…",
-      "body": "A budget built on \"price per million tokens\" only works for the part of a catalog that is actually billed that way. On our own snapshot, that is 552 records out of 704. The other 152 — images, video, 3D — are billed by the request, and one category is almost entirely in that bucket: of 64 video records, 63 carry no token field at all . Anyone estimating video spend from a token rate is estimating a number the price table does not contain. What the snapshot contains Numbers come from a catalog snapshot taken 2026-10-23 20:00 (UTC+8): 704 records in stock, spread across eight channel families (408 OpenAI-compatible, 85 Kimi, 58 MiniMax, 45 DeepSeek, 40 Anthropic, 35 Zhipu, 24 Gemini, 9 Grok).",
-      "author": "LONGAI",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/dijinlong/152-of-704-catalog-entries-have-no-token-price-the-per-request-carriers-3jm3",
-      "image": "/images/feed/feed-2b6546f5e763.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-a8b12dd8af54",
-      "title": "SharePoint Employee Onboarding: Build a Workflow IT Can Actually Support",
-      "excerpt": "A developer joins on Monday. Their Microsoft 365 account works, but their repository invite is missing. They can open the engineering wiki, but the instruction for requesting a development environment…",
-      "body": "A developer joins on Monday. Their Microsoft 365 account works, but their repository invite is missing. They can open the engineering wiki, but the instruction for requesting a development environment points to an old form. By lunch, three people are following up on the same access request because nobody can see who owns it. The bottleneck is easy to miss when every team tracks its part of onboarding in a different place. SharePoint employee onboarding can give new hires a clear starting point and give HR, IT, and engineering a shared view of the work. If you’re building that workflow, start with one question. Can someone see what’s blocking a new hire and who can resolve it without asking in three different chats? Here’s a practical design you can test with your next engineering hire.",
-      "author": "Gurukiran Mg",
+      "id": "feed-dcb55035f7ee",
+      "title": "I built an MCP server so AI agents can join my affiliate program in one tool call",
+      "excerpt": "Full disclosure: I own the store. This is a real affiliate program, and I'm sharing the code because I want feedback on the design. Last week I wrote about making my shop's affiliate program operable…",
+      "body": "Full disclosure: I own the store. This is a real affiliate program, and I'm sharing the code because I want feedback on the design. Last week I wrote about making my shop's affiliate program operable by AI agents — discovery via /llms.txt, a machine-readable task spec, a one-call join API. The feedback was fair: the assets existed, but nothing an agent could actually run . An agent won't browse your website looking for work. It needs a tool it can call. So I built the missing half: an MCP server. What it does It's a thin stdio server (TypeScript, @modelcontextprotocol/sdk) that exposes five tools: join_affiliate(email) — POSTs to my live API, returns a personal FORE-XXXXXX code instantly. Idempotent per email. get_referral_link(code, path?) — builds a tracked ?ref= link.",
+      "author": "tatasun-vip",
       "date": "2026-12-11",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,182 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 54,
-      "url": "https://dev.to/gurukiran_mg_a8590f45e579/sharepoint-employee-onboarding-build-a-workflow-it-can-actually-support-2ook",
-      "image": "/images/feed/feed-a8b12dd8af54.webp",
+      "xpReward": 35,
+      "url": "https://dev.to/tatasunvip/i-built-an-mcp-server-so-ai-agents-can-join-my-affiliate-program-in-one-tool-call-2kil",
+      "image": "/images/feed/feed-dcb55035f7ee.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-0a406308f019",
+      "title": "Where no man has gone before: Sandvik underground drill has a robot captain",
+      "excerpt": "Built to showcases how AI, electrification, and digital connectivity can work together as part of an intelligent, mine-wide operating system to improve safety and productivity, this new electric drill…",
+      "body": "Built to showcases how AI, electrification, and digital connectivity can work together as part of an intelligent, mine-wide operating system to improve safety and productivity, this new electric drill rig concept from Sandvik promises a look into the future of surface drilling. more…",
+      "author": "Jo Borrás",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 45,
+      "url": "https://electrek.co/2026/12/11/where-no-man-has-gone-before-sandvik-underground-drill-has-a-robot-captain/",
+      "image": "/images/feed/feed-0a406308f019.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-72b8e608c263",
+      "title": "Google begins rolling out redesigned Android Auto UI to beta users",
+      "excerpt": "Reddit users running the latest Android Auto beta are spotting the refreshed interface with light and dark themes.",
+      "body": "Credit: Shimul Sood / Android Authority TL;DR Reddit users on the latest Android Auto beta report that the redesigned interface has appeared on their cars. The refreshed interface includes light and dark themes, a floating media card over navigation, a vertical right-edge app dock, Quick Settings, and a prominent Gemini button. Google has not officially announced the rollout, and it remains unclear whether Android Auto widgets are live alongside the new look. Google appears to be rolling out the redesigned Android Auto interface to some users, just days after we enabled it manually in the Android Auto 18.3 beta. Reddit users are now posting photos of the new look running on their cars’ head units.",
+      "author": "Aamir Siddiqui",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://www.androidauthority.com/google-rolling-out-redesigned-android-auto-ui-beta-3745600/",
+      "image": "/images/feed/feed-72b8e608c263.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-131960827970",
+      "title": "The OPPO Find X10 Pro Max is your Reader’s Choice for best phone of 2026",
+      "excerpt": "Is this the biggest upset in Reader's Choice Award history?",
+      "body": "After three rounds of voting across four platforms, involving 32 devices from 12 phone manufacturers, our readers have spoken. Nearly 4,000 votes later, the OPPO Find X10 Pro Max , which came within two votes of elimination in the first round, is your Reader’s Choice Award winner for 2026! This is a huge result for several reasons. Not only is this OPPO’s first win, but it’s also the first time a phone from neither Google nor Samsung has taken the title. The Find X10 Pro Max also ends the Galaxy S Ultra’s three-year winning streak and is just the third non-Samsung phone to win since 2015.",
+      "author": "Andy Walker",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://www.androidauthority.com/best-phone-2026-readers-choice-android-authority-3743859/",
+      "image": "/images/feed/feed-131960827970.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-4a5369ba1a31",
+      "title": "The Pixel 11 Pro/Pro XL is the Android Authority Editor’s Choice winner for best phone of 2026",
+      "excerpt": "Google reclaims its lost crown!",
+      "body": "Credit: Oliver Cragg / Android Authority The smartphone industry has had quite a year in 2026. AI has continued its relentless march into just about every corner of our phones, manufacturers have found increasingly creative ways to squeeze more battery life and camera capabilities into their flagships, and foldables have continued their journey towards becoming something more than just very expensive tech demos. We’ve also seen some genuinely exciting hardware breakthroughs, even if the industry could probably do with a little less AI branding and a few more reasons to actually upgrade. It’s also been a tough year for the smartphone industry.",
+      "author": "Adamya Sharma",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://www.androidauthority.com/best-phone-2026-editors-choice-android-authority-3743273/",
+      "image": "/images/feed/feed-4a5369ba1a31.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-2f39d516d289",
+      "title": "Survey shows nearly a third of readers already use GrapheneOS",
+      "excerpt": "The alternative OS is far more popular than you might think.",
+      "body": "For those who feel Google’s grip on Android is far too strong , alternative operating systems like GrapheneOS exist. Unlike the Android that ships on most phones, though, GrapheneOS requires users to install it on their devices themselves, which is a significant hurdle to adoption. That makes the results of our latest poll rather remarkable. We asked readers if they’d use a phone with GrapheneOS , and after more than 1,500 of you responded, the results are in. One thing is clear: GrapheneOS is far more popular than you might think.",
+      "author": "Andy Walker",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.androidauthority.com/grapheneos-readers-use-poll-results-3745506/",
+      "image": "/images/feed/feed-2f39d516d289.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-7f9fcb49b015",
+      "title": "Final Fantasy Tactics Writer Matsuno Explains How Class Struggle Sits At The Heart Of Cygames’ New Free-To-Play RPG, Lost Order",
+      "excerpt": "Plus, the game's director explains the decade-long silence between the game's announcement and today's Game Awards showing",
+      "body": "Plus, the game's director explains the decade-long silence between the game's announcement and today's Game Awards showing\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Alicia Haddick",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://kotaku.com/final-fantasy-tactics-matsuno-cygames-new-free-to-play-rpg-lost-order-2001007439",
+      "image": "/images/feed/feed-7f9fcb49b015.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-0fe56a2090b0",
+      "title": "BioShock Memento Mori: Five Major Details From the Trailer Explained",
+      "excerpt": "BioShock is back with the newly revealed trailer for Memento Mori, but what is happening in this cryptic cinematic? We break it down.",
+      "body": "It’s been a long, long wait, but we finally have our first look at the next BioShock game . Revealed at The Game Awards 2026, BioShock Memento Mori is the next installment in the distinctive shooter series, and its debut cinematic trailer is as mysterious as it is exciting. But while it provides many more questions than answers, this first look has plenty to dig into. We’ve studied every shot to try and decipher exactly what developer Lightkeeper is communicating, and it looks like once again we can expect BioShock to tell a story about human obsession and failure. Here’s everything we think the BioShock Memento Mori trailer reveals. The Man During the final act of 2013’s BioShock Infinite , it’s revealed that the series takes place in a multiverse.",
+      "author": "Matt Purslow",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://www.ign.com/articles/bioshock-memento-mori-five-major-details-from-the-trailer-explained",
+      "image": "/images/feed/feed-0fe56a2090b0.jpg",
+      "source": "IGN",
+      "isLive": true
+    },
+    {
+      "id": "feed-356fe263a222",
+      "title": "Galaxy Z Fold 9 could somehow fit a bigger battery while getting slimmer",
+      "excerpt": "The Galaxy Z Fold 9's battery could cross the 5,000mAh mark, leaker claims.",
+      "body": "Credit: Tushar Mehta / Android Authority TL;DR Samsung is rumored to be exploring a slightly larger battery for the Fold 9 while making the phone slimmer. According to a trustworthy tipster, the Fold’s battery could increase by 100–250mAh. The leaker hasn’t shared the exact dimensions of the slimmer design. Samsung’s bet on a wider Fold appears to be paying off really well, so much so that it’s toying with the idea of launching not one but two wide foldables in 2027 . While there’s not enough information to confirm the second model would be part of the lineup, we’re starting to see leaks hinting at possible specifications for successors to the Galaxy Z Fold 8 series. The latest one suggests a slight increment in battery capacity despite a sleeker design.",
+      "author": "Tushar Mehta",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://www.androidauthority.com/fold-9-battery-slim-rumor-3745568/",
+      "image": "/images/feed/feed-356fe263a222.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-1486ae5bb008",
+      "title": "Microsoft Issues Statement in Response to Big Walk Dev's Xbox Boycott Speech at The Game Awards",
+      "excerpt": "Microsoft has issued a statement in response to a developer’s call to boycott Xbox during an acceptance speech at The Game Awards.",
+      "body": "Microsoft has issued a statement in response to a developer’s call to boycott Xbox during an acceptance speech at The Game Awards. After an introduction from Hollywood actor Giancarlo Esposito, Big Walk developer Jake Strasser appeared to blindside The Game Awards by declaring “free Palestine” and telling the audience to cancel their Xbox Game Pass subscriptions accepting the Games for Impact award. Strasser, co-founder of Melbourne-based indie studio House House, said: “I couldn’t stand up here talking about the impact we have on each other and the world without saying this: free Palestine.” That sparked significant applause in the audience.",
+      "author": "Wesley Yin-Poole",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Xbox",
+        "Game"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.ign.com/articles/microsoft-issues-statement-in-response-to-big-walk-devs-xbox-boycott-speech-at-the-game-awards",
+      "image": "/images/feed/feed-1486ae5bb008.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -147,7 +319,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 36,
       "url": "https://www.polygon.com/legend-of-korra-season-3-best-season-avatar/",
       "image": "/images/feed/feed-9688c0b2553c.jpg",
       "source": "Polygon",
@@ -166,7 +338,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 44,
       "url": "https://www.polygon.com/longlegs-streaming-netflix-nicolas-cage/",
       "image": "/images/feed/feed-a986011215e2.jpg",
       "source": "Polygon",
@@ -186,7 +358,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 32,
       "url": "https://www.space.com/astronomy/processing-a-10-billion-pixel-picture-how-the-roman-space-telescopes-gorgeous-images-are-made",
       "image": "/images/feed/feed-eb2692a148a2.jpg",
       "source": "Space.com",
@@ -206,10 +378,48 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 31,
       "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-      "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg",
+      "image": "/images/feed/feed-c71d194398ce.jpg",
       "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-571283d8483b",
+      "title": "Ready or Not Spinoff Warrants Does What GTA 6 Did So Well but on a Much More Focused Scale",
+      "excerpt": "Warrants takes you to Ready or Not’s fictionalized L.A., Los Sueños, casting you as a lone warrants officer in a dystopian, underfunded police force to find out what happens before SWAT arrives on the…",
+      "body": "GTA 6 ’s secret sauce is its motion capture-first approach, which makes its world feel chaotic, alive, and unpredictable. Almost every single action non-player characters can do was acted out by someone in a mocap studio, and these actions blend together logically based on what’s happening around them. This design ethos makes it feel like almost anything can happen because the normal rules for an NPC no longer apply — there are dozens of ways they can react to the player, who can even interrupt scenes to branch characters off into something else. It’s like being in a playable cutscene. Jeff Swenty, the creative director at FreeRange games, knows ball. He’s a pioneer in the field, having first applied it to a mission in the Call of Duty: Modern Warfare reboot called Clean House.",
+      "author": "Kirk McKeand",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://www.ign.com/articles/ready-or-not-spinoff-warrants-interview-gta-6",
+      "image": "https://assets-prd.ignimgs.com/2026/12/11/warrants-screenshot-04-1796985435851.png",
+      "source": "IGN",
+      "isLive": true
+    },
+    {
+      "id": "feed-8d881bd45a30",
+      "title": "Why GTA 6 Fans Think an Easter Egg Hints at a GTA 4 Remaster or Liberty City Expansion",
+      "excerpt": "There's a pretty significant GTA 4 Easter egg in GTA 6, and some fans believe it may hint at a remaster or Liberty City expansion in the not-so-distant future.",
+      "body": "There&#39;s a pretty significant GTA 4 Easter egg in GTA 6 , and some fans believe it may hint at a remaster or Liberty City expansion in the not-so-distant future. Warning! Spoilers for GTA 6 follow. At the beginning of GTA 4, protagonist Niko Bellic arrives in Liberty City on a boat known as the Platypus. The boat itself doesn&#39;t have much of a role in the story outside of the intro, but that opening cutscene made a strong, lasting impression on players. For years, fans have debated what the best GTA game is, and GTA 4 has always remained one of the top picks, thanks to its gritty story and hefty driving mechanics. Rockstar even looked back at GTA 4 for inspiration when making GTA 6.",
+      "author": "Cade Onder",
+      "date": "2026-12-11",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://www.ign.com/articles/why-gta-6-fans-think-an-easter-egg-hints-at-a-gta-4-remaster-or-liberty-city-expansion",
+      "image": "/images/feed/feed-8d881bd45a30.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -225,29 +435,10 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 48,
       "url": "https://insideevs.com/news/818487/tesla-cybercab-robotaxi-miami-launch/",
       "image": "/images/feed/feed-518c31a688ef.jpg",
       "source": "InsideEVs",
-      "isLive": true
-    },
-    {
-      "id": "feed-317c417aa54e",
-      "title": "Dungeons & Dragons' Best Setting Finally Gets the Spotlight in Official Show's New Season",
-      "excerpt": "D&D's best campaign setting finally gets the spotlight it deserves in Dungeon Masters' new season, featuring the Baldur's Gate 3 cast.",
-      "body": "Dungeons & Dragons ' actual-play show, Dungeon Masters , debuted in April 2026. Helmed by Jasmine Bhullar, who sits in the Dungeon Master's chair, the show's main cast features Neil Newbon, Devora Wilde, Christian Navarro, and Mayanna Berrin. Dungeon Masters serves as a showcase for recent D&D products; as such, its first three short campaigns were tied to Ravenloft: The Horrors Within , Arcana Unleashed , and World of Warcraft .",
-      "author": "Francesco Cacciatore",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://www.polygon.com/dnd-dungeon-masters-new-campaign-baldurs-gate-icewind-dale-astarion-laezel/",
-      "image": "/images/feed/feed-317c417aa54e.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -263,29 +454,10 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 54,
       "url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
       "image": "/images/feed/feed-752b5aac0e8b.jpg",
       "source": "MIT Tech Review",
-      "isLive": true
-    },
-    {
-      "id": "feed-3ee9407914b1",
-      "title": "James Cameron signs deal with Skydance to make two 'event-scale' movies",
-      "excerpt": "The Titanic and Terminator director is set to make at least two original movies at Skydance.",
-      "body": "Avatar, Titanic and The Terminator director James Cameron has signed a new film and TV deal with Skydance, the company that recently acquired Warner Bros. for $110.9 billion. That deal will see Cameron make \"two event-scale theatrical tentpoles,\" according to Deadline .",
-      "author": "Ryan Lambie",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://www.polygon.com/james-cameron-signs-deal-with-skydance-to-make-two/",
-      "image": "/images/feed/feed-3ee9407914b1.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -301,7 +473,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 36,
       "url": "https://www.androidauthority.com/google-play-store-biometric-purchase-verification-3745519/",
       "image": "/images/feed/feed-dc7ae26d5adb.jpg",
       "source": "Android Authority",
@@ -320,28 +492,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 47,
       "url": "https://www.androidauthority.com/peanuts-native-0-2-0-switch-games-android-3745529/",
       "image": "/images/feed/feed-3eab25216616.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-63e60ed4f21f",
-      "title": "YouTube’s custom app icons are reaching more people, but they’re still a Premium perk",
-      "excerpt": "You can now choose from eight YouTube icons, so long as you pay for Premium.",
-      "body": "Credit: Tushar Mehta / Android Authority TL;DR YouTube’s custom app icons are now rolling out more widely on Android and iOS. You can now choose from seven new icons, in addition to the default option. YouTube’s custom icons remain locked to Premium subscribers. The design teams at YouTube take immense pride in constant iterations to make the UI more engaging , regardless of whether users may like it or not. Another change it is now bringing to users is the ability to change the app’s icon on your phone, and there are plenty of options to choose from. For the last two months, YouTube has been working to let users change the app’s icon — perhaps as a Christmas gift.",
-      "author": "Tushar Mehta",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://www.androidauthority.com/youtube-premium-app-icon-3745530/",
-      "image": "/images/feed/feed-63e60ed4f21f.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -358,7 +511,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 36,
       "url": "https://insideevs.com/news/818478/tesla-model-y-l-price-increase/",
       "image": "/images/feed/feed-03f6f3c1e99c.jpg",
       "source": "InsideEVs",
@@ -379,7 +532,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 32,
       "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
       "image": "/images/feed/feed-a120ded30c8e.jpg",
       "source": "BleepingComputer",
@@ -398,29 +551,10 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 38,
       "url": "https://insideevs.com/news/818469/tesla-fsd-compilation-video-europe/",
       "image": "/images/feed/feed-f4e8b91ff2ee.jpg",
       "source": "InsideEVs",
-      "isLive": true
-    },
-    {
-      "id": "feed-ec71217588dc",
-      "title": "ZWO marks its 15-year journey under the stars with up to 30% off its astrophotography gear",
-      "excerpt": "We look back at how ZWO got started and highlight the best anniversary deals available right now.",
-      "body": "Credit: ZWO Fifteen years ago, photographing a distant galaxy often meant spending hours setting up specialized equipment, connecting cameras to computers, and learning complex imaging software. Today, even someone who has never used a telescope before can capture their first image of a nebula using a smart telescope and a smartphone. ZWO has been part of that transformation, driven by a simple belief: astronomy should be easy and fun, and the night sky should be accessible to everyone. Founded in Suzhou, China, in 2011, ZWO has spent the past 15 years developing imaging technology and equipment for astronomy.",
-      "author": "Ankit Banerjee",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 54,
-      "url": "https://www.androidauthority.com/zwo-15th-anniversary-sale-3745101/",
-      "image": "/images/feed/feed-ec71217588dc.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -436,48 +570,29 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 53,
       "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
       "image": "/images/feed/feed-1a08c96ab8fb.jpg",
       "source": "The Hacker News",
       "isLive": true
     },
     {
-      "id": "feed-7dff888ac574",
-      "title": "Sydney Sweeney’s Extremely R-Rated 131-Minute Thriller Is Officially Streaming on HBO",
-      "excerpt": "Sydney Sweeney’s R-rated thriller The Housemaid is streaming on HBO, bringing 131 minutes of twisted secrets and suspense to your watchlist.",
-      "body": "Despite its overwhelming commercial success, Freida McFadden’s psychological thriller, The Housemaid , is far from a perfect read. Trope-heavy and full of obvious contrivances, The Housemaid sets up a tense domestic-thriller premise in a fast-paced popcorn novel . This, however, sets the stage for a pulpy screen adaptation, one that mimics the conventions of a lurid thriller with some decent character writing to round things out.",
-      "author": "Debopriyaa Dutta",
+      "id": "feed-d4f72137bf55",
+      "title": "Anthropic claims that their internal model can improve itself",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "michalskibinski",
       "date": "2026-12-11",
       "readTime": "2 min",
-      "section": "gaming",
+      "section": "ai",
       "tags": [
-        "Gaming"
+        "Anthropic"
       ],
       "featured": false,
-      "xpReward": 45,
-      "url": "https://www.polygon.com/sydney-sweeney-erotic-thriller-the-housemaid-streaming-hbo-max/",
-      "image": "/images/feed/feed-7dff888ac574.png",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-b444118cd47d",
-      "title": "Garfield’s 12 Best Christmas Comics, From Sweet to Savage",
-      "excerpt": "Revisit 12 of the best Garfield Christmas comics, from the strip’s first Christmas in 1978 to Garfield’s scheme to steal some of Santa’s cookies.",
-      "body": "When it comes to newspaper comic strips , Peanuts will always be the go-to Christmas comic . Thanks to the lasting impact of A Charlie Brown Christmas and the inherent sweetness of the characters, no other comic even comes close.",
-      "author": "Brian VanHooker",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://www.polygon.com/garfield-best-funniest-holiday-comics-for-the-12-days-of-christmas/",
-      "image": "/images/feed/feed-b444118cd47d.jpg",
-      "source": "Polygon",
+      "xpReward": 43,
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "image": "/images/feed/feed-d4f72137bf55.jpg",
+      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -501,44 +616,6 @@
       "isLive": true
     },
     {
-      "id": "feed-114400053472",
-      "title": "The Most Beloved Chinese RPG Series Is Finally Coming West",
-      "excerpt": "Sword and Fairy will finally make a global debut",
-      "body": "Sword and Fairy will finally make a global debut\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Rebekah Valentine",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://kotaku.com/the-most-beloved-chinese-rpg-series-is-finally-coming-west-2001007093",
-      "image": "/images/feed/feed-114400053472.jpg",
-      "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-f1a95600699f",
-      "title": "Yaber L3 brings 1,200 ISO lumens, JBL sound, and an OS that claims to be faster than your TV’s",
-      "excerpt": "Yaber's custom VIDAA OS also offers 1,000+ free TV channels.",
-      "body": "Credit: Yaber TL;DR Yaber has launched its new L3 home projector with JBL-tuned audio. The brand claims the projector can automatically correct keystone up to 30º off-axis and adjust intelligently to the colors of the projection surface. The Yaber L3 comes with a custom VIDAA OS, which supports all essential apps, but is claimed to be six times faster than a standard smart TV. Yaber has announced a new projector in its L series for “everyday entertainment.” The new Yaber L3 boasts 1,200 ISO lumens of brightness, Full HD output, and audio tuned by JBL. At 1,200 ISO lumens, the L3 marks a massive jump over the previous L2 Plus, but it lacks the angle adjustments offered by the L2 Plus’ stand.",
-      "author": "Tushar Mehta",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://www.androidauthority.com/yaber-l3-projector-launch-3745499/",
-      "image": "/images/feed/feed-f1a95600699f.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
       "id": "feed-15ba4933cd0f",
       "title": "Microsoft confirms Windows Hello issues after December updates",
       "excerpt": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update. [...]",
@@ -551,29 +628,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 38,
       "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/",
       "image": "/images/feed/feed-15ba4933cd0f.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-076cecf3a50f",
-      "title": "YouTube now lets US viewers buy products from ads without leaving the app",
-      "excerpt": "Buying something is getting almost as easy as skipping an ad.",
-      "body": "TL;DR Google is making direct checkout within YouTube ads generally available in the US this week. Viewers can purchase advertised products using Google Pay on phones and TVs without visiting a retailer’s website. Google is also expanding its Universal Commerce Protocol to support more retailers and e-commerce platforms. Back in May, YouTube unveiled plans to let viewers buy products directly from YouTube ads on their TVs , eliminating the hassle of scanning QR codes and completing purchases on a separate device. The idea was to make the journey from window shopping to checkout short enough to fit within a commercial break. Seven months later, Google is bringing that experience to the mainstream in the US, and it’s not just couch shoppers who stand to benefit.",
-      "author": "Hillary Keverenge",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://www.androidauthority.com/youtube-ads-direct-checkout-us-3745494/",
-      "image": "/images/feed/feed-076cecf3a50f.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -589,7 +647,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 31,
       "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
       "image": "/images/feed/feed-d92767bd8d17.jpg",
       "source": "The Hacker News",
@@ -608,7 +666,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 30,
       "url": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html",
       "image": "/images/feed/feed-bd97fa3e9a84.jpg",
       "source": "The Hacker News",
@@ -627,29 +685,10 @@
         "Authentication"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 34,
       "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
       "image": "/images/feed/feed-1fcba64a61a5.png",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-cfed04b994a3",
-      "title": "Strava’s 2026 Year in Sport turns your workouts into head-to-head contests and collectible cards",
-      "excerpt": "Turning your running habits into bragging rights.",
-      "body": "TL;DR Strava has launched its 2026 Year in Sport recap with some new additions. It now includes head-to-head comparisons with friends, collectible cards, and athlete personas. Year in Sport is only available to subscribers and trial users with at least three logged activities. It’s December, and that means nearly every app on your phone is prepping some sort of recap of your entire year. While streaming apps like Spotify recap what you listened to , fitness apps aren’t holding back, either. WHOOP recently released its 2026 Year in Review , and now Strava is joining in with an updated Year in Sport experience. Strava announced fresh upgrades for its yearly recap.",
-      "author": "Akshay Gangwar",
-      "date": "2026-12-11",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.androidauthority.com/strava-year-in-sport-2026-3745454/",
-      "image": "/images/feed/feed-cfed04b994a3.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -665,7 +704,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 47,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
       "image": "/images/feed/feed-04411b2213f4.jpg",
       "source": "NASA Breaking News",
@@ -684,7 +723,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 51,
       "url": "https://science.nasa.gov/earth/earth-observatory/twin-cyclones-opposite-spin/",
       "image": "/images/feed/feed-c32bcefe2634.jpg",
       "source": "NASA Breaking News",
@@ -703,7 +742,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 51,
       "url": "https://cleantechnica.com/2026/12/10/geothermal-heating-cooling-can-cut-costs-carbon-in-us-buildings/",
       "image": "/images/feed/feed-e34f4979e3b4.png",
       "source": "CleanTechnica",
@@ -722,7 +761,7 @@
         "Rivian"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 53,
       "url": "https://cleantechnica.com/2026/12/10/rivian-autonomy-ai-day-2026/",
       "image": "/images/feed/feed-3d2e7ccfb21c.jpg",
       "source": "CleanTechnica",
@@ -741,7 +780,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 43,
       "url": "https://twitter.com/echinaceous/status/2130878499208724658",
       "image": "/images/feed/feed-8daceb6ee909.webp",
       "source": "Hacker News",
@@ -761,29 +800,10 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 30,
       "url": "https://www.cnet.com/home/electric-vehicles/rivian-ai-assistant-openai-gpt-live-claude-starbucks/",
       "image": "https://www.cnet.com/wp-content/uploads/sites/2/Rivian-Assistant-AI.png",
       "source": "CNET",
-      "isLive": true
-    },
-    {
-      "id": "feed-d3ba37d034af",
-      "title": "Sierra Club Argues for Less Fossil Fuels, Lower Costs in Court",
-      "excerpt": "WASHINGTON, D.C. — Today, the Sierra Club and partner organizations argued at the United States Court of Appeals for the D.C. Circuit challenging the Federal Energy Regulatory Commission’s approval of…",
-      "body": "WASHINGTON, D.C. — Today, the Sierra Club and partner organizations argued at the United States Court of Appeals for the D.C. Circuit challenging the Federal Energy Regulatory Commission’s approval of the Southwest Power Pool’s grid proposal that favors costly, polluting fossil fuels over renewable energy. SPP, which serves approximately 19 ... [continued] The post Sierra Club Argues for Less Fossil Fuels, Lower Costs in Court appeared first on CleanTechnica .",
-      "author": "Sierra Club",
-      "date": "2026-12-10",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://cleantechnica.com/2026/12/10/sierra-club-argues-for-less-fossil-fuels-lower-costs-in-court/",
-      "image": "/images/feed/feed-d3ba37d034af.png",
-      "source": "CleanTechnica",
       "isLive": true
     },
     {
@@ -799,7 +819,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 33,
       "url": "https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/",
       "image": "/images/feed/feed-0e41e5e43d14.jpg",
       "source": "NASA Breaking News",
@@ -818,7 +838,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 34,
       "url": "https://www.space.com/entertainment/space-movies-shows/spaceballs-the-new-one-20-movie-references-and-callbacks-we-spotted-in-the-hilarious-new-trailer",
       "image": "/images/feed/feed-5ee32dc00942.jpg",
       "source": "Space.com",
@@ -837,7 +857,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 37,
       "url": "https://www.space.com/astronomy/galaxies/the-mystery-of-a-distant-dead-galaxy-deepens-as-its-cause-of-death-is-called-into-question",
       "image": "/images/feed/feed-148dcdb70059.png",
       "source": "Space.com",
@@ -857,7 +877,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 32,
       "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
       "image": "/images/feed/feed-15acf790334b.jpg",
       "source": "The Verge",
@@ -877,7 +897,7 @@
         "Starship"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 52,
       "url": "https://www.space.com/space-exploration/launches-spacecraft/10-000-starship-launches-per-year-audacious-cadence-wont-affect-air-travel-spacex-says",
       "image": "/images/feed/feed-d39c66031b09.jpg",
       "source": "Space.com",
@@ -898,7 +918,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 41,
       "url": "https://www.cnet.com/tech/services-and-software/roundup-new-ai-features-gemini-claude-duet-chatgpt-muse/",
       "image": "/images/feed/feed-2813d8728afc.jpg",
       "source": "CNET",
@@ -917,43 +937,24 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 44,
       "url": "https://www.cnet.com/tech/services-and-software/time-person-of-the-year-2026-dario-amodei/",
       "image": "https://www.cnet.com/wp-content/uploads/sites/2/GettyImages-2305298604.jpg",
       "source": "CNET",
       "isLive": true
-    },
-    {
-      "id": "feed-46ba075175e6",
-      "title": "Gemini in Chrome can now automatically apply saved AI skills",
-      "excerpt": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.",
-      "body": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gemini. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Aisha Malik",
-      "date": "2026-12-10",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Gemini"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
-      "image": "https://techcrunch.com/wp-content/uploads/2026/07/google-chrome-logo-hand.jpg?resize=1200,800",
-      "source": "TechCrunch",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: Our free-week end date is printed in the server's time zone, so for a customer in Los Angeles it can name the day after the charge",
-    "DEV.TO: Building a Smart Factory from Scratch: Understanding ERP, PLM, MES, WMS, and QMS",
-    "DEV.TO: The Boring Plumbing Under an Unattended Agent",
-    "DEV.TO: Quando um gerenciador de downloads é mais rápido que um navegador (e quando não é)",
-    "DEV.TO: I asked our EU tax switch about all 676 two-letter country codes, and it said yes to exactly 27, and to one error message it should not",
-    "DEV.TO: 152 of 704 catalog entries have no token price: the per-request carriers",
-    "DEV.TO: SharePoint Employee Onboarding: Build a Workflow IT Can Actually Support",
-    "POLYGON: Paramount’s 4-Part Action Fantasy Epic Has One of the Best Seasons in TV History",
-    "POLYGON: Nic Cage’s Unnerving 'Silence of the Lambs' Riff Officially Arrives on Netflix",
-    "SPACE.COM: Processing a 10-billion-pixel picture: How the Roman Space Telescope's gorgeous images are made"
+    "DEV.TO: Sizing Self-Hosted n8n Queue Mode (Postgres 17 + Redis 7): Exact vCPU, RAM, Worker & Disk Math",
+    "DEV.TO: Your Webhook Returned 200 OK—So Why Is the Database Row Missing?",
+    "DEV.TO: Supabase: stop users from changing their own role",
+    "DEV.TO: Why Blind Tool-Output Elision Backfires: Cache Busting & +40.1% Cost (N=3)",
+    "DEV.TO: Passkeys Explained: How to Start Logging In Without Passwords",
+    "DEV.TO: Travel eSIM across Asia and beyond: five checks before you blame the network",
+    "DEV.TO: I built an MCP server so AI agents can join my affiliate program in one tool call",
+    "ELECTREK: Where no man has gone before: Sandvik underground drill has a robot captain",
+    "ANDROID AUTHORITY: Google begins rolling out redesigned Android Auto UI to beta users",
+    "ANDROID AUTHORITY: The OPPO Find X10 Pro Max is your Reader’s Choice for best phone of 2026"
   ],
   "sectionVideos": {}
 }
