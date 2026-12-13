@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-13T10:12:29.228Z",
+  "fetchedAt": "2026-12-13T11:13:10.243Z",
   "articles": [
     {
-      "id": "feed-6ff2bedf7f5b",
-      "title": "Free trials with Stripe in Next.js that actually end on time",
-      "excerpt": "A free trial sounds like one line of config. Then you find users still on Pro two weeks after their trial \"ended\", people starting a second trial with the same account, and a trial ending with no warn…",
-      "body": "A free trial sounds like one line of config. Then you find users still on Pro two weeks after their trial \"ended\", people starting a second trial with the same account, and a trial ending with no warning so the first thing they see is a failed charge. Here's a trial setup for a Next.js (App Router) SaaS with Stripe Checkout that handles those cases. It builds on a webhook handler that keeps your database in sync with Stripe (the syncSubscription pattern: on every subscription event, re-read the subscription from Stripe and save its status and plan). 1. Decide: card up front or not This is the biggest choice, and Stripe supports both. Card required: fewer sign-ups, but far more of them convert, because the trial rolls into a paid plan unless they cancel.",
-      "author": "Deloar 👨‍💻",
+      "id": "feed-a17530a4cc0d",
+      "title": "Shared codebase context for Cursor and the rest of your coding agents",
+      "excerpt": "Cursor already searches your code well on your own machine. The gap shows up when Cursor is one of several agents on a codebase: a Claude Code session, a Codex job in CI, a teammate's Cursor on anothe…",
+      "body": "Cursor already searches your code well on your own machine. The gap shows up when Cursor is one of several agents on a codebase: a Claude Code session, a Codex job in CI, a teammate's Cursor on another laptop. Each one finds its way around the code separately, and what one learns doesn't reach the others. This post is about giving Cursor the same codebase context as the rest of those agents, from one server. I work at ClickHouse and built ClickHouse Loom, so I'm not neutral. Loom claims link to its docs; Cursor claims link to Cursor's. What Cursor has built in Per Cursor's search docs , the agent uses a fast local grep index (\"Instant Grep\") for exact matches and can spawn an Explore subagent for broad searches in its own context window.",
+      "author": "Mohammad Lareb Zafar",
       "date": "2026-12-13",
       "readTime": "2 min",
       "section": "software",
@@ -14,18 +14,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/deloar_dev/free-trials-with-stripe-in-nextjs-that-actually-end-on-time-5a6g",
-      "image": "/images/feed/feed-6ff2bedf7f5b.webp",
+      "xpReward": 46,
+      "url": "https://dev.to/zlareb1/shared-codebase-context-for-cursor-and-the-rest-of-your-coding-agents-211h",
+      "image": "/images/feed/feed-a17530a4cc0d.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-64b0df57cf58",
-      "title": "Navigate Unknown Codebases Safely with the codenavi Skill",
-      "excerpt": "When an AI coding agent opens an unfamiliar repository, the fastest path to a fix is often to slow down first. Guessing the entry point, copying a pattern from another project, or editing before under…",
-      "body": "When an AI coding agent opens an unfamiliar repository, the fastest path to a fix is often to slow down first. Guessing the entry point, copying a pattern from another project, or editing before understanding the flow can turn a small change into a larger incident. Tech Leads Club Agent Skills packages repeatable workflows for that kind of work. The codenavi skill is a development companion for navigating unknown codebases: it investigates before acting, keeps uncertainty explicit, and leaves durable notes that make the next session faster. This tutorial shows how to use CodeNavi to trace a checkout bug without turning the agent loose on the whole repository. The goal is not autonomous coding at any cost.",
-      "author": "Fernando Paladini",
+      "id": "feed-4fd6ad846b8f",
+      "title": "AETHER: C++20 Barnes-Hut Universe Simulator | Alistair Fontaine",
+      "excerpt": "Simulating gravitational N-body interactions from scratch exposes every weakness in naive software architecture. Eliminating Heap Fragmentation with a Flat Octree Pool Most textbook octree implementat…",
+      "body": "Simulating gravitational N-body interactions from scratch exposes every weakness in naive software architecture. If you calculate direct pairwise gravity between N stars using (F = G \\frac{m_1 m_2}{r^2}), your computational cost scales at O(N²). At 10,000 particles, that is 100 million force evaluations per frame—enough to stall a standard laptop CPU immediately. To solve this without relying on GPU compute shaders or heavy third-party frameworks, I engineered AETHER: a zero-dependency C++20 cosmological simulator built around an arena-allocated 3D Barnes-Hut Octree ((O(N \\log N))) and a symplectic Velocity Verlet integrator. Eliminating Heap Fragmentation with a Flat Octree Pool Most textbook octree implementations allocate every spatial node dynamically with new and delete.",
+      "author": "Alistair Fontaine",
       "date": "2026-12-13",
       "readTime": "2 min",
       "section": "software",
@@ -33,18 +33,75 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 40,
-      "url": "https://dev.to/techleadsclub/navigate-unknown-codebases-safely-with-the-codenavi-skill-193j",
-      "image": "/images/feed/feed-64b0df57cf58.webp",
+      "xpReward": 54,
+      "url": "https://dev.to/alistairfontaine/aether-c20-barnes-hut-universe-simulator-alistair-fontaine-4nbj",
+      "image": "/images/feed/feed-4fd6ad846b8f.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-e27d7ac86311",
-      "title": "Orca runs ten agents at once. Here is how udctl orchestrates them",
-      "excerpt": "Orca has been everywhere lately. It is an open-source desktop app from Stably AI, MIT licensed, and the short version is: run several coding agents side by side in one window. Claude Code, Codex, Open…",
-      "body": "Orca has been everywhere lately. It is an open-source desktop app from Stably AI, MIT licensed, and the short version is: run several coding agents side by side in one window. Claude Code, Codex, OpenCode, anything that runs in a terminal plugs in, and each agent gets its own git worktree so they stay out of each other's way. It hit #1 on GitHub's daily trending list on October 18, and as of December 13 it has 178,000 stars. If you have ever had three or four Claude Code windows open at once, you know why. The more windows, the more switching, and keeping track of who is on which branch and who broke what is all in your head. udctl (UnDercontrol) works on the same problem: how one person works with a whole group of agents.",
-      "author": "Oatnil",
+      "id": "feed-a71a54434701",
+      "title": "Two functions read every email address in our app, and \"Tom <tom> Smith\" <t@x.com> comes back as \"tom\"",
+      "excerpt": "Nakodo sends email and receives replies, so every path in it eventually has to answer \"what is the address in this string\". There are two functions for that. They live in one file with no imports, so…",
+      "body": "Nakodo sends email and receives replies, so every path in it eventually has to answer \"what is the address in this string\". There are two functions for that. They live in one file with no imports, so that browser code can use them too, and the whole file is 11 lines. // The address in a header value, which may be `Name &lt;a@b.com&gt;` or just the // address, trimmed and lowercased. export function bareAddress ( value : string ) : string { return ( /&lt; ( [ ^&gt; ] + ) &gt;/ . exec ( value ) ? . [ 1 ] ?? value ) . trim ( ) . toLowerCase ( ) ; } // Whether a string is one plausible address: something@domain.tld, with no // spaces, separators or angle brackets that would make it two, or a header.",
+      "author": "Daniel Pertu",
+      "date": "2026-12-13",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 34,
+      "url": "https://dev.to/daniel_pertu/two-functions-read-every-email-address-in-our-app-and-tom-smith-txcom-comes-back-as-1l04",
+      "image": "/images/feed/feed-a71a54434701.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-f94fb8c03a05",
+      "title": "How Can Rotating an Image Help a Neural Network Learn?",
+      "excerpt": "Can a neural network learn something useful simply by predicting whether an image has been rotated by 90°, 180° or 270°? Surprisingly, this simple idea can provide a self-supervised learning signal. I…",
+      "body": "Can a neural network learn something useful simply by predicting whether an image has been rotated by 90°, 180° or 270°? Surprisingly, this simple idea can provide a self-supervised learning signal. 1. Learning without manually labelled data In supervised learning, we usually provide a model with input data and corresponding labels. For example, an image classification model receives a picture of a cat together with the label cat . But what if we could generate useful training labels automatically? This is the idea behind self-supervised learning . Instead of depending entirely on manually annotated labels, we create a learning task from the data itself. One interesting example is rotation prediction.",
+      "author": "Rigal Patel",
+      "date": "2026-12-13",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/rigalpatel001/how-can-rotating-an-image-help-a-neural-network-learn-40ej",
+      "image": "/images/feed/feed-f94fb8c03a05.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-4d9aaf6dfc78",
+      "title": "Are GoHighLevel Snapshots Worth Buying?",
+      "excerpt": "A pre-built GoHighLevel snapshot is worth buying when you need a working starting point quickly and someone on your side will adapt it to your business. It isn't worth buying as a finished system. A s…",
+      "body": "A pre-built GoHighLevel snapshot is worth buying when you need a working starting point quickly and someone on your side will adapt it to your business. It isn't worth buying as a finished system. A snapshot copies configuration such as workflows, funnels, calendars and pipelines. It doesn't bring contacts, phone numbers, integrations or payment connections, and every message inside it was written for somebody else's business. What exactly is inside a snapshot? HighLevel's snapshots overview (updated September 23, 2026) calls them \"reusable templates that capture selected configuration assets from a HighLevel sub-account\". In practice that means: Pipelines, tags and custom fields. Workflows with their triggers and actions. Funnels, websites, forms and surveys. Email and SMS templates.",
+      "author": "Shawn Carter",
+      "date": "2026-12-13",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 33,
+      "url": "https://dev.to/shawncarter_autoesta/are-gohighlevel-snapshots-worth-buying-561b",
+      "image": "/images/feed/feed-4d9aaf6dfc78.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-17590c018323",
+      "title": "We asked a model to answer by position, and it can return more guesses than it was given",
+      "excerpt": "Nakodo reads a brand's website and writes a brief, and the brief carries a short list of guesses it made along the way (\"UK is the main market\", \"mid-range price level\"). The campaign page shows them…",
+      "body": "Nakodo reads a brand's website and writes a brief, and the brief carries a short list of guesses it made along the way (\"UK is the main market\", \"mid-range price level\"). The campaign page shows them as \"check these guesses\" and rings the field each guess is about, so the owner can fix the field rather than read a sentence. Early briefs stored the guesses as plain strings, with no field attached. A backfill script, placeGuesses , fixes that: it hands the model the old guesses numbered 1 to n, and the model says which part of the brief each one is about, or \"none\" if it is about no field at all and should be dropped. This post is about the eight lines that read the answer. const schema = z . object ( { placements : z . array ( z . object ( { index : z . number ( ) .",
+      "author": "Daniel Pertu",
       "date": "2026-12-13",
       "readTime": "2 min",
       "section": "software",
@@ -53,74 +110,17 @@
       ],
       "featured": true,
       "xpReward": 49,
-      "url": "https://dev.to/oatnil/orca-runs-ten-agents-at-once-here-is-how-udctl-orchestrates-them-4m93",
-      "image": "/images/feed/feed-e27d7ac86311.webp",
+      "url": "https://dev.to/daniel_pertu/we-asked-a-model-to-answer-by-position-and-it-can-return-more-guesses-than-it-was-given-2ck7",
+      "image": "/images/feed/feed-17590c018323.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-d006d85ec264",
-      "title": "Hard Declines Need a Branch, Not a Retry Counter",
-      "excerpt": "Most retry code treats every failure the same way: increment a counter, wait, try again. That works for soft declines, where the bank is saying the timing or the balance is wrong. It fails completely…",
-      "body": "Most retry code treats every failure the same way: increment a counter, wait, try again. That works for soft declines, where the bank is saying the timing or the balance is wrong. It fails completely for hard declines, where the bank is saying the payment method itself is finished. If your code cannot tell the two apart, it will spend a week retrying a card that was closed on day one, and every one of those attempts is wasted work that also looks bad on your issuer file. Sort by finality, not by code alone Start with a simple rule: a decline is hard when retrying the same payment method, unchanged, cannot succeed. Closed account, stolen card reported, fraud block, and cardholder deceased all meet that test. So does a revoked authorization on a mandate-based payment.",
-      "author": "Swipe Again",
-      "date": "2026-12-13",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 31,
-      "url": "https://dev.to/swipe-again/hard-declines-need-a-branch-not-a-retry-counter-24f5",
-      "image": "/images/feed/feed-d006d85ec264.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-2f5995ceeae2",
-      "title": "Reverse Prompt Injection: Passive Context Inversion - Injecting Context to Defend Against AI Hijacking (Part 4)",
-      "excerpt": "This is Part 4. If you haven't read the previous parts, start here: Part 1 and Part 2 and Part 3. Speculative design proposal. Not a validated finding. This article proposes a defense against authorit…",
-      "body": "This is Part 4. If you haven't read the previous parts, start here: Part 1 and Part 2 and Part 3 . Speculative design proposal. Not a validated finding. This article proposes a defense against authority hijacking in AI agents: the phenomenon by which an agent confuses a file in the environment with its System Prompt and obeys instructions it never received from the user. The defense is not to block passive injection, but to use it: inject deliberate passive context — defensive file names — that compete with the attack for the agent's attention and anchor in the real state of the system. Passive Context Inversion (PCI) does not eliminate hijacking. It does not immunize the agent. It does not replace the validation engine.",
-      "author": "jonatan draganczuk",
-      "date": "2026-12-13",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 47,
-      "url": "https://dev.to/yonijd/reverse-prompt-injection-passive-context-inversion-injecting-context-to-defend-against-ai-e81",
-      "image": "/images/feed/feed-2f5995ceeae2.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-53a355c25703",
-      "title": "How to Build a Bible Chat That Quotes Scripture Word for Word and Refuses to Invent Verses",
-      "excerpt": "If you are building a Bible chat with a language model, the first problem you hit is not tone or speed. It is quotation. Ask a model for a verse on anxiety and it will happily write something that sou…",
-      "body": "If you are building a Bible chat with a language model, the first problem you hit is not tone or speed. It is quotation. Ask a model for a verse on anxiety and it will happily write something that sounds like Scripture, with a believable reference attached, that is not in the text at all. For a casual chat that is a nuisance. For a Bible tool it is the one failure you cannot allow, because people will copy the quotation into a sermon, a lesson or a card. This post walks through a pattern that avoids the problem: retrieve verses from a stored translation, let the model point at them instead of typing them, verify every quotation against the source, and refuse when nothing matches. It is written for developers, with an example and some honest limits.",
-      "author": "Jay",
-      "date": "2026-12-13",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 39,
-      "url": "https://dev.to/jay_biblestudylab/how-to-build-a-bible-chat-that-quotes-scripture-word-for-word-and-refuses-to-invent-verses-37j8",
-      "image": "/images/feed/feed-53a355c25703.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-c3eb12ef30dc",
-      "title": "CVE-2026-146490 exploitation requirements for defenders",
-      "excerpt": "CVE-2026-146490 exploitation requirements for defenders Required conditions CVE-2026-146490 affects the Tenda A9 N300 Wireless Universal Range Extender web management interface. CERT-In states that lo…",
-      "body": "CVE-2026-146490 exploitation requirements for defenders Required conditions CVE-2026-146490 affects the Tenda A9 N300 Wireless Universal Range Extender web management interface. CERT-In states that login credentials and password change data are transmitted over unencrypted HTTP. The advisory says an attacker on the same network can intercept login or password change requests and recover the transmitted credentials. That sentence defines the practical exploitation conditions. The attacker needs a network position that can observe the administrative exchange. The administrator must use the affected interface while HTTP carries credential data. The attacker then needs to recover the values from the observed request.",
-      "author": "alexanderhollingsworth",
+      "id": "feed-85cc93ddd6e4",
+      "title": "Como calcular horas extras 50% e 100% sem errar no holerite",
+      "excerpt": "Conferir a hora extra no holerite parece simples: basta multiplicar o valor da hora por 1,5 ou por 2. Na prática, a maioria dos erros acontece antes dessa multiplicação — no divisor usado, na conversã…",
+      "body": "Conferir a hora extra no holerite parece simples: basta multiplicar o valor da hora por 1,5 ou por 2. Na prática, a maioria dos erros acontece antes dessa multiplicação — no divisor usado, na conversão de minutos para hora decimal ou no adicional noturno esquecido. Neste guia, você aprende o cálculo completo, com exemplos, para conferir o seu pagamento sem depender de planilha complicada. Transparência: eu mantenho a Calculadora de Horas, ferramenta gratuita citada neste artigo. Passo 1: descubra o valor da sua hora normal A fórmula é: salário bruto mensal ÷ divisor da jornada = valor da hora normal . O divisor depende da jornada semanal. Para quem trabalha 44 horas por semana — a jornada padrão da CLT, de até 8 horas diárias e 44 semanais — o divisor é 220 .",
+      "author": "Abdul Hannan",
       "date": "2026-12-13",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,48 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 54,
-      "url": "https://dev.to/alexanderhollingsworth/cve-2026-146490-exploitation-requirements-for-defenders-dp8",
-      "image": "/images/feed/feed-c3eb12ef30dc.webp",
+      "xpReward": 52,
+      "url": "https://dev.to/abdulhannan/como-calcular-horas-extras-50-e-100-sem-errar-no-holerite-3a0c",
+      "image": "/images/feed/feed-85cc93ddd6e4.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-85017ea63eca",
+      "title": "Bruce Willis’ 118-Minute Time-Travel Thriller Is One of the Best Sci-Fi Movies on Netflix",
+      "excerpt": "Watch Rian Johnson’s Looper on Netflix. Joseph Gordon-Levitt plays a hit man ordered to kill his future self, played by Bruce Willis.",
+      "body": "Bruce Willis has played some of the most iconic action heroes in Hollywood history. Whether he's taking down a gang of thieves in Die Hard , saving the world in Armageddon , or traveling through time to prevent an apocalyptic future in 12 Monkeys , Willis has always had a knack for making even the most ridiculous movie scenarios feel grounded in reality. He's one of those rare movie stars who can make a simple line of dialogue sound like a terrifying threat, and his screen presence has helped elevate plenty of otherwise ordinary action movies, from Hostage to 16 Blocks . Yet some of his sharpest work happens when he steps into the mind-bending world of sci-fi, and one of his best time-travel roles still flies largely under the radar.",
+      "author": "Ryan Epps",
+      "date": "2026-12-13",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://www.polygon.com/looper-sci-fi-thriller-bruce-willis-netflix/",
+      "image": "/images/feed/feed-85017ea63eca.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-d60b4ffabb04",
+      "title": "A distant star's dusty disk may hold a portrait of our solar system as a baby",
+      "excerpt": "Simulations suggest that PDS 70, a young star 370 light-years away, may offer a glimpse of what our solar system looked like as its planets formed.",
+      "body": "Today, the solar system is a picture of order. Eight planets trace their orbits around the sun, in an arrangement that has endured for billions of years. But it was not always this way. Some 4.5 billion years ago, the planets were only beginning to take shape , emerging from a swirling disk of gas, dust, and debris. What might the scene have looked like? We may never be able to travel back in time to find out. But astronomers studying a young star about 370 light-years from Earth may have found a glimpse of our solar system's distant past. That star, PDS 70, in the constellation Centaurus, and its orbiting planets may be the closest observed analog yet of the early solar system, according to a new study.",
+      "author": " Sharmila Kuthunur ",
+      "date": "2026-12-13",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://www.space.com/astronomy/exoplanets/a-distant-stars-dusty-disk-may-hold-a-portrait-of-our-solar-system-as-a-baby",
+      "image": "/images/feed/feed-d60b4ffabb04.png",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -147,9 +185,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 42,
       "url": "https://www.androidauthority.com/save-data-on-spotify-3744029/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/12/The-Spotify-app-logo-on-a-smartphone-screen-scaled.jpg",
+      "image": "/images/feed/feed-fa380712a4ef.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -166,7 +204,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 30,
       "url": "https://www.polygon.com/charlie-brown-pencil-pal-history-peanuts-snoopy-unleashed/",
       "image": "/images/feed/feed-26d0f32b87e2.jpg",
       "source": "Polygon",
@@ -185,7 +223,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 46,
       "url": "https://www.polygon.com/calvin-hobbes-hamster-huey/",
       "image": "/images/feed/feed-0ff5a37e1c08.jpg",
       "source": "Polygon",
@@ -205,7 +243,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 32,
       "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
       "image": "/images/feed/feed-f9b852c8b389.jpg",
       "source": "The Hacker News",
@@ -224,7 +262,7 @@
         "Telescope"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 38,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
       "image": "/images/feed/feed-e23193bc45e8.jpg",
       "source": "NASA Breaking News",
@@ -244,7 +282,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 37,
       "url": "https://cleantechnica.com/2026/12/12/is-rivian-going-to-really-compete-with-tesla-with-50-point-to-point-driving-assistance/",
       "image": "/images/feed/feed-ad077bfaea93.png",
       "source": "CleanTechnica",
@@ -263,7 +301,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 32,
       "url": "https://www.polygon.com/best-sci-fi-movie-sequels-perfect-masterpieces/",
       "image": "/images/feed/feed-8a0cf18fb967.jpg",
       "source": "Polygon",
@@ -282,7 +320,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 44,
       "url": "https://www.engadget.com/2338756/biggest-issues-using-oled-tvs-as-pc-monitors/",
       "image": "/images/feed/feed-6f1c2ad7424e.jpg",
       "source": "Engadget",
@@ -301,7 +339,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 46,
       "url": "https://www.engadget.com/2338754/nvidia-gpu-closest-to-xbox-series-x/",
       "image": "/images/feed/feed-5935d2a47cfa.jpg",
       "source": "Engadget",
@@ -320,7 +358,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 31,
       "url": "https://cleantechnica.com/2026/12/12/andrew-carnegie-and-the-great-green-wall/",
       "image": "/images/feed/feed-7b25869df1e9.jpg",
       "source": "CleanTechnica",
@@ -339,7 +377,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 46,
       "url": "https://www.engadget.com/2338753/what-temperature-is-too-cold-for-lithium-ion-batteries/",
       "image": "/images/feed/feed-a8af075f430c.jpg",
       "source": "Engadget",
@@ -358,7 +396,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 30,
       "url": "https://www.engadget.com/2337718/iconic-phones-every-millennial-remembers/",
       "image": "/images/feed/feed-7fb10da78431.jpg",
       "source": "Engadget",
@@ -396,7 +434,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 37,
       "url": "https://www.engadget.com/2331625/how-to-make-playstation-5-run-faster/",
       "image": "/images/feed/feed-e7243d9775ed.jpg",
       "source": "Engadget",
@@ -415,7 +453,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 36,
       "url": "https://www.ign.com/articles/joe-carnahan-says-he-wrote-a-version-of-bad-boys-5-in-just-35-weeks-thanks-to-ai",
       "image": "/images/feed/feed-1d1d8e979e13.jpg",
       "source": "IGN",
@@ -434,7 +472,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 40,
       "url": "https://www.polygon.com/dune-oscar-isaac-best-sci-fi-quote-about-power/",
       "image": "/images/feed/feed-6599641e9ade.jpg",
       "source": "Polygon",
@@ -453,29 +491,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 39,
       "url": "https://kotaku.com/doomsday-cast-caps-off-kai-cenats-avengers-marathon-despite-the-streamer-dozing-off-halfway-through-2001008171",
       "image": "/images/feed/feed-f2eeea549c2a.jpg",
       "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-cd00f21174ae",
-      "title": "GTA 6’s Boat Chases Do Not Need to Be So Annoying",
-      "excerpt": "The thrilling boat chases in Rockstar's latest lose just a bit of their shine thanks to some button-mapping shenanigans",
-      "body": "In the months before Grand Theft Auto 6 actually came out, I assumed it couldn't possibly live up to more than a decade of breathless hype. I'm delighted to be wrong — GTA 6 is a staggering achievement, and I've joyfully spent more than 70 hours getting a taste for all the lawbreaking pleasures Leonida has to offer. It is essentially the Sistine Chapel in video game form, and even so, it is not quite perfect. Case in point: the many boat chases (both mandatory and optional) that require you to catch up to one watercraft and jump onto another. While I would imagine this is extraordinarily difficult to do in real life, it should not feel quite so difficult to pull off in a video game where you can withstand several gunshots, get hit by a truck, and still sprint at full speed.",
-      "author": "Jen Glennon",
-      "date": "2026-12-12",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 45,
-      "url": "https://www.polygon.com/gta-6-boat-chases/",
-      "image": "/images/feed/feed-cd00f21174ae.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -492,7 +511,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 37,
       "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
       "image": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861",
       "source": "TechCrunch",
@@ -512,7 +531,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 34,
       "url": "https://www.cnet.com/tech/services-and-software/microsoft-patches-2-major-bugs-exploited-hackers-this-week/",
       "image": "https://www.cnet.com/wp-content/uploads/sites/2/GettyImages-2304464253.jpg",
       "source": "CNET",
@@ -532,7 +551,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 32,
       "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
       "image": "/images/feed/feed-2810d5defa61.jpg",
       "source": "BleepingComputer",
@@ -551,7 +570,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 43,
       "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/07/OpenAI-logo-green.jpg?w=1024",
       "source": "TechCrunch",
@@ -570,7 +589,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 44,
       "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
       "image": "/images/feed/feed-12e1c9afd6cf.jpg",
       "source": "The Verge",
@@ -589,7 +608,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 40,
       "url": "https://electrek.co/2026/12/12/ferquiastur-goes-green-with-30-new-1142-hp-iveco-electric-semi-trucks/",
       "image": "/images/feed/feed-6665434ac416.jpg",
       "source": "Electrek",
@@ -608,7 +627,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 38,
       "url": "https://cleantechnica.com/2026/12/12/why-is-anti-renewable-energy-a-conservative-principle/",
       "image": "/images/feed/feed-049366798dae.png",
       "source": "CleanTechnica",
@@ -627,7 +646,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 39,
       "url": "https://electrek.co/2026/12/12/zeekr-celebrates-1-million-deliveries-as-it-plans-south-american-expansion/",
       "image": "/images/feed/feed-17997f1ee816.png",
       "source": "Electrek",
@@ -665,7 +684,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 36,
       "url": "https://cleantechnica.com/2026/12/12/ev-batteries-solid-state-sulfide-gender-gap-adden-energy/",
       "image": "/images/feed/feed-91b95a53bffe.png",
       "source": "CleanTechnica",
@@ -684,7 +703,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 48,
       "url": "https://www.space.com/stargazing/meteor-showers/geminid-meteor-shower-weather-forecast-will-skies-be-clear-across-the-us-on-dec-13-14",
       "image": "/images/feed/feed-48889420662c.jpg",
       "source": "Space.com",
@@ -703,7 +722,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 37,
       "url": "https://www.theverge.com/podcast/1049445/why-the-spacex-tesla-merger-fell-apart",
       "image": "/images/feed/feed-8a0b86102984.jpg",
       "source": "The Verge",
@@ -722,7 +741,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 46,
       "url": "https://cleantechnica.com/2026/12/12/californias-300-mw-of-customer-load-wasnt-300-mw-of-grid-flexibility/",
       "image": "/images/feed/feed-07c1d121abf1.png",
       "source": "CleanTechnica",
@@ -743,7 +762,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 41,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-12-2026",
       "image": "/images/feed/feed-2bf65243f8aa.jpg",
       "source": "Space.com",
@@ -762,7 +781,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 35,
       "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
       "image": "/images/feed/feed-3ef022ed410e.jpg",
       "source": "BleepingComputer",
@@ -781,7 +800,7 @@
         "Telescope"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 33,
       "url": "https://www.space.com/astronomy/watch-an-exclusive-clip-from-novas-new-vera-c-rubin-telescope-special-universe-in-motion-video",
       "image": "/images/feed/feed-ff7c1299beec.png",
       "source": "Space.com",
@@ -800,7 +819,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 50,
       "url": "https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/",
       "image": "/images/feed/feed-04b63b366b9b.jpg",
       "source": "Wired",
@@ -819,7 +838,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 43,
       "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
       "image": "/images/feed/feed-26c3c081d9c1.png",
       "source": "The Hacker News",
@@ -838,29 +857,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 41,
       "url": "https://www.space.com/stargazing/meteor-showers/the-geminid-meteor-shower-peaks-dec-13-14-with-up-to-150-meteors-per-hour-heres-how-to-see-it",
       "image": "/images/feed/feed-db60f7175fa0.jpg",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-4bae9221d703",
-      "title": "Castlery Promo Codes: $600 Off for December 2026",
-      "excerpt": "Refresh your living space for less with these verified Castlery coupons, including free shipping offers and furniture set discounts.",
-      "body": "Refresh your living space for less with these verified Castlery coupons, including free shipping offers and furniture set discounts.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Space. As the situation continues to evolve, professionals and enthusiasts in the space exploration and astronomy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Boutayna Chokrane ",
-      "date": "2026-12-12",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://www.wired.com/story/castlery-promo-code/",
-      "image": "/images/feed/feed-4bae9221d703.png",
-      "source": "Wired",
       "isLive": true
     },
     {
@@ -878,7 +878,7 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 30,
       "url": "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/",
       "image": "/images/feed/feed-6b916e893f87.jpg",
       "source": "9to5Mac",
@@ -897,7 +897,7 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 31,
       "url": "https://openai.com/index/introducing-gpt-6-3-astra",
       "image": "/images/feed/feed-041adb55434a.jpg",
       "source": "OpenAI Blog",
@@ -916,7 +916,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 49,
       "url": "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-11-at-10.12.10-AM.png?w=842",
       "source": "TechCrunch",
@@ -935,7 +935,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 53,
       "url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/",
       "image": "/images/feed/feed-752b5aac0e8b.jpg",
       "source": "MIT Tech Review",
@@ -943,16 +943,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: Free trials with Stripe in Next.js that actually end on time",
-    "DEV.TO: Navigate Unknown Codebases Safely with the codenavi Skill",
-    "DEV.TO: Orca runs ten agents at once. Here is how udctl orchestrates them",
-    "DEV.TO: Hard Declines Need a Branch, Not a Retry Counter",
-    "DEV.TO: Reverse Prompt Injection: Passive Context Inversion - Injecting Context to Defend Against AI Hijacking (Part 4)",
-    "DEV.TO: How to Build a Bible Chat That Quotes Scripture Word for Word and Refuses to Invent Verses",
-    "DEV.TO: CVE-2026-146490 exploitation requirements for defenders",
-    "ANDROID AUTHORITY: Tested: How much data does Spotify really use, and 3 ways to cut it",
-    "POLYGON: 68 Years Later, Peanuts’ Most Mysterious Character Is Finally Making Her Official Debut — But There's a Catch",
-    "POLYGON: 38 Years Later, Calvin and Hobbes’ Funniest Running Joke About Bedtime Still Holds Up"
+    "DEV.TO: Shared codebase context for Cursor and the rest of your coding agents",
+    "DEV.TO: AETHER: C++20 Barnes-Hut Universe Simulator | Alistair Fontaine",
+    "DEV.TO: Two functions read every email address in our app, and \"Tom <tom> Smith\" <t@x.com> comes back as \"tom\"",
+    "DEV.TO: How Can Rotating an Image Help a Neural Network Learn?",
+    "DEV.TO: Are GoHighLevel Snapshots Worth Buying?",
+    "DEV.TO: We asked a model to answer by position, and it can return more guesses than it was given",
+    "DEV.TO: Como calcular horas extras 50% e 100% sem errar no holerite",
+    "POLYGON: Bruce Willis’ 118-Minute Time-Travel Thriller Is One of the Best Sci-Fi Movies on Netflix",
+    "SPACE.COM: A distant star's dusty disk may hold a portrait of our solar system as a baby",
+    "ANDROID AUTHORITY: Tested: How much data does Spotify really use, and 3 ways to cut it"
   ],
   "sectionVideos": {}
 }
