@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-17T21:20:57.764Z",
+  "fetchedAt": "2026-12-17T22:12:22.873Z",
   "articles": [
     {
-      "id": "feed-40481f65515e",
-      "title": "Omitted vs. Empty: Check Model Recipient Lists Before Review",
-      "excerpt": "Suppose a change review includes a screenshot of a model's recipient list in the MonkeyAI admin editor, and the group list is blank. That screenshot cannot answer the access question by itself. In the…",
-      "body": "Suppose a change review includes a screenshot of a model's recipient list in the MonkeyAI admin editor, and the group list is blank. That screenshot cannot answer the access question by itself. In the pinned model editor, authorization.group_ids maps to groupIds , authorization.user_ids maps to memberIds , a missing list becomes [] , and enabled is read separately. The same source states that these fields describe editor state, not the server's access-control decision ( models-page.tsx, lines 319–325 ). The practical takeaway is to review the raw authorization object and the enabled flag, compute the editor projection by hand, and treat effective access as unverified until the server decision is observed.",
-      "author": "Layla Mensah",
+      "id": "feed-9471dbcecb24",
+      "title": "Why a trailing slash can stop NULLADIT’s browser build",
+      "excerpt": "Imagine you maintain a browser build of NULLADIT, a messenger. You paste an HTTPS address into the build configuration, run the build, and get an error about “bootstrap origins.” You never set a list…",
+      "body": "Imagine you maintain a browser build of NULLADIT, a messenger. You paste an HTTPS address into the build configuration, run the build, and get an error about “bootstrap origins.” You never set a list of origins. So where did the build get one? In NULLADIT’s public build script, the same setting can do two jobs. First the script reads the node URL. If you leave the bootstrap list unset, the script also uses that URL as the list’s only entry. The second check is stricter. Follow the node URL into the default bootstrap list on GitHub. Take the illustrative address https://gateway.example/ . It passes the first check: it uses HTTPS and carries no credentials, query, or fragment. For the second check, the script parses the address and compares its origin with the input string.",
+      "author": "Apesoft Canada",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -14,56 +14,38 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 46,
-      "url": "https://dev.to/laylamensah990/omitted-vs-empty-check-model-recipient-lists-before-review-p86",
-      "image": "/images/feed/feed-40481f65515e.webp",
+      "xpReward": 32,
+      "url": "https://dev.to/apesoft/why-a-trailing-slash-can-stop-nulladits-browser-build-1872",
+      "image": "/images/feed/feed-9471dbcecb24.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-44e0300ba74d",
-      "title": "An Empty Model Grant List in the Editor Is Not a Denial",
-      "excerpt": "The mapping and the reader task In MonkeyAI (百智办公), an operator preparing a model-authorization edit can easily read an empty list in the admin UI as “no access.” The narrower, checkable task is diffe…",
-      "body": "The mapping and the reader task In MonkeyAI (百智办公), an operator preparing a model-authorization edit can easily read an empty list in the admin UI as “no access.” The narrower, checkable task is different: confirm whether the editor payload contains the intended group and member IDs. In the model editor source, authorization.group_ids maps to groupIds and authorization.user_ids maps to memberIds ; a missing list becomes [] , and enabled is read separately. The same source says these fields describe editor state, not the server's access-control decision ( models-page.tsx L319–L325 ). To reproduce the check by hand, a reader needs the model's authorization object and the editor's mapped state, or the cited mapping itself.",
-      "author": "Zainab Khalil",
+      "id": "feed-69ebe406b3c5",
+      "title": "Case Study: Scoring Real GitHub & HN Developer Pain With Floor-Protected BUILD/KILL Rubrics (CLI + MCP)",
+      "excerpt": "Most developer micro-tools fail for one boring reason: engineers build for 2 weeks before verifying whether anyone actually has recurring pain strong enough to justify a tool. Try it in 10 seconds (ze…",
+      "body": "Most developer micro-tools fail for one boring reason: engineers build for 2 weeks before verifying whether anyone actually has recurring pain strong enough to justify a tool. Try it in 10 seconds (zero signup): Score 3 real developer-pain niche packs in the Live DemandRadar Browser Sandbox , install locally with pip install demand-radar-mcp ( PyPI ), or run it hosted on Apify Store . Why Simple Upvote Sorting Lies (And How Floor-Capped Scoring Fixes It) Raw upvotes on GitHub Issues or Hacker News produce two classic false positives: Commoditized wrappers (high hype, weak differentiation — e.g., another generic prompt wrapper or Chrome tab suspender) Unsupportable solo traps (high demand, massive maintenance burden — e.g., a multi-cloud Kubernetes control plane) DemandRadar applies a deter…",
+      "author": "IronPebble Labs",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Software"
+        "Github",
+        "Developer"
       ],
       "featured": true,
-      "xpReward": 46,
-      "url": "https://dev.to/zainabkhalil164/an-empty-model-grant-list-in-the-editor-is-not-a-denial-3aa6",
-      "image": "/images/feed/feed-44e0300ba74d.webp",
+      "xpReward": 45,
+      "url": "https://dev.to/ironpebblelabs/case-study-scoring-real-github-hn-developer-pain-with-floor-protected-buildkill-rubrics-cli--1oi8",
+      "image": "/images/feed/feed-69ebe406b3c5.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-840dfb2a449f",
-      "title": "CVE-2026-151070 and SQL-Based Login Checks",
-      "excerpt": "CVE-2026-151070 and SQL-Based Login Checks CVE-2026-151070 can affect authentication when an application implements login logic as SQL. It is a parser-boundary bug: an incomplete gb18030 byte escapes…",
-      "body": "CVE-2026-151070 and SQL-Based Login Checks CVE-2026-151070 can affect authentication when an application implements login logic as SQL. It is a parser-boundary bug: an incomplete gb18030 byte escapes PHP's mysqlnd handling, a quote leaves its string literal, and the database evaluates attacker-shaped SQL. The issue does not break password hashing or application session logic by itself, but it can change the conditions those systems rely on. Vulnerability overview The PHP Group rates CVE-2026-151070 as Critical with CVSS 4.0 score 9.3 and vector CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N . The record classifies CWE-89 and CWE-116 in ext-mysqlnd . The upstream advisory is GHSA-2pc2-jj6q-5rph .",
-      "author": "SorrelThorncroft",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/sorrelthorncroft/cve-2026-151070-and-sql-based-login-checks-mmg",
-      "image": "/images/feed/feed-840dfb2a449f.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-710428283eac",
-      "title": "Canada's C-22 Turns Your App's Metadata Into a Liability",
-      "excerpt": "Bill C-22 just passed the House of Commons. If you run a digital service in Canada, it can now compel you to retain user metadata for months and to build surveillance capabilities under orders you can…",
-      "body": "Bill C-22 just passed the House of Commons. If you run a digital service in Canada, it can now compel you to retain user metadata for months and to build surveillance capabilities under orders you can never disclose publicly. This article walks through what the Act actually requires of your systems, the engineering decisions that reduce your exposure, and where each defense falls short. By the end you'll know how to audit your metadata footprint, design a retention expiry job, and reason about end-to-end encryption as a structural defense. What the Act demands from your stack Two provisions hit engineering directly: Metadata retention. The government can require providers to keep metadata on every user for up to six months, with no suspicion of wrongdoing.",
-      "author": "RobustTrueTry",
+      "id": "feed-a4ddf65154b4",
+      "title": "What 72 PingAM Body Matches Can and Cannot Tell You About Registration Risk",
+      "excerpt": "What 72 PingAM Body Matches Can and Cannot Tell You About Registration Risk A ZoomEye count-only search for public PingAM references produced a sharp split. The query title=\"PingAM\" returned 0 assets,…",
+      "body": "What 72 PingAM Body Matches Can and Cannot Tell You About Registration Risk A ZoomEye count-only search for public PingAM references produced a sharp split. The query title=\"PingAM\" returned 0 assets, while http.body=\"PingAM\" returned 72. The observation was recorded on 2026-12-17T21:51:19Z with page 1, page size 1, and sub_type all. That gap is useful context for anyone responding to CVE-2026-133146. PingAM is often deployed behind a branded hostname or embedded in a broader identity platform, so the product name can appear in body text, login pages, or documentation without appearing in the HTML title. A zero title count does not establish that no PingAM services are exposed. It means the indexed title field did not carry the exact product name.",
+      "author": "andreagomez",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -72,9 +54,261 @@
       ],
       "featured": true,
       "xpReward": 40,
-      "url": "https://dev.to/robust_true_try/canadas-c-22-turns-your-apps-metadata-into-a-liability-2145",
-      "image": "/images/feed/feed-710428283eac.webp",
+      "url": "https://dev.to/andreagomez/what-72-pingam-body-matches-can-and-cannot-tell-you-about-registration-risk-16l5",
+      "image": "/images/feed/feed-a4ddf65154b4.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-95b694b0bfcc",
+      "title": "I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh",
+      "excerpt": "Automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional canary tokens are easy for modern scanners to fingerprint because they reu…",
+      "body": "Automated scrapers, prompt-injection scanners, and offensive AI agents now probe APIs and repos around the clock. Traditional canary tokens are easy for modern scanners to fingerprint because they reuse static domains, predictable paths, or obvious keywords. To solve this, I built BaitMesh — an open, zero-dependency Python CLI &amp; SDK ( pip install baitmesh / uvx baitmesh ) backed by an edge deception relay running on Cloudflare Workers Free ( $0/mo , 100k req/day) + Upstash Redis. What makes it different from static canary URLs?",
+      "author": "adamgraymon",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 37,
+      "url": "https://dev.to/adamgraymon/i-built-baitmesh-a-zero-dependency-polymorphic-honeypot-2-layer-castnet-labyrinth-running-on-1k78",
+      "image": "/images/feed/feed-95b694b0bfcc.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-e70e9ea37b1c",
+      "title": "Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging",
+      "excerpt": "On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64 on the screen, map it onto six boxes in Three.js, and call canvas.toBlob(\"image/png\") when the user hits export.…",
+      "body": "On paper, building a Minecraft skin editor in the browser sounds trivial: throw a 64×64 &lt;canvas&gt; on the screen, map it onto six boxes in Three.js, and call canvas.toBlob(\"image/png\") when the user hits export. In practice, that naive pipeline produces skins that look fine in your WebGL viewport and break as soon as a player loads them into Java or Bedrock Edition. A single 64×64 PNG carries no metadata about whether its arms are 4 pixels wide or 3 pixels wide, silently embeds two incompatible layout generations ( 64×32 vs. 64×64 ), and passes browser Canvas defaults—like bilinear smoothing and faint alpha residue—straight into a game renderer that treats transparent base pixels as solid black.",
+      "author": "Gabriella Andrews",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 30,
+      "url": "https://dev.to/gabriellaandrews/minecraft-64x64-skin-rendering-in-the-browser-uv-offsets-alpha-leaks-and-mcpack-packaging-4nk4",
+      "image": "/images/feed/feed-e70e9ea37b1c.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-5f42a67d594f",
+      "title": "A Practical Spring Boot Production Launch Checklist",
+      "excerpt": "Most Spring Boot launch incidents are not exotic. They come from configuration drift, missing limits, and checks nobody ran under production-like conditions. This is the short checklist I use before a…",
+      "body": "Most Spring Boot launch incidents are not exotic. They come from configuration drift, missing limits, and checks nobody ran under production-like conditions. This is the short checklist I use before a first production release. 1. Configuration and secrets Keep environment-specific values out of the repository and inject them at deploy time. Fail fast on missing required properties instead of starting with silent defaults. Confirm the active profile, timezone, and database URL in the startup log (without printing secrets). 2. Database safety Run migrations in a staging environment that resembles production data volume. Set connection pool size, statement timeout, and transaction timeout deliberately; defaults are rarely right for both batch and API traffic.",
+      "author": "Backend Automation Lab",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 53,
+      "url": "https://dev.to/backendautomationlab/a-practical-spring-boot-production-launch-checklist-4kf2",
+      "image": "/images/feed/feed-5f42a67d594f.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-63633d5c377f",
+      "title": "DMX512 Termination: The 120 Ohm Resistor at the Far End",
+      "excerpt": "Forty nodes, one cable, addresses patched and scenes recorded. The first twenty fixtures behave exactly as commissioned; the last six flicker at random, and one of them drops out of discovery every fe…",
+      "body": "Forty nodes, one cable, addresses patched and scenes recorded. The first twenty fixtures behave exactly as commissioned; the last six flicker at random, and one of them drops out of discovery every few minutes. Move a suspect fixture to a position near the cabinet and it is flawless. The hardware is not the variable here. The position on the wire is. DMX512 is usually described as a data protocol, which invites the assumption that a twisted pair and a spare afternoon are enough. It is a differential bus borrowed from EIA-485, and a bus carries electrical obligations about how the cable terminates. Those obligations are cheap to meet and expensive to postpone, so what follows is what the far end does to the signal and the checks worth running before a luminaire is blamed.",
+      "author": "Sonny Yu",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://dev.to/zerounolightingofficial/dmx512-termination-the-120-ohm-resistor-at-the-far-end-2khi",
+      "image": "/images/feed/feed-63633d5c377f.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8b5d50f354d8",
+      "title": "iOS 27.4 changes, Vision Pro stock dwindles, Apple Home Collection hands-on",
+      "excerpt": "Benjamin and Chance talk about what’s new in iOS 27.3, and the start of the 27.4 beta train. Bloomberg reports Vision Pro stock is dwindling, suggesting the end is near for Apple’s first headset. Also…",
+      "body": "Benjamin and Chance talk about what’s new in iOS 27.3, and the start of the 27.4 beta train. Bloomberg reports Vision Pro stock is dwindling, suggesting the end is near for Apple’s first headset. Also, Chance gets his hands on the first smart home items in the Apple Home Collection. And in Happy Hour Plus, Benjamin discusses the state of Apple’s voice dictation quality. Subscribe at 9to5mac.com/join , and save 20% on an annual Happy Hour Plus plan with code HOLIDAY at checkout through January 1. Sponsored by Helix : Helix custom builds your mattress based on your sleep needs. Go to helixsleep.com/MACHAPPYHOUR for 20% off sitewide. Sponsored by Shopify : This is the year you start your business. Get a free trial at shopify.com/happyhour .",
+      "author": "Chance Miller",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Vision Pro",
+        "Hands-on"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://9to5mac.com/2026/12/17/happy-hour-621/",
+      "image": "/images/feed/feed-8b5d50f354d8.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-eea140542222",
+      "title": "On this day in space! Dec. 17, 2012: NASA's twin GRAIL spacecraft crash into the moon after running out of fuel",
+      "excerpt": "On Dec. 17, 2012, NASA's twin GRAIL spacecraft crashed into the moon after running out of fuel. Here's why it mattered.",
+      "body": "On Dec. 17, 2012, NASA's twin GRAIL spacecraft crashed into the moon . GRAIL stands for Gravity Recovery And Interior Laboratory , and the mission consisted of two spacecraft named Ebb and Flow that were about the size of a washer and dryer. They orbited the moon in tandem to map the moon's gravity field. The mission lasted about nine months, and they even completed an extended mission before the spacecraft began to run low on fuel, so NASA decided it was time to power them down. Both spacecraft bit the lunar dust pretty violently, falling faster than 3,700 mph. NASA's twin GRAIL spacecraft mapped the moon's gravity like never before. Then they crashed into the lunar surface, ending with a bang.",
+      "author": " Hanneke Weitering ",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Nasa",
+        "Spacecraft",
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 40,
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-dec-17-2012-nasas-twin-grail-spacecraft-crash-into-the-moon-after-running-out-of-fuel",
+      "image": "/images/feed/feed-eea140542222.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-0ce5bc93560f",
+      "title": "iFixit tears down the new iPad mini, finds welcome repairability improvements",
+      "excerpt": "Following its teardowns of the iPhone Duo, the touchscreen MacBook Pro, and the Apple HomeView, today it was the new iPad mini (A20 Pro)’s turn to go under iFixit’s knife. Here are the details. more…",
+      "body": "Following its teardowns of the iPhone Duo, the touchscreen MacBook Pro, and the Apple HomeView, today it was the new iPad mini (A20 Pro)’s turn to go under iFixit’s knife. Here are the details. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Marcus Mendes",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 40,
+      "url": "https://9to5mac.com/2026/12/17/ifixit-tears-down-the-new-ipad-mini-finds-welcome-repairability-improvements/",
+      "image": "/images/feed/feed-0ce5bc93560f.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-9b0056d151d2",
+      "title": "Sony Says PS5 Is Doing So Well It Doesn’t Need To ‘Aggressively’ Push A ‘Generational Transition’ Ahead Of PS6",
+      "excerpt": "The PlayStation maker seems content to build on its existing install base",
+      "body": "The PlayStation maker seems content to build on its existing install base\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ethan Gach",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://kotaku.com/sony-says-ps5-is-doing-so-well-it-doesnt-need-to-aggressively-push-a-generational-transition-ahead-of-ps6-2001010413",
+      "image": "/images/feed/feed-9b0056d151d2.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-a3c202f59c2c",
+      "title": "Anthropic Adds New Voice, Writing and Task Execution Tools to Claude",
+      "excerpt": "It’s also significantly expanded language support for dictation and voice mode.",
+      "body": "It’s also significantly expanded language support for dictation and voice mode.\n\nThis report, published by CNET, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic, Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CNET using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Blake Stimac",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic",
+        "Claude"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://www.cnet.com/tech/services-and-software/anthropic-adds-new-voice-writing-and-task-execution-tools-to-claude/",
+      "image": "/images/feed/feed-a3c202f59c2c.png",
+      "source": "CNET",
+      "isLive": true
+    },
+    {
+      "id": "feed-05f8089bf1c0",
+      "title": "Wawa now offers EV charging at 1 in 4 stores",
+      "excerpt": "If you’re a fan of Wawa’s made-to-order hoagies and drive an EV, you’re in luck. The convenience store chain now offers EV charging at more than 300 stores – that’s around a quarter of all its locatio…",
+      "body": "If you’re a fan of Wawa’s made-to-order hoagies and drive an EV, you’re in luck. The convenience store chain now offers EV charging at more than 300 stores – that’s around a quarter of all its locatio — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ev Charging, Ev. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Michelle Lewis",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Ev Charging",
+        "Ev"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://electrek.co/2026/12/17/wawa-now-offers-ev-charging-at-1-in-4-stores/",
+      "image": "/images/feed/feed-05f8089bf1c0.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-3eb5a2d921f7",
+      "title": "Marvel's Baldur's Gate 3 Alternative Is Basically Free on Steam Right Now",
+      "excerpt": "For people who like good RPGs, saving money, and spending time with their favorite characters, deals don’t get much better than this.",
+      "body": "As Larian Studios developed Baldur’s Gate 3 , the team baked a lot of personality into its cast of complex characters. Players had a terrific time getting to know them, especially Astarion . The interplay between the memorable leads and the player agency were major reasons to keep adventuring, especially as the world expanded.",
+      "author": "Jason Venter",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://www.polygon.com/marvels-midnight-suns-discount-steam-xbox/",
+      "image": "/images/feed/feed-3eb5a2d921f7.png",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-efb38f1c68fb",
+      "title": "Google releases Android 18 Beta 2 for Pixel phones",
+      "excerpt": "Just as promised, new Betas are arriving on a biweekly schedule.",
+      "body": "✦ TL;DR Google has released Android 18 Beta 2 for Pixel phones, about two weeks after Beta 1. It fixes crashes, freezes and notification shade bugs, plus the Microsoft Teams onboarding issues from Beta 1. Owners of Pixel 7 and newer hardware can join through the Android Beta for Pixel program, but the Pixel 6a is left out. We’re just coming up on two weeks now since Google dropped Android 18 Beta 1 on us, ahead of everyone’s expectations, and now it’s following that up with Beta 2. As you may recall, this time around Google has sped up its release frequency, and with Android 18 we’ll be getting new Betas on a biweekly schedule .",
+      "author": "Stephen Schenck",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Pixel Phone"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.androidauthority.com/android-18-beta-2-3747909/",
+      "image": "/images/feed/feed-efb38f1c68fb.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-d88ed2dde01c",
+      "title": "Why Do Feds Care About AI Researchers’ Sex Lives?",
+      "excerpt": "This week on “Uncanny Valley,” we unpack unexpected hurdles to security clearances, AI anxiety at the G20 Summit, and Howard Lutnick’s Senate hearing—and answer listeners’ questions.",
+      "body": "This week on “Uncanny Valley,” we unpack unexpected hurdles to security clearances, AI anxiety at the G20 Summit, and Howard Lutnick’s Senate hearing—and answer listeners’ questions.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Brian Barrett, Zoë Schiffer, Leah Feiger",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 38,
+      "url": "https://www.wired.com/story/uncanny-valley-podcast-why-do-feds-care-about-ai-researchers-sex-lives/",
+      "image": "/images/feed/feed-d88ed2dde01c.jpg",
+      "source": "Wired",
       "isLive": true
     },
     {
@@ -89,68 +323,11 @@
       "tags": [
         "Gaming"
       ],
-      "featured": true,
-      "xpReward": 43,
+      "featured": false,
+      "xpReward": 38,
       "url": "https://kotaku.com/report-crusader-kings-publisher-tells-employees-that-using-ai-is-no-longer-a-personal-choice-and-that-refusing-has-consequences-2001010382",
       "image": "/images/feed/feed-f869ac6b1a10.jpg",
       "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-e75bc734d140",
-      "title": "Model Editor Defaults: Missing ID Lists Become Empty Arrays",
-      "excerpt": "An admin reviewing a MonkeyAI model record can see an empty member list and still not know whether the record omitted the list or explicitly set it to empty. That distinction matters before saving a f…",
-      "body": "An admin reviewing a MonkeyAI model record can see an empty member list and still not know whether the record omitted the list or explicitly set it to empty. That distinction matters before saving a form or debugging a missing model, because the editor's rendering rules are not the server's access decision. The takeaway: reconstruct the editor payload by hand and keep unknown server behavior separate. In MonkeyAI's model editor, the source maps authorization.group_ids to groupIds and authorization.user_ids to memberIds . A missing list becomes [] , and enabled is read separately. The cited code describes editor state; it does not establish the server's access-control result ( models-page.tsx ). Method: reconstruct the editor fields by hand Task.",
-      "author": "Omar Nowak",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 32,
-      "url": "https://dev.to/omarnowak124/model-editor-defaults-missing-id-lists-become-empty-arrays-5ahp",
-      "image": "/images/feed/feed-e75bc734d140.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-5ae91c2cf6ae",
-      "title": "Free Secretary of State API: check if a company is registered in New York, Colorado and Oregon",
-      "excerpt": "Originally published at fishpondtools.com. Short answer: most states have no official business-search API, but New York, Colorado and Oregon publish their Secretary of State business registries as fre…",
-      "body": "Originally published at fishpondtools.com . Short answer: most states have no official business-search API, but New York, Colorado and Oregon publish their Secretary of State business registries as free open-data APIs (Socrata SODA). No key, no login, no scraping: one HTTPS request returns JSON. We checked every endpoint below live on December 16, 2026. State Dataset (official) API endpoint Includes inactive companies? New York Department of State, \"Active Corporations: Beginning 1800\" data.ny.gov/resource/n9v6-gdp6.json No, active only Colorado Secretary of State, \"Business Entities in Colorado\" data.colorado.gov/resource/4ykn-tg5h.json Yes: Good Standing, Delinquent, Dissolved Oregon Secretary of State, \"Active Businesses - ALL\" data.oregon.gov/resource/tckn-sxa6.json No, active only 1.",
-      "author": "Fishpond",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Api"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://dev.to/fishpondtools/free-secretary-of-state-api-check-if-a-company-is-registered-in-new-york-colorado-and-oregon-f0m",
-      "image": "/images/feed/feed-5ae91c2cf6ae.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-e2357df566ef",
-      "title": "Why DataTransfer-Regional-Bytes Quietly Outspent Our Compute Nodes",
-      "excerpt": "Last quarter we right-sized an EKS cluster in us-east-1, shaved 22% off EC2 compute, and waited for the monthly AWS invoice to drop. Instead, the bill went up. Buried four pages down in Cost Explorer…",
-      "body": "Last quarter we right-sized an EKS cluster in us-east-1 , shaved 22% off EC2 compute, and waited for the monthly AWS invoice to drop. Instead, the bill went up. Buried four pages down in Cost Explorer under EC2-Other sat a single line item nobody on the team had alerted on: UsageType: DataTransfer-Regional-Bytes (no USE1- prefix in us-east-1) LineItem: Cross-AZ Inter-Zone Data Transfer (us-east-1a &lt;-&gt; us-east-1b &lt;-&gt; us-east-1c) Volume: 184,200 GB billed (92.1 TB logical cross-AZ payload x 2 billed sides) Rate: $0.01/GB outbound + $0.01/GB inbound = $0.02/GB per one-way cross-AZ GB Monthly: $1,842.00 Not subtle. Compute had gone down, while inter-AZ chatter billed both ends of every wire crossing a zone boundary.",
-      "author": "bytetobill",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://dev.to/bytetobill/why-datatransfer-regional-bytes-quietly-outspent-our-compute-nodes-47na",
-      "image": "/images/feed/feed-e2357df566ef.webp",
-      "source": "Dev.to",
       "isLive": true
     },
     {
@@ -166,7 +343,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 51,
       "url": "https://www.androidauthority.com/google-finance-ios-app-3747869/",
       "image": "/images/feed/feed-343f8b494bed.jpg",
       "source": "Android Authority",
@@ -185,7 +362,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 31,
       "url": "https://electrek.co/2026/12/17/chevy-gmc-cadillac-ev-drivers-gain-access-to-another-900-fast-chargers/",
       "image": "/images/feed/feed-fac74521331c.jpg",
       "source": "Electrek",
@@ -223,10 +400,29 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 30,
       "url": "https://www.space.com/entertainment/space-movies-shows/dune-part-3-wraps-up-denis-villeneuves-trilogy-but-it-was-nearly-directed-by-another-famous-filmmaker",
       "image": "/images/feed/feed-6c1d9951c53e.jpg",
       "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-5c980709c7fb",
+      "title": "I’ve tested many Switch 2 controllers, and these are the best",
+      "excerpt": "If you choose to get an extra controller for your Nintendo Switch 2, you can spend a lot — and get a lot in return. Buying Nintendo’s own $89 Switch 2 Pro Controller, for instance, will net you the co…",
+      "body": "If you choose to get an extra controller for your Nintendo Switch 2, you can spend a lot — and get a lot in return. Buying Nintendo’s own $89 Switch 2 Pro Controller , for instance, will net you the console’s only wireless controller with a 3.5mm headphone jack for private listening, not to mention great-feeling rumble and a slick design. It’s not perfect, but it’s otherwise the total package in terms of features. But it’d be a disservice to you to call it a day there. There are several third-party models that are cheaper, yet don’t make many compromises in terms of features. I’ve spent time testing a handful of these gamepads, and there’s a small batch of models that I think will satisfy most people, with a range of styles, prices, and features.",
+      "author": "Cameron Faulkner",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://www.theverge.com/tech/791574/best-switch-2-controllers",
+      "image": "/images/feed/feed-5c980709c7fb.jpg",
+      "source": "The Verge",
       "isLive": true
     },
     {
@@ -242,7 +438,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 35,
       "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/mercor.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -261,7 +457,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 36,
       "url": "https://www.polygon.com/train-to-busan-leaving-peacock-december-2026/",
       "image": "/images/feed/feed-0612e83bace9.jpg",
       "source": "Polygon",
@@ -280,7 +476,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 31,
       "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-17-at-7.42.53-AM.png?resize=1200,679",
       "source": "TechCrunch",
@@ -299,7 +495,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 43,
       "url": "https://www.androidauthority.com/spotify-early-access-3747845/",
       "image": "/images/feed/feed-18136cf7b9bd.jpg",
       "source": "Android Authority",
@@ -318,29 +514,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 54,
       "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/",
       "image": "/images/feed/feed-6a5a4f97187d.jpg",
       "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-dd26eb13669b",
-      "title": "iPhone Duo takes home MKBHD’s ‘Phone of the Year’ award",
-      "excerpt": "MKBHD’s annual Smartphone Awards video is up, and while Apple’s first foldable didn’t win the Best Foldable award, it did take home the biggest award of the year. Here are the details. more…",
-      "body": "MKBHD’s annual Smartphone Awards video is up, and while Apple’s first foldable didn’t win the Best Foldable award, it did take home the biggest award of the year. Here are the details. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Iphone. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Marcus Mendes",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Iphone"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://9to5mac.com/2026/12/17/iphone-duo-takes-home-mkbhds-phone-of-the-year-award/",
-      "image": "/images/feed/feed-dd26eb13669b.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -356,7 +533,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 35,
       "url": "https://kotaku.com/sony-ceo-says-ai-may-reduce-costs-but-the-company-wont-rely-on-the-tech-as-its-not-distinctive-and-theres-already-more-than-enough-content-2001010376",
       "image": "/images/feed/feed-d1ed0bc98f21.jpg",
       "source": "Kotaku",
@@ -375,29 +552,10 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 35,
       "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
       "image": "/images/topics/topic-cybersecurity.png",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-1d94bf213ec1",
-      "title": "Three Apple Watch tips that made health tracking more useful for me",
-      "excerpt": "Apple Watch (from $179, reg. $249) lets you capture health data throughout the day and while you sleep. Here’s how to check three key metrics that I find the most useful. more…",
-      "body": "Apple Watch (from $179, reg. $249) lets you capture health data throughout the day and while you sleep. Here’s how to check three key metrics that I find the most useful. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Apple Watch. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Zac Hall",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Apple Watch"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://9to5mac.com/2026/12/17/apple-watch-tips-daylight-sleep-heart-rate/",
-      "image": "/images/feed/feed-1d94bf213ec1.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -413,7 +571,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 36,
       "url": "https://kotaku.com/new-twitch-ceo-is-already-getting-pestered-about-banning-certain-streamers-2001010380",
       "image": "/images/feed/feed-04886856a094.jpg",
       "source": "Kotaku",
@@ -432,29 +590,10 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
       "image": "/images/feed/feed-c8549a2b56d0.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-61b3e931a3f2",
-      "title": "Samsung Galaxy Watch flagged 94% of moderate-to-severe sleep apnea cases in study",
-      "excerpt": "The Galaxy Watch showed promise as an early warning tool, but the results come with some caveats.",
-      "body": "✦ TL;DR In a Stanford Medicine study, the Galaxy Watch detected moderate-to-severe sleep apnea in 94% of participants who had it. It also flagged around a third of those below the clinical threshold, and everyone studied had a diagnosis or elevated risk. The feature is FDA-authorized and available in 84 countries, but it is no substitute for a professional diagnosis. Credit: Megan Ellis / Android Authority We’re all for new health features on smartwatches — especially those that monitor things you’d struggle to keep tabs on yourself. You can always check your own pulse, but it’s a little trickier to establish how regularly you’re breathing when you’re fast asleep.",
-      "author": "Matt Horne",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://www.androidauthority.com/samsung-galaxy-watch-sleep-apnea-study-results-3747842/",
-      "image": "/images/feed/feed-61b3e931a3f2.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -470,29 +609,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 41,
       "url": "https://insideevs.com/news/819255/scout-does-audi-factory-expansion/",
       "image": "/images/feed/feed-05ec7168d441.jpg",
       "source": "InsideEVs",
-      "isLive": true
-    },
-    {
-      "id": "feed-6596139852a0",
-      "title": "5 Funniest ‘Far Side’ Comics About the Meaning of Life",
-      "excerpt": "The Far Side comic strip never really got that deep, so can the meaning of life be found in Gary Larson’s drawings?",
-      "body": "If I were forced to find the meaning of life in a daily newspaper comic strip, the first ongoing series I’d probably consult would be Calvin and Hobbes . Although Calvin was only six years old, Bill Watterson infused the boy with a deep thoughtfulness and insight that sometimes wrestled with the biggest questions about life, including its very meaning.",
-      "author": "Brian VanHooker",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://www.polygon.com/best-far-side-comics-about-the-meaning-of-life/",
-      "image": "/images/feed/feed-6596139852a0.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -508,7 +628,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 41,
       "url": "https://electrek.co/2026/12/17/volvo-charging-ev-at-home-cheaper-with-cash-back/",
       "image": "/images/feed/feed-333fa24581a4.jpg",
       "source": "Electrek",
@@ -527,48 +647,10 @@
         "Astronaut"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 47,
       "url": "https://www.space.com/entertainment/space-movies-shows/this-stunning-sci-fi-short-about-an-alien-and-an-astronaut-will-break-your-heart-in-just-11-minutes-video",
       "image": "/images/feed/feed-6c2e402f56c5.png",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-a715c0760726",
-      "title": "Steam's Winter Sale Is Live With the Last Good PC Gaming Sale of 2026",
-      "excerpt": "GOTY contenders alongside indie gaming darlings are all on sale thanks to Steam's new event",
-      "body": "You didn't think Valve was going to end 2026 without one last jab at your wallet, did you? The company behind the leading PC gaming platform has officially launched its final seasonal sale of the year, and it's as packed as ever. And unlike at other times of the year, the Steam Winter Sale includes a wide variety of Game of the Year contenders — so users can save on the cream of the gaming crop .",
-      "author": "Patricia Hernandez",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://www.polygon.com/steam-winter-sale-best-discounts-price-cut-goty-game-picks/",
-      "image": "/images/feed/feed-a715c0760726.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-c2d3eab1afef",
-      "title": "Outlast Movie in the Works From NEON, JT Petty to Write Script",
-      "excerpt": "A live-action Outlast movie is in the works from NEON, and its script is being penned by the game's original writer.",
-      "body": "A live-action Outlast movie is in the works from Neon, and its script is being penned by the game&#39;s original writer. Red Barrels&#39; genre-defining horror game is getting the Hollywood treatment courtesy of Neon, a studio known for Oscar-winning films like Parasite and Anora. It&#39;s in good hands, too, with Deadline reporting that JT Petty — who wrote for the original game and its sequels — is handling the script. Another exciting addition is Roy Lee of Vertigo Entertainment, the production house behind Zach Cregger&#39;s award-winning Resident Evil movie. Thus far, no director has been named, but Neon is working in partnership with Red Barrels to bring Petty&#39;s vision to life.",
-      "author": "Virginia Glaze",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://www.ign.com/articles/outlast-movie-in-the-works-from-neon-jt-petty-to-write-script",
-      "image": "/images/feed/feed-c2d3eab1afef.jpg",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -584,7 +666,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 45,
       "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
       "image": "/images/feed/feed-82746cbd4799.jpg",
       "source": "The Hacker News",
@@ -603,7 +685,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 31,
       "url": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
       "image": "/images/feed/feed-ccfa400ef063.jpg",
       "source": "Electrek",
@@ -623,29 +705,10 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 54,
       "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
       "image": "/images/feed/feed-913b19c7d1c9.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-afef52e96d44",
-      "title": "Congress Quietly Bans Chinese Car Sales From the US for at Least 15 Years",
-      "excerpt": "Lawmakers say the ban protects national security. Critics say it locks Americans out of cheap EVs.",
-      "body": "Lawmakers say the ban protects national security. Critics say it locks Americans out of cheap EVs.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Aarian Marshall",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://www.wired.com/story/congress-quietly-bans-chinese-car-sales-from-the-us-for-at-least-15-years/",
-      "image": "/images/feed/feed-afef52e96d44.jpg",
-      "source": "Wired",
       "isLive": true
     },
     {
@@ -661,7 +724,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 36,
       "url": "https://electrek.co/2026/12/17/yozma-launches-in-11-pro-electric-dirt-bike/",
       "image": "/images/feed/feed-35d79fd857b9.jpg",
       "source": "Electrek",
@@ -680,7 +743,7 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 32,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
       "image": "/images/feed/feed-8876cc607310.png",
       "source": "The Verge",
@@ -699,28 +762,9 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 31,
       "url": "https://insideevs.com/news/819252/nissan-leaf-ev-cheapest-model-dead/",
       "image": "/images/feed/feed-36b4b13946d8.jpg",
-      "source": "InsideEVs",
-      "isLive": true
-    },
-    {
-      "id": "feed-ed9d2f02306b",
-      "title": "The Electric Mercedes C-Class Is A Masterclass In Ride Quality",
-      "excerpt": "The electric C400 rode so well I thought it had air suspension. What stuck with me was how quiet, comfortable, and lavish it felt.",
-      "body": "The electric C400 rode so well I thought it had air suspension. What stuck with me was how quiet, comfortable, and lavish it felt.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "InsideEVs",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://insideevs.com/reviews/819242/mercedes-c-class-ev-review/",
-      "image": "/images/feed/feed-ed9d2f02306b.jpg",
       "source": "InsideEVs",
       "isLive": true
     },
@@ -737,7 +781,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 54,
       "url": "https://spacenews.com/using-space-to-fix-the-weather-forecast-with-rei-goffer/",
       "image": "/images/feed/feed-8938069f7801.jpg",
       "source": "SpaceNews",
@@ -756,7 +800,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 37,
       "url": "https://www.wired.com/story/automated-auditing-research-ai-agents-hall-monitors/",
       "image": "/images/feed/feed-943315100937.jpg",
       "source": "Wired",
@@ -775,7 +819,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 33,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
       "image": "/images/feed/feed-c0926e8e0083.jpg",
       "source": "The Verge",
@@ -794,7 +838,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 48,
       "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675",
       "source": "TechCrunch",
@@ -813,7 +857,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 30,
       "url": "https://www.zdnet.com/innovation/claude-quick-write-dictation-email-voice/",
       "image": "/images/feed/feed-5f0a3903e96c.jpg",
       "source": "ZDNet",
@@ -834,7 +878,7 @@
         "Orbit"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 30,
       "url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
       "image": "/images/feed/feed-a647abda9de9.jpg",
       "source": "Space.com",
@@ -853,7 +897,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 37,
       "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
       "image": "https://www.nasa.gov/wp-content/uploads/2026/12/55708937897-df7c818d76-o.jpg",
       "source": "NASA Breaking News",
@@ -872,29 +916,10 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 46,
       "url": "https://www.anthropic.com/conjectures",
       "image": "/images/feed/feed-2a5f7e9909c8.jpg",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-74d9d3042ad3",
-      "title": "Global post-election report",
-      "excerpt": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
-      "body": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.\n\nThis report, published by OpenAI Blog, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to OpenAI Blog using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "OpenAI Blog",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Ai"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://openai.com/index/global-post-election-report",
-      "image": "/images/feed/feed-74d9d3042ad3.png",
-      "source": "OpenAI Blog",
       "isLive": true
     },
     {
@@ -911,43 +936,24 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 36,
       "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
       "image": "https://www.nasa.gov/wp-content/uploads/2026/12/geology-utilization-terrain-type-3.png",
       "source": "NASA Breaking News",
       "isLive": true
-    },
-    {
-      "id": "feed-da82f32174ea",
-      "title": "Spirit Electronics Aligns with ForwardEdge ASIC to Strengthen Its Domestic Semiconductor Ecosystem",
-      "excerpt": "PHOENIX, AZ, 17 December 2026 — Spirit Electronics, a vertically integrated electronics design and manufacturing solutions provider, today announced a strategic collaboration with ForwardEdge ASIC to…",
-      "body": "PHOENIX, AZ, 17 December 2026 — Spirit Electronics, a vertically integrated electronics design and manufacturing solutions provider, today announced a strategic collaboration with ForwardEdge ASIC to further expand its domestic [&#8230;] The post Spirit Electronics Aligns with ForwardEdge ASIC to Strengthen Its Domestic Semiconductor Ecosystem appeared first on SpaceNews .",
-      "author": "Spirit Electronics",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://spacenews.com/spirit-electronics-aligns-with-forwardedge-asic-to-strengthen-its-domestic-semiconductor-ecosystem/",
-      "image": "/images/feed/feed-da82f32174ea.png",
-      "source": "SpaceNews",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: Omitted vs. Empty: Check Model Recipient Lists Before Review",
-    "DEV.TO: An Empty Model Grant List in the Editor Is Not a Denial",
-    "DEV.TO: CVE-2026-151070 and SQL-Based Login Checks",
-    "DEV.TO: Canada's C-22 Turns Your App's Metadata Into a Liability",
-    "KOTAKU: Report: Crusader Kings Publisher Tells Employees That Using AI Is No Longer A ‘Personal Choice’ And That ‘Refusing Has Consequences’",
-    "DEV.TO: Model Editor Defaults: Missing ID Lists Become Empty Arrays",
-    "DEV.TO: Free Secretary of State API: check if a company is registered in New York, Colorado and Oregon",
-    "DEV.TO: Why DataTransfer-Regional-Bytes Quietly Outspent Our Compute Nodes",
-    "ANDROID AUTHORITY: Google Finance arrives on iOS with earnings and research tools",
-    "ELECTREK: Chevy, GMC, and Cadillac EV drivers gain access to another 900 fast chargers"
+    "DEV.TO: Why a trailing slash can stop NULLADIT’s browser build",
+    "DEV.TO: Case Study: Scoring Real GitHub & HN Developer Pain With Floor-Protected BUILD/KILL Rubrics (CLI + MCP)",
+    "DEV.TO: What 72 PingAM Body Matches Can and Cannot Tell You About Registration Risk",
+    "DEV.TO: I built BaitMesh: a zero-dependency polymorphic honeypot & 2-layer Castnet labyrinth running on Cloudflare Workers ($0/mo) — pip install baitmesh",
+    "DEV.TO: Minecraft 64x64 Skin Rendering in the Browser: UV Offsets, Alpha Leaks, and .mcpack Packaging",
+    "DEV.TO: A Practical Spring Boot Production Launch Checklist",
+    "DEV.TO: DMX512 Termination: The 120 Ohm Resistor at the Far End",
+    "9TO5MAC: iOS 27.4 changes, Vision Pro stock dwindles, Apple Home Collection hands-on",
+    "SPACE.COM: On this day in space! Dec. 17, 2012: NASA's twin GRAIL spacecraft crash into the moon after running out of fuel",
+    "9TO5MAC: iFixit tears down the new iPad mini, finds welcome repairability improvements"
   ],
   "sectionVideos": {}
 }
