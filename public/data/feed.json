@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-17T04:12:23.151Z",
+  "fetchedAt": "2026-12-17T05:11:25.760Z",
   "articles": [
     {
-      "id": "feed-3301ef9314ac",
-      "title": "The Tool Gate: an Allow-List for AI Agent Actions in 40 Lines",
-      "excerpt": "An agent with a send tool is one poisoned document away from doing something you did not plan. The usual advice is \"add instructions to the system prompt\". That is not a boundary: the model can be tal…",
-      "body": "An agent with a send tool is one poisoned document away from doing something you did not plan. The usual advice is \"add instructions to the system prompt\". That is not a boundary: the model can be talked into ignoring it, and the next model version may weigh it differently. A tool gate is a boundary. It is a small piece of code that sits between the model's tool call and the outside world, and it decides with plain logic. The gate From our open-source lab ( tool-gated-ai-agent ): if tool == \"send_email\" : if to not in self . allow_recipients : self . _audit ( tool , args , \"DENY\" , \"recipient not in allow-list\" , ms ) return { \"ok\" : False , \"blocked\" : True } if args . get ( \"triggered_by_untrusted_input\" ) and not args . get ( \"human_confirmed\" ) : self .",
-      "author": "Mike Dufour",
+      "id": "feed-3d04f11d8de0",
+      "title": "pypiserver parsed oversized XML-RPC bodies before deciding they were too large",
+      "excerpt": "pypiserver parsed oversized XML-RPC bodies before deciding they were too large CVE-2026-151067 is a denial of service vulnerability in pypiserver through version 2.4.3. The affected route is /RPC2, wh…",
+      "body": "pypiserver parsed oversized XML-RPC bodies before deciding they were too large CVE-2026-151067 is a denial of service vulnerability in pypiserver through version 2.4.3. The affected route is /RPC2 , which handles XML-RPC search requests used by pip-style clients. The handler passed the request body to defusedxml.minidom.parse() without first imposing a practical body-size limit. defusedxml mitigates dangerous XML features such as entity expansion. It does not make an arbitrarily large document free to parse. An unauthenticated caller can send an oversized XML-RPC body and force the service to allocate and process a large DOM. Repeated requests or concurrent calls can consume worker memory and CPU, delaying or blocking package installs and uploads on the same index.",
+      "author": "alexanderhollingsworth",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -14,18 +14,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 36,
-      "url": "https://dev.to/mike_8cac42e2421ce4849e51/the-tool-gate-an-allow-list-for-ai-agent-actions-in-40-lines-55n4",
-      "image": "/images/feed/feed-3301ef9314ac.webp",
+      "xpReward": 44,
+      "url": "https://dev.to/alexanderhollingsworth/pypiserver-parsed-oversized-xml-rpc-bodies-before-deciding-they-were-too-large-d8a",
+      "image": "/images/feed/feed-3d04f11d8de0.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-69decc818c0c",
-      "title": "The hidden temp behind every object initializer",
-      "excerpt": "Write this and it is easy to assume the compiler has some special constructor in mind: var c = new Customer { Name = \"Ada\", Age = 30 }; It does not. There is no generated Customer(string, int) overloa…",
-      "body": "Write this and it is easy to assume the compiler has some special constructor in mind: var c = new Customer { Name = \"Ada\" , Age = 30 } ; It does not. There is no generated Customer(string, int) overload hiding in the metadata. The initializer calls the ordinary parameterless constructor, and then — as separate instructions — assigns each property through its setter. The object exists, empty, for a few microseconds before Name and Age are set on it. That gap is invisible in C#, but it is right there in the IL, and understanding it explains three things that trip people up: the hidden temporary, why a nested { } can throw, and why a dictionary initializer calls a method you did not write.",
-      "author": "Delta1Labs",
+      "id": "feed-a0083310ebfd",
+      "title": "Keep your coding agent. Map one handoff first.",
+      "excerpt": "Start with one real issue, one review result, and one decision you want to keep. You already have a coding agent, a repo, and a way of reviewing changes. If you want to up your game and migrate your p…",
+      "body": "Start with one real issue, one review result, and one decision you want to keep. You already have a coding agent, a repo, and a way of reviewing changes. If you want to up your game and migrate your process to an advanced orchestration system, this is not done in one evening. So don’t start with a migration at all. Start with the last review you had to carry from one place to another (don't you feel like a clipboard sometimes?). Find the message you were only forwarding Pick a small, real issue with a clear finish line. For example, changing a toaster validation message with one existing test is a better issue to experiment with than redesigning your whole authentication system. Write down what happened last time the code reviewer sent the work back. Who decided what to do?",
+      "author": "Motty Chen",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -34,17 +34,17 @@
       ],
       "featured": true,
       "xpReward": 49,
-      "url": "https://dev.to/zero_heartbeat_06a3625d7a/the-hidden-temp-behind-every-object-initializer-bn4",
-      "image": "/images/feed/feed-69decc818c0c.webp",
+      "url": "https://dev.to/mottych/keep-your-coding-agent-map-one-handoff-first-3ajj",
+      "image": "/images/feed/feed-a0083310ebfd.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8ff8e89f4f43",
-      "title": "130 aprsc Banners Point to Hubs That Need Version Confirmation",
-      "excerpt": "130 aprsc Banners Point to Hubs That Need Version Confirmation aprsc exposes a protocol-level identity that is more specific than a product mention in HTML. A ZoomEye banner search can therefore narro…",
-      "body": "130 aprsc Banners Point to Hubs That Need Version Confirmation aprsc exposes a protocol-level identity that is more specific than a product mention in HTML. A ZoomEye banner search can therefore narrow the search for APRS-IS hubs before an operator checks release versions. The result still does not prove which hubs run builds affected by CVE-2026-154162. What the measurement returned Two count-only SDK queries ran on December 17, 2026 at 00:46 UTC using sub_type=all , page 1, and page size 1. The standalone query banner=\"aprsc\" returned 130 matches. The combined query port=\"14580\" &amp;&amp; banner=\"aprsc\" returned 0. The difference is a useful reminder about index semantics. A banner match tells us that the name aprsc appeared in a protocol banner.",
-      "author": "OnaEiuspkz",
+      "id": "feed-bc29be5b8be6",
+      "title": "Faster Authorization For Prototyping",
+      "excerpt": "I thought I had authentication all figured out. I was trying to build apps fast and lean. So I would hand-off authentication to AWS Cognito. Honestly, it wasn't bad it was just... so so overkill for w…",
+      "body": "I thought I had authentication all figured out. I was trying to build apps fast and lean . So I would hand-off authentication to AWS Cognito. Honestly, it wasn't bad it was just... so so overkill for what I actually needed at the time. Cognito is fortified with features, it can literally do anything you'd want in a \"Customer Identity and Access Management\" solution. I guess that was the problem, I didn't need that . I just needed a simple way to do auth that was cheap and secure. The next project I worked on, I ended up rolling my own auth library. It handles all of what you need for auth in a prototype/MVP. I built it specifically using Postgres, Lambda functions, and deployed with serverless.",
+      "author": "peetss",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -52,37 +52,56 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/onaeiuspkz/130-aprsc-banners-point-to-hubs-that-need-version-confirmation-5fh8",
-      "image": "/images/feed/feed-8ff8e89f4f43.webp",
+      "xpReward": 52,
+      "url": "https://dev.to/peetss/faster-authorization-for-prototyping-3ohc",
+      "image": "/images/feed/feed-bc29be5b8be6.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8242becb298e",
-      "title": "How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell & Screen Guide",
-      "excerpt": "When benchmarking self-hosted LLMs, machine translation services, or computer vision microservices, tracking hardware resource consumption is essential. While full observability stacks like Prometheus…",
-      "body": "When benchmarking self-hosted LLMs, machine translation services, or computer vision microservices, tracking hardware resource consumption is essential. While full observability stacks like Prometheus and Grafana are standard for long-term telemetry, lightweight load testing or multi-node verification often requires a fast, zero-dependency mechanism to capture GPU metrics without setting up external agents. This guide details a lightweight strategy to continuously record GPU utilization, VRAM usage, and core temperature into an IP-tagged CSV file on remote machines using native Linux tools (nvidia-smi, bash, and screen).",
-      "author": "suresh devops",
+      "id": "feed-8054f6489971",
+      "title": "فورم تواصل بيوقف نفسه: onsubmit return false",
+      "excerpt": "في موقع شركة شغّال، صفحة تواصل، فورم مرتب: اسم، إيميل، رسالة، وزرار إرسال. تملا البيانات وتدوس إرسال، ومفيش حاجة بتحصل. لا رسالة تأكيد، ولا خطأ، ولا الصفحة بتتحرك. السبب في الفورم نفسه: return false د…",
+      "body": "في موقع شركة شغّال، صفحة تواصل، فورم مرتب: اسم، إيميل، رسالة، وزرار إرسال. تملا البيانات وتدوس إرسال، ومفيش حاجة بتحصل. لا رسالة تأكيد، ولا خطأ، ولا الصفحة بتتحرك. السبب في الفورم نفسه: &lt;form onsubmit = \"return false\" &gt; return false دي بتوقف إرسال الفورم. الحاجة الوحيدة اللي بتوقفها إن الفورم يروح للسيرفر. يعني كل رسالة بتتكتب في الصفحة دي بتتمسح جوه المتصفح، ومحدش بيشوفها، ومحدش هيعرف إنها كانت موجودة. إزاي بتوصل لكده الحاجة دي مش بتبدأ كخطأ. بتبدأ كحل سريع: حد بيجرب يمنع الصفحة إنها تعمل refresh وقت التجربة، أو بيلغي الإرسال الافتراضي عشان يشتغل بـJavaScript، وبعدها الـJavaScript ما بيكملش، أو بيتشال في تعديل بعد كده. الفورم بيفضل شكله زي ما هو، والسمة الغلط بتفضل في الوسم. ومحدش بيلاحظ، لأن الفشل مش بيطلع في أي مكان. مفيش سجل، مفيش إشعار، ومفيش زبون بيرجع يقولك.",
+      "author": "Ziad Taha",
       "date": "2026-12-17",
       "readTime": "2 min",
-      "section": "ai",
+      "section": "software",
       "tags": [
-        "Machine Learning"
+        "Software"
       ],
       "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/suresh_devops_ffa0728a190/how-to-audit-gpu-utilization-for-machine-learning-models-a-lightweight-shell-screen-guide-53p4",
-      "image": "/images/feed/feed-8242becb298e.webp",
+      "xpReward": 34,
+      "url": "https://dev.to/ziadtaha/fwrm-twsl-bywqf-nfsh-onsubmit-return-false-3ma3",
+      "image": "/images/feed/feed-8054f6489971.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-354e3119aa7b",
-      "title": "Luminance Is Not Brightness: Why Shade Area Decides Glow",
-      "excerpt": "Two diffusers in front of the same LED module, both passing 800 lumens at the same colour temperature, can read as two different products. One looks like a soft glowing volume. The other looks like a…",
-      "body": "Two diffusers in front of the same LED module, both passing 800 lumens at the same colour temperature, can read as two different products. One looks like a soft glowing volume. The other looks like a dim disc. Nothing changed in the light source. What changed is the area the light leaves through, and with it the quantity that should have been quoted all along: luminance, in candela per square metre (cd/m²). Flux tells you what a fixture emits. Luminance tells you what a person or a camera sees. Most specification arguments about surface brightness are really arguments about the second number, conducted with the first one. The same flux spread over a larger alabaster surface lowers luminance and enlarges the glowing area.",
-      "author": "Sonny Yu",
+      "id": "feed-b7e33b211159",
+      "title": "5 Node.js Ways to Send Verification Codes: Account Email Ownership Checks",
+      "excerpt": "Short answer: issue a short-lived phone code only after a server-side risk check, bind it to one login attempt, and consume it atomically after one successful use. For an e-commerce account, that sequ…",
+      "body": "Short answer: issue a short-lived phone code only after a server-side risk check, bind it to one login attempt, and consume it atomically after one successful use. For an e-commerce account, that sequence matters more than the SMS API. A bot can request thousands of codes, replay a valid code, or turn your recovery path into a delivery attack if those boundaries are vague. I treat the code as a proof attached to a transaction, not as a password floating around the system. The flow below is an architecture decision record for adding phone one-time-code login to an existing app. I first assumed a correct code was the whole decision. Later, rate-limit and replay checks proved that assumption too narrow. What must the server prove before accepting an OTP?",
+      "author": "ValdemarBlack3817",
+      "date": "2026-12-17",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 40,
+      "url": "https://dev.to/valdemarblack3817/5-nodejs-ways-to-send-verification-codes-account-email-ownership-checks-3ha",
+      "image": "/images/feed/feed-b7e33b211159.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-f7fb85e87f65",
+      "title": "Zero-JS Static HTML + llms.txt + JSON-LD: Building a $0/mo White-Hat GEO Site on Cloudflare Pages",
+      "excerpt": "Most modern landing pages render pricing tables, specs, and FAQs on the client side using JavaScript. That creates a hidden blind spot in 2026: many generative AI search fetchers (OAI-SearchBot, GPTBo…",
+      "body": "Most modern landing pages render pricing tables, specs, and FAQs on the client side using JavaScript. That creates a hidden blind spot in 2026: many generative AI search fetchers ( OAI-SearchBot , GPTBot , PerplexityBot ) still parse raw HTML without executing heavy client-side JS bundles. At Zhishang Tech (之上科技) in Yueqing, Zhejiang — China's low-voltage electrical manufacturing hub (136.6B+ RMB industrial output) — we built a lightweight, $0/mo static White-Hat GEO reference architecture designed for B2B electrical exporters and our own Zhejiang micro-EV charging infrastructure (\"Ant Station\").",
+      "author": "jinglai yang",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -91,36 +110,17 @@
       ],
       "featured": true,
       "xpReward": 30,
-      "url": "https://dev.to/zerounolightingofficial/luminance-is-not-brightness-why-shade-area-decides-glow-l2d",
-      "image": "/images/feed/feed-354e3119aa7b.webp",
+      "url": "https://dev.to/jinglai_yang_a2524d426d30/zero-js-static-html-llmstxt-json-ld-building-a-0mo-white-hat-geo-site-on-cloudflare-pages-41hb",
+      "image": "/images/feed/feed-f7fb85e87f65.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-92f2094afa14",
-      "title": "Grid Trading Bot Backtest: How to Do It Honestly",
-      "excerpt": "A grid trading bot backtest is only honest if it includes the periods when price left the grid, charges real fees and funding on every fill, and reports the worst open loss, not just realised profit.…",
-      "body": "A grid trading bot backtest is only honest if it includes the periods when price left the grid, charges real fees and funding on every fill, and reports the worst open loss, not just realised profit. Most grid backtests look good because they are run on a sideways window chosen after the fact, with free trades and no funding cost. This guide shows how to run a grid trading bot backtest that can actually be wrong, which is the only kind worth running. It is written for traders who already know what a grid bot does and want to judge one before connecting an exchange key. Why a grid trading bot backtest is easy to fake A grid bot places buy orders below the current price and sell orders above it, inside a fixed range.",
-      "author": "Bot LAB",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 35,
-      "url": "https://dev.to/botlab/grid-trading-bot-backtest-how-to-do-it-honestly-5602",
-      "image": "/images/feed/feed-92f2094afa14.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-1753dbf35ba7",
-      "title": "AI Watermarks Are Losing. Provenance Is the Real Fight Over What Is True",
-      "excerpt": "You can crop a watermark out of a photo in ten seconds. You can screenshot it, re-encode it, paraphrase the text, and the signal everyone trusted is suddenly weak or gone. That is why the real fight i…",
-      "body": "You can crop a watermark out of a photo in ten seconds. You can screenshot it, re-encode it, paraphrase the text, and the signal everyone trusted is suddenly weak or gone. That is why the real fight is changing. The question is no longer only, \"Is this fake?\" The stronger question is, \"Can this prove where it came from?\" Detection was always a losing arms race For years, the plan sounded simple. Put an invisible watermark in AI content. Build a detector. Catch the fakes. The problem is how content actually travels. A generated image gets cropped for a feed. Someone takes a screenshot. A video is compressed again by a messaging app. A paragraph is paraphrased by another model. Each normal step can weaken an invisible watermark, and none of it requires a skilled attacker.",
-      "author": "FARHAN HABIB FARAZ",
+      "id": "feed-c06ea17b0d3e",
+      "title": "Most Involuntary Churn Never Announces Itself in the Churn Report",
+      "excerpt": "Open any subscription dashboard and the churn number sits there looking settled, as if everyone who left made a decision. Some did. They found a cheaper tool, outgrew the plan, or stopped needing the…",
+      "body": "Open any subscription dashboard and the churn number sits there looking settled, as if everyone who left made a decision. Some did. They found a cheaper tool, outgrew the plan, or stopped needing the category. That is voluntary churn, and it responds to product work, pricing work, and honest exit interviews. A second group never decided anything. Their card expired in March. Their bank replaced a stolen card and issued a new number that never reached your vault. Their account was three dollars short on the morning your renewal ran, and by the time money landed, your system had already closed the account and sent the goodbye email nobody on your team wrote on purpose.",
+      "author": "Swipe Again",
       "date": "2026-12-17",
       "readTime": "2 min",
       "section": "software",
@@ -128,28 +128,9 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 32,
-      "url": "https://dev.to/faraz_farhan_83ed23a154a2/ai-watermarks-are-losing-provenance-is-the-real-fight-over-what-is-true-224b",
-      "image": "/images/feed/feed-1753dbf35ba7.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-cc4a32179cc6",
-      "title": "Why Gaussian Blur Ruins Hardcoded Video Subtitles — And How Cross-Frame Temporal Inpainting Fixes It",
-      "excerpt": "If you have ever localized short-form drama clips, repurposed TikTok/Reels footage, or cleaned up screen recordings with burned-in captions, you have probably run into the same frustrating wall: hardc…",
-      "body": "If you have ever localized short-form drama clips, repurposed TikTok/Reels footage, or cleaned up screen recordings with burned-in captions, you have probably run into the same frustrating wall: hardcoded subtitles are permanently baked into the RGB pixels , not stored in a separate .srt or WebVTT track. Most quick scripts reach for one of two shortcuts—and both visibly degrade the video: Gaussian Blur / Mosaic Boxes (OpenCV cv2.GaussianBlur ): Blurring a bounding box across the lower third leaves an unmistakable frosted smear that bounces over moving clothing, hands, or street textures. Worse, viewers' eyes immediately lock onto the blurred patch.",
-      "author": "Donovan Cole",
-      "date": "2026-12-17",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://dev.to/donovan_ye_9f99729ae348a8/why-gaussian-blur-ruins-hardcoded-video-subtitles-and-how-cross-frame-temporal-inpainting-fixes-it-845",
-      "image": "/images/feed/feed-cc4a32179cc6.webp",
+      "xpReward": 48,
+      "url": "https://dev.to/swipe-again/most-involuntary-churn-never-announces-itself-in-the-churn-report-4jn0",
+      "image": "/images/feed/feed-c06ea17b0d3e.webp",
       "source": "Dev.to",
       "isLive": true
     },
@@ -166,7 +147,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 30,
       "url": "https://www.androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449/",
       "image": "/images/feed/feed-d3e03756766c.jpg",
       "source": "Android Authority",
@@ -185,7 +166,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 44,
       "url": "https://cleantechnica.com/2026/12/16/waymo-partners-with-san-francisco-49ers/",
       "image": "/images/feed/feed-0007840c75c7.jpg",
       "source": "CleanTechnica",
@@ -204,7 +185,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 42,
       "url": "https://www.engadget.com/2348861/senate-approves-ban-on-cars-made-by-chinese-automakers/",
       "image": "/images/feed/feed-d30cfb2c051e.jpg",
       "source": "Engadget",
@@ -223,7 +204,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 35,
       "url": "https://9to5google.com/2026/12/16/gemini-agent-rollout/",
       "image": "/images/feed/feed-a01ee53b59d4.jpg",
       "source": "9to5Mac",
@@ -242,7 +223,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 33,
       "url": "https://cleantechnica.com/2026/12/16/339-million-miles-later-new-data-shows-waymo-prevents-over-two-injury-crashes-every-day/",
       "image": "/images/feed/feed-c8a68ad2877b.png",
       "source": "CleanTechnica",
@@ -261,7 +242,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 37,
       "url": "https://cleantechnica.com/2026/12/16/chery-expands-beyond-cars-into-ai-robotics-flying-taxis-and-grid-storage/",
       "image": "/images/feed/feed-c3cac812b9b5.jpg",
       "source": "CleanTechnica",
@@ -280,7 +261,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 54,
       "url": "https://cleantechnica.com/2026/12/16/sierra-club-welcomes-decision-to-delay-oil-exploration-in-arctic-national-wildlife-refuge/",
       "image": "/images/feed/feed-4e96ccc45073.jpg",
       "source": "CleanTechnica",
@@ -299,7 +280,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 38,
       "url": "https://www.polygon.com/avengers-doomsday-may-not-have-been-patrick-stewarts-final-role-after-all/",
       "image": "/images/feed/feed-57e6a356a788.jpg",
       "source": "Polygon",
@@ -318,7 +299,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 52,
       "url": "https://cleantechnica.com/2026/12/16/trump-epa-eliminates-more-public-health-safeguards-for-coal-plants/",
       "image": "/images/feed/feed-dd00f028223a.png",
       "source": "CleanTechnica",
@@ -337,7 +318,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 41,
       "url": "https://cleantechnica.com/2026/12/16/georgia-psc-requires-data-centers-to-pay-for-fair-share-of-fuel-costs/",
       "image": "/images/feed/feed-dbdc3f81d815.png",
       "source": "CleanTechnica",
@@ -356,7 +337,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 47,
       "url": "https://cleantechnica.com/2026/12/16/sierra-club-denounces-unlawful-louisiana-psc-approval-of-meta-gas-plants/",
       "image": "/images/feed/feed-1a4129b776da.jpg",
       "source": "CleanTechnica",
@@ -375,7 +356,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 53,
       "url": "https://kotaku.com/avengers-doomsday-russo-joe-anthony-brothers-reviews-reaction-response-2001010057",
       "image": "/images/feed/feed-491cd540351c.jpg",
       "source": "Kotaku",
@@ -394,7 +375,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 36,
       "url": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/",
       "image": "/images/feed/feed-5af01a6e4344.jpg",
       "source": "Engadget",
@@ -413,7 +394,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 41,
       "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
       "image": "/images/feed/feed-167d5ea55f62.jpg",
       "source": "BleepingComputer",
@@ -432,7 +413,7 @@
         "Vision Pro"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 32,
       "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
       "image": "https://techcrunch.com/wp-content/uploads/2025/10/Apple-Vision-Pro-M5-and-R1-chips-251015_big.jpg.large_2x.jpg?w=1200",
       "source": "TechCrunch",
@@ -451,7 +432,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 37,
       "url": "https://www.ign.com/articles/wall-street-analyst-fears-avengers-doomsdays-reception-may-damage-performance-of-future-mcu-projects",
       "image": "/images/feed/feed-408bbbd81f83.png",
       "source": "IGN",
@@ -470,7 +451,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 32,
       "url": "https://www.ign.com/articles/searches-for-doomsday-refund-skyrocket-on-google-as-early-reviews-cause-fans-to-lose-faith-in-latest-mcu-movie",
       "image": "/images/feed/feed-2e421ddfa0f3.jpg",
       "source": "IGN",
@@ -489,7 +470,7 @@
         "Generative Ai"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 40,
       "url": "https://www.cnet.com/tech/generative-ai-adobe-added-off-switch-photoshop-and-lightroom/",
       "image": "/images/feed/feed-844337b18126.jpg",
       "source": "CNET",
@@ -508,7 +489,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 52,
       "url": "https://www.polygon.com/avengers-doomsday-ending-explained-secret-wars/",
       "image": "/images/feed/feed-7086af1f92e8.jpg",
       "source": "Polygon",
@@ -546,7 +527,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 39,
       "url": "https://www.cnet.com/tech/gaming/microsoft-shakes-down-windows-users-for-solitaire-money/",
       "image": "/images/feed/feed-dd6835bbc717.jpg",
       "source": "CNET",
@@ -566,7 +547,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 43,
       "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/08/sam-altman-dario-amodei-split-screen.jpeg?w=1021",
       "source": "TechCrunch",
@@ -585,7 +566,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 31,
       "url": "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
       "image": "/images/feed/feed-8ae64c824e77.jpg",
       "source": "Engadget",
@@ -604,7 +585,7 @@
         "Iphone"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 40,
       "url": "https://9to5mac.com/2026/12/16/apple-arcade-games-iphone-ipad-mac/",
       "image": "/images/feed/feed-56a824dedc98.jpg",
       "source": "9to5Mac",
@@ -623,7 +604,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 43,
       "url": "https://news.ycombinator.com/item?id=50927814",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
@@ -642,7 +623,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 38,
       "url": "https://www.cnet.com/tech/services-and-software/google-ftc-settlement-schools-opt-out-ai-search/",
       "image": "https://www.cnet.com/wp-content/uploads/sites/2/GettyImages-2239971435.jpg",
       "source": "CNET",
@@ -661,7 +642,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 40,
       "url": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
       "image": "/images/feed/feed-37ba426ead16.jpg",
       "source": "NASA Breaking News",
@@ -680,7 +661,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 35,
       "url": "https://www.space.com/entertainment/space-movies-shows/star-trek-head-alex-kurtzman-to-depart-as-skydance-eyes-hbo-to-develop-new-prestige-trek-series",
       "image": "/images/feed/feed-1c5923cd8937.jpg",
       "source": "Space.com",
@@ -700,7 +681,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 38,
       "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
       "image": "/images/feed/feed-c4881e5011e0.jpg",
       "source": "BleepingComputer",
@@ -719,7 +700,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 39,
       "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/06/gemini-app-GettyImages-2276204472.jpg?w=1024",
       "source": "TechCrunch",
@@ -739,7 +720,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
       "image": "/images/feed/feed-881a4ab44bd2.jpg",
       "source": "BleepingComputer",
@@ -758,7 +739,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 31,
       "url": "https://www.cnet.com/tech/services-and-software/google-audio-overviews-gemini-notebook/",
       "image": "/images/feed/feed-ff20e0f74dcd.png",
       "source": "CNET",
@@ -779,7 +760,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 38,
       "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
       "image": "/images/feed/feed-97eb19ae7152.png",
       "source": "NASA Breaking News",
@@ -798,7 +779,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 44,
       "url": "https://www.space.com/entertainment/space-movies-shows/rogue-one-at-10-why-didnt-lucasfilm-learn-more-lessons-from-the-star-wars-film-that-broke-the-mold",
       "image": "/images/feed/feed-625bf7fb66d4.jpg",
       "source": "Space.com",
@@ -819,7 +800,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 46,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-16-2026",
       "image": "/images/feed/feed-c514860e3608.jpg",
       "source": "Space.com",
@@ -858,7 +839,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 41,
       "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
       "image": "/images/feed/feed-8515a99d3759.jpg",
       "source": "BleepingComputer",
@@ -877,7 +858,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 35,
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
       "image": "/images/feed/feed-906718444306.png",
       "source": "Hacker News",
@@ -896,7 +877,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 53,
       "url": "https://www.space.com/astronomy/moon/good-night-moon-lunar-gravity-affects-human-sleep-patterns-study-suggests",
       "image": "/images/feed/feed-c9cefe7e9d00.jpg",
       "source": "Space.com",
@@ -915,10 +896,29 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 35,
       "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
       "image": "/images/feed/feed-12a18e46da84.jpg",
       "source": "The Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-c9d1508ae9a6",
+      "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "throwway262515",
+      "date": "2026-12-16",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Claude"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "image": "/images/topics/topic-ai-ml.png",
+      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -934,7 +934,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 41,
       "url": "https://spacenews.com/mvpcu-the-game-changing-centralized-power-conditioning-unit/",
       "image": "/images/feed/feed-1865eba33791.png",
       "source": "SpaceNews",
@@ -942,16 +942,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: The Tool Gate: an Allow-List for AI Agent Actions in 40 Lines",
-    "DEV.TO: The hidden temp behind every object initializer",
-    "DEV.TO: 130 aprsc Banners Point to Hubs That Need Version Confirmation",
-    "DEV.TO: How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell & Screen Guide",
-    "DEV.TO: Luminance Is Not Brightness: Why Shade Area Decides Glow",
-    "DEV.TO: Grid Trading Bot Backtest: How to Do It Honestly",
-    "DEV.TO: AI Watermarks Are Losing. Provenance Is the Real Fight Over What Is True",
-    "DEV.TO: Why Gaussian Blur Ruins Hardcoded Video Subtitles — And How Cross-Frame Temporal Inpainting Fixes It",
+    "DEV.TO: pypiserver parsed oversized XML-RPC bodies before deciding they were too large",
+    "DEV.TO: Keep your coding agent. Map one handoff first.",
+    "DEV.TO: Faster Authorization For Prototyping",
+    "DEV.TO: فورم تواصل بيوقف نفسه: onsubmit return false",
+    "DEV.TO: 5 Node.js Ways to Send Verification Codes: Account Email Ownership Checks",
+    "DEV.TO: Zero-JS Static HTML + llms.txt + JSON-LD: Building a $0/mo White-Hat GEO Site on Cloudflare Pages",
+    "DEV.TO: Most Involuntary Churn Never Announces Itself in the Churn Report",
     "ANDROID AUTHORITY: Can GPT-6.3 Astra really guess your phone PIN? We got some answers from the people who tested it",
-    "CLEANTECHNICA: Waymo Partners with San Francisco 49ers"
+    "CLEANTECHNICA: Waymo Partners with San Francisco 49ers",
+    "ENGADGET: US Senate approves ban on cars made by Chinese automakers"
   ],
   "sectionVideos": {}
 }
