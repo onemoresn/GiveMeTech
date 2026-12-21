@@ -1,126 +1,127 @@
 {
-  "fetchedAt": "2026-12-21T19:13:18.133Z",
+  "fetchedAt": "2026-12-21T20:19:39.048Z",
   "articles": [
     {
-      "id": "feed-3b24c3661450",
-      "title": "7 Python Guardrails to Create a SaaS User Account: Marketplace Settings Flow",
-      "excerpt": "Short answer: treat account creation as a recovery-control change, not a form submission. The server should prove workspace ownership, reject a revoked session, validate the email-only payload, call a…",
-      "body": "Short answer: treat account creation as a recovery-control change, not a form submission. The server should prove workspace ownership, reject a revoked session, validate the email-only payload, call auth.user.create , and inspect the returned identity before it reports success. A small fixture matrix makes that policy portable across providers. 1. Start with the recovery ledger, not the signup screen In a marketplace, an account settings request can arrive while a buyer or seller is trying to recover access. That makes session state part of the create decision. I keep a ledger entry for the actor, workspace, session state, requested email, and resulting user_id . It is useful during a review because it answers one narrow question: which authority allowed this identity to exist?",
-      "author": "JorisRhodes8286",
+      "id": "feed-b54ac6cc8521",
+      "title": "An open API and MCP server for e-commerce software prices and marketplace fees",
+      "excerpt": "If you have ever asked an AI assistant \"what does Klaviyo cost at 5,000 contacts?\" or \"how much does eBay take on a $30 sale?\", you have probably seen it answer with a number from two years ago. Softw…",
+      "body": "If you have ever asked an AI assistant \"what does Klaviyo cost at 5,000 contacts?\" or \"how much does eBay take on a $30 sale?\", you have probably seen it answer with a number from two years ago. Software prices and marketplace fees change often, and a model's training data does not know when. We run Commercelogica , a site that compares e-commerce operations software: shipping, inventory, email and SMS, reviews, returns, page builders, print-on-demand and so on. Every price on the site is read on the vendor's own pricing page and stored with the date we read it. We have now opened that data as a free, read-only API and wrapped it in an MCP server, so assistants can quote a dated number instead of guessing.",
+      "author": "commercelogica",
       "date": "2026-12-21",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Python"
-      ],
-      "featured": true,
-      "xpReward": 45,
-      "url": "https://dev.to/jorisrhodes8286/7-python-guardrails-to-create-a-saas-user-account-marketplace-settings-flow-1ldj",
-      "image": "/images/feed/feed-3b24c3661450.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-76077ca8a24c",
-      "title": "Background Worker Queue Purge for Expired Shipment Records and Durable Application Effects",
-      "excerpt": "For an e-commerce shipment fanout, purge expired queue records only after the side effect has a durable owner, then make every retry idempotent. In this workflow I use the queue.purge operation for cl…",
-      "body": "For an e-commerce shipment fanout, purge expired queue records only after the side effect has a durable owner, then make every retry idempotent. In this workflow I use the queue.purge operation for cleanup, while the backend owns authorization, validation, and the check that a shipment update really reached its subscribers. A 2xx response from a queue API is a transport signal, not proof that customer-facing work happened. The design is deliberately plain: a cron trigger starts a worker, the worker consumes shipment updates, and a cleanup pass removes records that have passed their retention window. The cleanup pass cannot be allowed to erase the only copy of an update before the order system records its outcome. That ordering is the whole decision. Keep it boring.",
-      "author": "PeregrineShaw9645",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 41,
-      "url": "https://dev.to/peregrineshaw9645/background-worker-queue-purge-for-expired-shipment-records-and-durable-application-effects-k4i",
-      "image": "/images/feed/feed-76077ca8a24c.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-0c09f178749d",
-      "title": "Claude API model mismatch — fallback or proxy substitution?",
-      "excerpt": "Originally published on the Folkbench blog: https://folkbench.com/en/blog/dev/claude-api-model-fallback-vs-relay Iris Wu · Dec 21, 2026 · 9 min You pick Opus in Claude Code. The assistant reads a file…",
-      "body": "Originally published on the Folkbench blog: https://folkbench.com/en/blog/dev/claude-api-model-fallback-vs-relay Claude API returned a different model. Did Anthropic fall back or did the proxy switch it? Iris Wu · Dec 21, 2026 · 9 min You pick Opus in Claude Code. The assistant reads a file and proposes a change. On the next turn you ask for the same edits in a table. Your proxy charges the turn to a different model. You pull the second response and find no handoff. What would you dispute? Check the previous turn and the final usage record first. With server-side fallback enabled on the Claude Messages API, the model that took over on the first turn may get the second one directly. The requested model never ran on that turn. There was no new handoff to report.",
-      "author": "Folkbench",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Api"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/folkbench/claude-api-model-mismatch-fallback-or-proxy-substitution-391g",
-      "image": "/images/feed/feed-0c09f178749d.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-9048e67cd680",
-      "title": "Shopify Hydrogen and custom storefront development: when to move beyond Liquid themes",
-      "excerpt": "Short answer: Build a custom storefront on Shopify Hydrogen only when a theme and apps cannot deliver your storefront, your systems or your channels. In every other case, stay on Liquid. Shopify's own…",
-      "body": "Short answer: Build a custom storefront on Shopify Hydrogen only when a theme and apps cannot deliver your storefront, your systems or your channels. In every other case, stay on Liquid. Shopify's own documentation says a headless storefront costs more to build and run than a theme, and needs developers to maintain it after launch. Shopify manages a Liquid theme, and the theme runs inside Shopify. A Hydrogen storefront is code you own. You deploy it to Oxygen or another host and maintain it yourself or through a developer you hire. Definitions and limits come from shopify.dev , checked on 20 December 2026. What Liquid themes can and cannot do Liquid is a template language created by Shopify and released as open source.",
-      "author": "Mariusz Szatkowski",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/wppolandcom/shopify-hydrogen-and-custom-storefront-development-when-to-move-beyond-liquid-themes-302g",
-      "image": "/images/feed/feed-9048e67cd680.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-97a7f5ad22f2",
-      "title": "Confirmation Is a Conversation, Not a Notification",
-      "excerpt": "One-way reminders learn nothing back. Two-way confirmation closes the loop. Most appointment reminders are built like announcements. The practice sends a message, the patient reads it or does not, and…",
-      "body": "One-way reminders learn nothing back. Two-way confirmation closes the loop. Most appointment reminders are built like announcements. The practice sends a message, the patient reads it or does not, and nobody knows which happened until the appointment time arrives. That is a notification with no feedback loop. Two-way confirmation closes that loop by asking the patient to respond. It is a simple example of health information technology supporting everyday operations. Instead of only saying \"You have an appointment on Tuesday at 10 a.m.,\" ask: \"Reply to confirm, or let us know if you need a different time.\" That gives three answers: confirmed, needs to reschedule, and no reply. Each leads to a different action.",
-      "author": "Raja Yadav",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/raja_yadav_29/confirmation-is-a-conversation-not-a-notification-im1",
-      "image": "/images/feed/feed-97a7f5ad22f2.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-d3a1863ad2fb",
-      "title": "Write-Ahead Log (WAL) en producción: cómo las bases de datos garantizan durabilidad y sobreviven a un corte de luz",
-      "excerpt": "Una transferencia bancaria sencilla —«mover 30 € de Ana a Luis»— obliga al motor de base de datos a modificar varias páginas repartidas por el disco: la fila de Ana, la fila de Luis y uno o más índice…",
-      "body": "Una transferencia bancaria sencilla —«mover 30 € de Ana a Luis»— obliga al motor de base de datos a modificar varias páginas repartidas por el disco: la fila de Ana, la fila de Luis y uno o más índices. Si el proceso cae o se corta la alimentación entre la primera escritura y la segunda, el saldo desaparece en el vacío. Peor aún: el sistema operativo y las controladoras reordenan escrituras en caché, y una página de 8 KiB puede quedar escrita a la mitad ( torn page ), dejando el archivo de datos estructuralmente corrupto. El Write-Ahead Log (WAL) resuelve ese problema con una regla simple pero inflexible: ningún cambio se declara confirmado ni se aplica definitivamente a las páginas de datos antes de quedar anotado en un registro secuencial y forzado a disco mediante fsync .",
-      "author": "Miguel Lopez",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
+        "Api",
         "Software"
       ],
       "featured": true,
       "xpReward": 35,
-      "url": "https://dev.to/miguelbc7/write-ahead-log-wal-en-produccion-como-las-bases-de-datos-garantizan-durabilidad-y-sobreviven-a-171i",
-      "image": "/images/feed/feed-d3a1863ad2fb.webp",
+      "url": "https://dev.to/commercelogica/an-open-api-and-mcp-server-for-e-commerce-software-prices-and-marketplace-fees-347m",
+      "image": "/images/feed/feed-b54ac6cc8521.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-88cf68d98512",
-      "title": "AI Meeting Notes Automation: From Transcript to Follow-Up in 5 Stages",
-      "excerpt": "The reliable way to automate AI meeting notes is to start from the transcript your meeting tool already produces, pass it to one AI step that returns fixed fields (summary, decisions, action items, op…",
-      "body": "The reliable way to automate AI meeting notes is to start from the transcript your meeting tool already produces, pass it to one AI step that returns fixed fields (summary, decisions, action items, open questions), and then fan those fields out: a note on the CRM record, tasks in your to-do app, and a follow-up email saved as a draft, not sent. Zapier, Make and n8n can all run this. The human check at the end is what makes it safe to use with clients. In short Start from a transcript file your meeting tool already saves, not a live bot. Ask the AI for fixed fields: summary, decisions, action items with owners, open questions. Draft the follow-up email, but keep sending a manual step. AI by Zapier steps can use 1x to 5x tasks per run depending on model tier.",
-      "author": "SoloAgentFlow",
+      "id": "feed-0dafa3543002",
+      "title": "Hu-Tu-Tu: kabaddi on one real breath, and my webcam is the umpire",
+      "excerpt": "This is a submission for the Presage SmartSpectra SDK Challenge: Round Two India's NCERT Class 4 textbook has a chapter called Hu Tu Tu, Hu Tu Tu. Shyamala is raiding in kabaddi. Her opponents hold he…",
+      "body": "This is a submission for the Presage SmartSpectra SDK Challenge: Round Two What I Built India's NCERT Class 4 textbook has a chapter called Hu Tu Tu, Hu Tu Tu . Shyamala is raiding in kabaddi. Her opponents hold her, she touches the centre line, and their whole team is out. Then Rosy says Shyamala took a breath in between, so it shouldn't count. Shyamala says she didn't. Big argument. The chapter even asks the reader: how many times can you say \"kabaddi\" in one breath? That argument is the whole game. A kabaddi raider may attack for exactly one breath , and proves it by chanting kabaddi-kabaddi-kabaddi without a break: the cant . Stop the chant, or breathe in, and you're out. Nobody can see a breath, so every playground ends up shouting about it.",
+      "author": "Samarth Kumble",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 51,
+      "url": "https://dev.to/samarth_kumble_a91ad88634/hu-tu-tu-kabaddi-on-one-real-breath-and-my-webcam-is-the-umpire-1p37",
+      "image": "/images/feed/feed-0dafa3543002.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-e42f047c6273",
+      "title": "Inspect User Uploaded Images for Media Uploads: Preserve Original Files Reliably",
+      "excerpt": "Short answer: to inspect a user uploaded image for a media upload feature, preserve the uploaded bytes as evidence, then inspect a bounded derivative whose identity and rules are recorded. Publish onl…",
+      "body": "Short answer: to inspect a user uploaded image for a media upload feature, preserve the uploaded bytes as evidence, then inspect a bounded derivative whose identity and rules are recorded. Publish only a derivative tied to an accepted inspection. In a property management system, this keeps a later crop, re-encode, or dispute from depending on a thumbnail that already threw away detail. Choice Reliability benefit Operational cost Immutable original plus versioned derivatives Rebuilds remain possible and every listing can point to a known pipeline version More objects, metadata, and cleanup jobs Inspect and replace the upload in place One apparent asset and a simpler first implementation A failed rule change or bad resize destroys the evidence needed to recover Inspect the original on every…",
+      "author": "ElowenVeil9067",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 46,
+      "url": "https://dev.to/elowenveil9067/inspect-user-uploaded-images-for-media-uploads-preserve-original-files-reliably-4nlm",
+      "image": "/images/feed/feed-e42f047c6273.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-2f79a4a3bb16",
+      "title": "pCloud lifetime vs a yearly plan: when the one-time price pays off",
+      "excerpt": "pCloud is one of the few European storage services that sells a one-time \"lifetime\" plan next to its yearly ones. The question I kept seeing is simple: how long do you have to keep the files there bef…",
+      "body": "pCloud is one of the few European storage services that sells a one-time \"lifetime\" plan next to its yearly ones. The question I kept seeing is simple: how long do you have to keep the files there before the one-time price is the cheaper option? I read the prices from pCloud's pricing page on 2026-12-21 and did the division. Prices change and taxes may apply, so check the page before you pay. The break-even, plan by plan Plan Yearly price Lifetime price Years until lifetime is cheaper Premium, 500 GB 49.99 EUR 219 EUR 4.4 Premium Plus, 2 TB 99.99 EUR 499 EUR 5.0 Ultra, 10 TB 299.99 EUR 1,499 EUR 5.0 So the lifetime plan is a bet that you will still use the service in five years. If you are not sure you will, the yearly plan costs less in every year before that.",
+      "author": "MadeByEU",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 50,
+      "url": "https://dev.to/madebyeu/pcloud-lifetime-vs-a-yearly-plan-when-the-one-time-price-pays-off-4c6h",
+      "image": "/images/feed/feed-2f79a4a3bb16.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-29762ed0904a",
+      "title": "Meta Releases Muse Glimmer 1.5, a 30B Coding Agent",
+      "excerpt": "Meta says its new open-weight AI model can handle a million tokens on a machine with 32GB of RAM, thanks to a four-bit memory cache. Meta released Muse Glimmer 1.5 on December 18, 2026, giving develop…",
+      "body": "Meta says its new open-weight AI model can handle a million tokens on a machine with 32GB of RAM, thanks to a four-bit memory cache. Meta released Muse Glimmer 1.5 on December 18, 2026, giving developers a 30-billion-parameter multimodal coding model they can download, modify and run offline on compatible Macs and PCs. The model accepts text, images and video, supports a 1,048,576-token context window and can use connected tools to complete multi-step tasks. Meta has published the weights under the Apache 2.0 license, alongside two compressed versions designed for different classes of consumer hardware. One of the more ambitious claims in Meta's launch announcement is that developers can use the full million-token context on a machine with 32GB of RAM.",
+      "author": "Jim Clyde Monge",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 32,
+      "url": "https://dev.to/jimclydegm/meta-releases-muse-glimmer-15-a-30b-coding-agent-5e45",
+      "image": "/images/feed/feed-29762ed0904a.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-639f274eee92",
+      "title": "How to preserve 99% prompt caching across coding agent turns through an AI gateway",
+      "excerpt": "If you run Claude Code, Codex CLI, or OpenCode through a multi-provider AI gateway, your biggest cost lever is not which model you pick on turn 1. It is whether your prompt cache stays warm on turns 2…",
+      "body": "If you run Claude Code, Codex CLI, or OpenCode through a multi-provider AI gateway, your biggest cost lever is not which model you pick on turn 1. It is whether your prompt cache stays warm on turns 2 through 200. A single long coding session regularly reaches 140,000 to 230,000 tokens of repository context, system instructions, tool schemas, and prior diffs. When provider prompt caching works, 98% to 99.5% of those input tokens are served from cache at roughly one-tenth the base input rate. When a gateway accidentally breaks that cache prefix, you pay full uncached input pricing on the entire 200K-token history all over again.",
+      "author": "KHALID ISMAIL",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 45,
+      "url": "https://dev.to/kabcoder/how-to-preserve-99-prompt-caching-across-coding-agent-turns-through-an-ai-gateway-1nd7",
+      "image": "/images/feed/feed-639f274eee92.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-1b30492c9942",
+      "title": "Counting Spacebar Presses Fairly: Key Repeat, Scrolling, and Timing",
+      "excerpt": "A spacebar speed test has three hidden traps: holding the key generates repeated events, the browser scrolls the page by default, and a focused button can be activated by the same press you are trying…",
+      "body": "A spacebar speed test has three hidden traps: holding the key generates repeated events, the browser scrolls the page by default, and a focused button can be activated by the same press you are trying to count. Ignore auto-repeat Keyboard events expose a repeat flag when a key is held down. A fair counter should count deliberate presses, so return early when event.repeat is true. Check event.code rather than event.key when you specifically mean the physical spacebar, because code describes the key position. let presses = 0 ; let startedAt = null ; window . addEventListener ( 'keydown' , ( event ) =&gt; { if ( event . code !== 'Space' || event . repeat ) return ; event . preventDefault ( ) ; if ( startedAt === null ) startedAt = performance .",
+      "author": "Mujahid Work",
       "date": "2026-12-21",
       "readTime": "2 min",
       "section": "software",
@@ -128,15 +129,436 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 31,
-      "url": "https://dev.to/fun_fun_19313eced54af3c68/ai-meeting-notes-automation-from-transcript-to-follow-up-in-5-stages-4k2k",
-      "image": "/images/feed/feed-88cf68d98512.webp",
+      "xpReward": 33,
+      "url": "https://dev.to/mujahidwork/counting-spacebar-presses-fairly-key-repeat-scrolling-and-timing-27am",
+      "image": "/images/feed/feed-1b30492c9942.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
+      "id": "feed-a5a6c67ba74f",
+      "title": "The 2027 Chevy Silverado EV starts at $65,000, unless you want 300+ miles of range",
+      "excerpt": "With the Ford F-150 Lightning gone, Chevy now has America’s most affordable full-size electric pickup. But you’ll have to pay more to get over 300 miles of range in the 2027 Silverado EV. more…",
+      "body": "With the Ford F-150 Lightning gone, Chevy now has America’s most affordable full-size electric pickup. But you’ll have to pay more to get over 300 miles of range in the 2027 Silverado EV. more — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ev. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Peter Johnson",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Ev"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://electrek.co/2026/12/21/the-chevy-silverado-ev-starts-at-65k-but-300-miles-costs-more/",
+      "image": "/images/feed/feed-a5a6c67ba74f.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-131e40c42287",
+      "title": "Google fixes Gemini privacy flaw that could have exposed your chat titles to anyone watching",
+      "excerpt": "The Gemini vulnerability revealed chat titles and enabled pseudonymous activity tracking.",
+      "body": "✦ TL;DR Google has fixed a Gemini flaw that let outsiders see other users&#039; chat titles, though not the full conversations. The bug came from Gemini task update notifications being marked public, so a request without a chat ID returned other users&#039; updates. A stable pseudonymous identifier could have let an observer track one account&#039;s activity over time. Privacy is a big part of many discussion surrounding AI , and users need to feel secure that their information isn’t ending up where it shouldn’t — unfortunately, though, it looks like Gemini may have inadvertently been exposing the titles of your chats to anyone who was watching.",
+      "author": "Stephen Schenck",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://www.androidauthority.com/gemini-privacy-flaw-3748893/",
+      "image": "/images/feed/feed-131e40c42287.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-57740a388ff3",
+      "title": "Recyclable Plastics From Carbon Dioxide Are Scientists’ Christmas Present To The World",
+      "excerpt": "The building blocks for most plastics are carbon and oxygen. Those who took organic chemistry in college know those two molecules can be used, in combination with others, to form a dizzying array of m…",
+      "body": "The building blocks for most plastics are carbon and oxygen. Those who took organic chemistry in college know those two molecules can be used, in combination with others, to form a dizzying array of materials, all of which can be considered plastics. Some are soft and clear enough to act ... [continued] The post Recyclable Plastics From Carbon Dioxide Are Scientists&#8217; Christmas Present To The World appeared first on CleanTechnica .",
+      "author": "Steve Hanley",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://cleantechnica.com/2026/12/21/recyclable-plastics-from-carbon-dioxide-are-scientists-christmas-present-to-the-world/",
+      "image": "/images/feed/feed-57740a388ff3.jpg",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-57f28dc982c3",
+      "title": "Slate Starts Producing Its $25,000 EV Pickup In Indiana",
+      "excerpt": "Slate truck production is officially underway. The company says the first deliveries will start by the end of 2026.",
+      "body": "Slate truck production is officially underway. The company says the first deliveries will start by the end of 2026.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ev. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "InsideEVs",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Ev"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://insideevs.com/news/819649/slate-ev-production-starts-indiana/",
+      "image": "/images/feed/feed-57f28dc982c3.jpg",
+      "source": "InsideEVs",
+      "isLive": true
+    },
+    {
+      "id": "feed-5e34d842fd9b",
+      "title": "Dune: Part Three Feels Neutered And Is Worse For It",
+      "excerpt": "When you suck all the odd bits out, there's not much left to hold up an interesting story",
+      "body": "When you suck all the odd bits out, there's not much left to hold up an interesting story\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ash Parrish",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 46,
+      "url": "https://kotaku.com/dune-part-three-feels-neutered-and-is-worse-for-it-2001011679",
+      "image": "/images/feed/feed-5e34d842fd9b.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-b451b87c371c",
+      "title": "On this day in space! Dec. 21, 1968: NASA launches Apollo 8 astronauts to the moon in historic first crewed lunar flight",
+      "excerpt": "On Dec. 21, 1968, NASA's Apollo 8 mission launched three astronauts to the moon and back. Here's why it mattered.",
+      "body": "On Dec. 21, 1968, NASA's Apollo 8 mission launched to the moon. Apollo 8 was the second crewed mission in NASA's Apollo program. It was also the first mission to bring humans to the moon. It lifted off from Kennedy Space Center in Florida on a Saturn V rocket . This was the first time that a Saturn V launched with people on board. In the Apollo Command Module were astronauts Frank Borman , Jim Lovell and Bill Anders . The astronauts didn't land on the moon, but they flew in circles around it for a full day. While in orbit, Bill Anders snapped a photo of Earth that he called \"Earthrise,\" and this remains one of the most famous photographs ever taken during the Apollo program. This was also the first time anyone had seen planet Earth in its entirety from space with human eyes.",
+      "author": " Chelsea Gohd ",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Nasa",
+        "Astronaut",
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-21-2026",
+      "image": "/images/feed/feed-b451b87c371c.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-5017b2b09093",
+      "title": "Apple asks court to pause discovery in OpenAI’s countersuit",
+      "excerpt": "In addition to asking the court to dismiss OpenAI’s counterclaims in its own trade secret theft lawsuit, Apple has filed a separate motion asking the court to pause discovery related to those counterc…",
+      "body": "In addition to asking the court to dismiss OpenAI’s counterclaims in its own trade secret theft lawsuit, Apple has filed a separate motion asking the court to pause discovery related to those counterc — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Marcus Mendes",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://9to5mac.com/2026/12/21/apple-asks-court-to-pause-discovery-in-openais-countersuit/",
+      "image": "/images/feed/feed-5017b2b09093.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-73e7e65896d7",
+      "title": "Some Samsung Galaxy phones are randomly playing music, and users can’t figure out why",
+      "excerpt": "Even restarting offers only temporary relief.",
+      "body": "✦ TL;DR Some Samsung Galaxy users report their phones randomly playing music without an identifiable source. Closing all apps doesn&#039;t stop the playback, while restarting the device reportedly offers only temporary relief. Samsung has asked affected users to submit error logs, but the underlying cause remains unclear. Some Samsung Galaxy devices are playing short music clips at random times, and users are scrambling to figure out why. This isn’t the first time we’ve seen reports of unexplained audio playback , though complaints have always mostly been scattered. This time around, we’re seeing a lot of reports from users of one phone company, all within quick succession.",
+      "author": "Karandeep Singh Oberoi",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 46,
+      "url": "https://www.androidauthority.com/samsung-galaxy-random-music-playback-3748863/",
+      "image": "/images/feed/feed-73e7e65896d7.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-e62d09d8258e",
+      "title": "Apple will launch 22+ new products next year, here’s what’s coming",
+      "excerpt": "Apple has a huge roadmap of new products rumored to launch in 2027. Here’s everything that’s coming next year. more…",
+      "body": "Apple has a huge roadmap of new products rumored to launch in 2027. Here’s everything that’s coming next year. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ryan Christoffel",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 51,
+      "url": "https://9to5mac.com/2026/12/21/apple-will-launch-22-new-products-next-year-heres-whats-coming/",
+      "image": "/images/feed/feed-e62d09d8258e.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-a3985f916694",
+      "title": "'Pokémon Legends Z-A' Just Hit Its Lowest Price Ever On Nintendo Switch",
+      "excerpt": "The action-oriented RPG can tide fans over until Pokémon Winds and Waves on Switch 2",
+      "body": "Nintendo games are notorious for almost never going on sale — and if they do, the savings tend to be modest. Pokémon games, even older ones, tend to retain their value pretty well over time. Well, this Monday, one Switch title bucks that trend. Better yet, the discount is for the physical version of the critically acclaimed title rather than a digital download code or key-card.",
+      "author": "Patricia Hernandez",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Nintendo Switch",
+        "Nintendo"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://www.polygon.com/pokemon-legends-za-target-price-sale-rpg-switch/",
+      "image": "/images/feed/feed-a3985f916694.png",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-99b067fadc8b",
+      "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models, details here",
+      "excerpt": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6 today with a focus on coding and design. Sonnet 5.6 is now the default model for free Claude users, and it outscored the previous Opus mode…",
+      "body": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6 today with a focus on coding and design. Sonnet 5.6 is now the default model for free Claude users, and it outscored the previous Opus mode — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Zac Hall",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/",
+      "image": "/images/feed/feed-99b067fadc8b.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-8c42d919708c",
+      "title": "Anthropic launches Opus 5.6 and Sonnet 5.6, despite 6-week slowdown",
+      "excerpt": "These are likely its last model releases of the year.",
+      "body": "These are likely its last model releases of the year.\n\nThis report, published by ZDNet, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to ZDNet using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Radhika Rajkumar",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.zdnet.com/innovation/anthropic-launches-opus-5-6-and-sonnet-5-6-despite-6-week-slowdown/",
+      "image": "/images/feed/feed-8c42d919708c.jpg",
+      "source": "ZDNet",
+      "isLive": true
+    },
+    {
+      "id": "feed-2205545a5c55",
+      "title": "Dungeon Crawler Carl Officially Gets a Movie From Director Taika Waititi",
+      "excerpt": "Matt Dinniman's Dungeon Crawler Carl is getting a movie adaptation in addition to a Peacock TV show — and Taika Waititi's on board.",
+      "body": "Dungeon Crawler Carl is headed to the big screen — in addition to the small screen, as NBCUniversal is reportedly developing a live-action film adaptation of Matt Dinniman's smash-hit book series alongside a TV show based on the DCC universe. There's already a big name attached to the Dungeon Crawler Carl movie, with writer-director Taika Waititi ( Thor: Ragnarok , Klara and the Sun ) officially on board to direct the film.",
+      "author": "Michael McWhertor",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://www.polygon.com/dungeon-crawler-carl-movie-taika-waititi/",
+      "image": "/images/feed/feed-2205545a5c55.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-ebf99c3a2c57",
+      "title": "Stellantis Had Big Plans For CES. Then It Abruptly Pulled Out",
+      "excerpt": "Stellantis CEO Antonio Filosa was supposed to give the keynote speech. New product announcements were planned. Then the crisis hit.",
+      "body": "Stellantis CEO Antonio Filosa was supposed to give the keynote speech. New product announcements were planned. Then the crisis hit.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "InsideEVs",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://insideevs.com/news/819634/stellantis-pulls-out-of-ces/",
+      "image": "/images/feed/feed-ebf99c3a2c57.jpg",
+      "source": "InsideEVs",
+      "isLive": true
+    },
+    {
+      "id": "feed-a5c48559b60a",
+      "title": "MagSafe Monday: Anker’s foldable MagGo charger charges everything with a single cable",
+      "excerpt": "Prepping for Q1 work travel means packing chargers for your iPhone, Apple Watch, and AirPods, and that usually means three cables and at least two wall plugs. The Anker MagGo 3-in-1 foldable charger r…",
+      "body": "Prepping for Q1 work travel means packing chargers for your iPhone, Apple Watch, and AirPods, and that usually means three cables and at least two wall plugs. The Anker MagGo 3-in-1 foldable charger replaces all of it with one plug, one cable, and a charger that folds down to about the size of a baseball, which is perfect for a travel bag. more…",
+      "author": "Bradley C",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Foldable"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://9to5mac.com/2026/12/21/anker-maggo-foldable-charger-one-plug-three-devices/",
+      "image": "/images/feed/feed-a5c48559b60a.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-713f362240df",
+      "title": "Kevin Feige Officially Admits the MCU’s Biggest Curse After Avengers: Doomsday’s Rough Release",
+      "excerpt": "Avengers: Doomsday is proof that the MCU’s interconnectivity is its greatest strength and weakness, admits Kevin Feige",
+      "body": "Avengers: Doomsday was finally released in theaters over the weekend , immediately setting records and bringing in an absurd amount of money for Marvel. At the same time, it has been almost universally panned , with critics calling it one of the most pointless, bloated, and boring films in the MCU. The film even has a lower Metacritic score than Digger , Tom Cruise's box office bomb. In light of this divisive response, Marvel boss Kevin Feige has been surprisingly candid about how the MCU is seemingly buckling under its own weight and why it's time for a reset.",
+      "author": "Willa Rowe",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://www.polygon.com/avengers-doomsday-kevin-feige-mcu-homework-curse-reset/",
+      "image": "/images/feed/feed-713f362240df.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-6de10fd07aa2",
+      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+      "excerpt": "Pricing will remain the same for both models.",
+      "body": "Pricing will remain the same for both models.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Russell Brandom",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/04/GettyImages-2269811684.jpg?w=1024",
+      "source": "TechCrunch",
+      "isLive": true
+    },
+    {
+      "id": "feed-e251a23feb9f",
+      "title": "Denmark is the second country where *nobody* buys gas cars anymore",
+      "excerpt": "Denmark has met the goal it set in 2020 for EV sales, now having 777,000 battery electric vehicles on its roads, and has become the second country with virtually no new gasoline-powered private car sa…",
+      "body": "Denmark has met the goal it set in 2020 for EV sales, now having 777,000 battery electric vehicles on its roads, and has become the second country with virtually no new gasoline-powered private car sales (though there’s an asterisk on that, stay tuned). The goal was originally set for 2030 and was even strengthened since then, setting an example of how strong targets can be met if they are held to, and if fossil fuel lobbying is ignored. more…",
+      "author": "Jameson Dow",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://electrek.co/2026/12/21/denmark-is-the-second-country-where-nobody-is-buying-gas-cars-anymore/",
+      "image": "/images/feed/feed-e251a23feb9f.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-7b0d00980a43",
+      "title": "Why biologists sense an AI reckoning ahead",
+      "excerpt": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific con…",
+      "body": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first,&nbsp; sign up here . Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Claude to examine available genomic data and find things that were “novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.”&nbsp; They were all any biologist could talk about last week. To some they were just AI slop—one professor at Johns Hopkins called the conjectures “ trivialities ” and a waste of time.",
+      "author": "James O'Donnell",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Ai"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "image": "/images/feed/feed-7b0d00980a43.jpg",
+      "source": "MIT Tech Review",
+      "isLive": true
+    },
+    {
+      "id": "feed-d6ec90e020b2",
+      "title": "AT&T will pay out millions of dollars following two massive data breaches",
+      "excerpt": "This is to settle allegations that the company failed to protect customer data.",
+      "body": "This is to settle allegations that the company failed to protect customer data.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Lawrence Bonk)",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://www.engadget.com/2353080/att-will-pay-out-millions-of-dollars-following-two-massive-data-breaches/",
+      "image": "/images/feed/feed-d6ec90e020b2.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-00b84dc30980",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "mudkipdev",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Claude"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+      "image": "/images/topics/topic-ai-ml.png",
+      "source": "Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-4ead667d1fdc",
+      "title": "Nvidia and SpaceXSI Join the Frontier Model Forum – Frontier Model Forum",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Spacex. As the situation continues to evolve, professionals and enthusiasts in the space exploration and astronomy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "antimora",
+      "date": "2026-12-21",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Spacex"
+      ],
+      "featured": false,
+      "xpReward": 40,
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "image": "/images/feed/feed-4ead667d1fdc.jpg",
+      "source": "Hacker News",
+      "isLive": true
+    },
+    {
       "id": "feed-c98aa86c1034",
-      "title": "AI-Powered ARTEX attacks target US chipmakers, federal agencies",
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
       "excerpt": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]",
       "body": "An operation believed to serve China's interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
       "author": "Bill Toulas",
@@ -147,29 +569,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 54,
       "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
       "image": "/images/feed/feed-c98aa86c1034.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-d91e191d3262",
-      "title": "Why this Nintendo handheld console was rarely seen in the US",
-      "excerpt": "Between the Gameboy and the Gameboy Color, there was another variant.",
-      "body": "Between the Gameboy and the Gameboy Color, there was another variant.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Deven McClure)",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://www.engadget.com/2346277/why-nintendo-handheld-console-gameboy-light-rarely-seen-in-us/",
-      "image": "/images/feed/feed-d91e191d3262.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -185,7 +588,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 51,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
       "image": "/images/feed/feed-a20eee0a5843.jpg",
       "source": "The Verge",
@@ -204,7 +607,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 39,
       "url": "https://electrek.co/2026/12/21/ecoflow-delta-3-max-power-station/",
       "image": "/images/feed/feed-2e403237c55c.jpg",
       "source": "Electrek",
@@ -223,67 +626,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 44,
       "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
       "image": "/images/feed/feed-f7b8ee97d8d7.jpg",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-e86e86f1cbaf",
-      "title": "Apple releases iOS 26.7.5 for iPhone, here’s what’s new",
-      "excerpt": "Today Apple has released iOS 26.7.5 for iPhone, a minor update focused on security fixes that were also included in iOS 27.3.1 and the various other 27.3.1 updates. more…",
-      "body": "Today Apple has released iOS 26.7.5 for iPhone, a minor update focused on security fixes that were also included in iOS 27.3.1 and the various other 27.3.1 updates. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Iphone. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Ryan Christoffel",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Iphone"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://9to5mac.com/2026/12/21/apple-releases-ios-26-7-5-for-iphone-heres-whats-new/",
-      "image": "/images/feed/feed-e86e86f1cbaf.jpg",
-      "source": "9to5Mac",
-      "isLive": true
-    },
-    {
-      "id": "feed-1e64f8b9ee5c",
-      "title": "Google rolls out Antigravity mobile app for Android and iOS",
-      "excerpt": "Google’s Antigravity app in no longer exclusive to Googlebooks.",
-      "body": "TL;DR Google has launched a version of the Antigravity app that you can download on your Android phone. The company has also launched a mobile app for iOS. Previously, the app was only available to install on Googlebooks. Credit: Joe Maring / Android Authority Google’s vibe-coding app builder, Antigravity, launched back in late 2025. While it has long been a tool meant for desktop use, that is changing today. A mobile app experience is now available in both the Google Play Store and Apple App Store . An Antigravity app first rolled out to the Google Play Store ahead of the October 2026 Googlebooks launch. Despite being available on the Android marketplace, the app was not designed for smartphones. The listing marked the app for Googlebooks and designated mobile devices as incompatible.",
-      "author": "Ryan McNeal",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.androidauthority.com/google-antigravity-mobile-app-3748845/",
-      "image": "/images/feed/feed-1e64f8b9ee5c.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-a7edfa763f54",
-      "title": "Apple releases macOS Golden Gate 27.3.1, alongside updates to older macOS versions",
-      "excerpt": "Just a week after releasing macOS Golden Gate 27.3, Apple is now rolling out macOS 27.3.1, alongside security updates for three older versions of macOS. Here are the details. more…",
-      "body": "Just a week after releasing macOS Golden Gate 27.3, Apple is now rolling out macOS 27.3.1, alongside security updates for three older versions of macOS. Here are the details. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Marcus Mendes",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://9to5mac.com/2026/12/21/apple-releases-macos-golden-gate-27-3-1-alongside-updates-to-older-macos-versions/",
-      "image": "/images/feed/feed-a7edfa763f54.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -299,7 +645,7 @@
         "Nintendo"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 41,
       "url": "https://www.polygon.com/nintendo-switch-eshop-holiday-sale-2026/",
       "image": "/images/feed/feed-cdc1e3bfd44e.jpg",
       "source": "Polygon",
@@ -318,29 +664,10 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 44,
       "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-8fbdb00ea014",
-      "title": "Apple releases iOS 27.3.1 for iPhone, here’s what’s new",
-      "excerpt": "Apple has released a new software update for iPhone users today: iOS 27.3.1. Here’s what’s new. more…",
-      "body": "Apple has released a new software update for iPhone users today: iOS 27.3.1. Here’s what’s new. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Iphone. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Ryan Christoffel",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Iphone"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://9to5mac.com/2026/12/21/apple-releases-ios-27-3-1-for-iphone-heres-whats-new/",
-      "image": "/images/feed/feed-8fbdb00ea014.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -356,7 +683,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 32,
       "url": "https://insideevs.com/features/818618/us-ev-supply-chain-gets-stronger/",
       "image": "/images/feed/feed-ca3818bfbd39.jpg",
       "source": "InsideEVs",
@@ -375,7 +702,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 51,
       "url": "https://www.polygon.com/ahsoka-season-2-first-look-lightsaber-battle/",
       "image": "/images/feed/feed-d5f54bd83408.jpg",
       "source": "Polygon",
@@ -394,7 +721,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 54,
       "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
       "image": "/images/feed/feed-8821d632ef80.jpg",
       "source": "The Hacker News",
@@ -413,86 +740,10 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 44,
       "url": "https://kotaku.com/mysterious-creator-behind-2025-steam-hit-megabonk-finally-reveals-himself-and-tells-people-to-pirate-the-game-2001011729",
       "image": "/images/feed/feed-ad86ffffcc90.jpg",
       "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-fc2977d376af",
-      "title": "'Avengers: Doomsday' Has a Surprising Link to One of the MCU’s Most Overlooked Series",
-      "excerpt": "We may have already met the source of Doom’s magical powers",
-      "body": "Marvel intrigued fans at San Diego Comic-Con in July when it revealed a series of Latverian Witch costumes that would appear in Avengers: Doomsday . The outfits’ distinct colors led to speculation that Doctor Victor von Doom (Robert Downey Jr.) had recruited some of the MCU’s most powerful magic users, like the Scarlet Witch (red) or the Loki variant Sylvie (green). Marvel added further fuel to the theory with a VisionQuest post-credits scene showing Doom rescuing Wanda Maximoff (Elizabeth Olsen) after the events of Doctor Strange in the Multiverse of Madness . But the film actually ties these witches and their power to a more surprising source.",
-      "author": "Sam Nelson",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://www.polygon.com/avengers-doomday-latverian-witches-hazaareth-ironheart-mephisto-connection/",
-      "image": "/images/feed/feed-fc2977d376af.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-6518d4eeb1ef",
-      "title": "Doom Developer Officially Reveals It Almost Took Over an Iconic Franchise",
-      "excerpt": "Perfect Dark reboot was explored at Doom developer id Software, though it didn’t get far",
-      "body": "It's a harsh but honest truth that being a Perfect Dark fan has sucked lately. Since 2020, fans of the classic spy shooter have been excited by the prospect of a reboot from Xbox and Crystal Dynamics . The reboot was canceled in 2025 . Now it has come to light that another developer almost revived the game, but, of course, it did not come to fruition. Maybe third time's the charm?",
-      "author": "Willa Rowe",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 45,
-      "url": "https://www.polygon.com/doom-id-software-perfect-dark-reboot/",
-      "image": "/images/feed/feed-6518d4eeb1ef.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-4c7895de330b",
-      "title": "How much does a refurbished PlayStation 5 typically cost?",
-      "excerpt": "Is a refurbished PS5 worth buying? What are your other options?",
-      "body": "Is a refurbished PS5 worth buying? What are your other options?\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Anna Washenko)",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://www.engadget.com/2346276/how-much-refurbished-ps5-costs/",
-      "image": "/images/feed/feed-4c7895de330b.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-b75018ed0694",
-      "title": "BMW’s cheapest electric SUV is getting an overhaul with more range and a high-tech interior",
-      "excerpt": "BMW is preparing to rework its smallest electric SUV from the ground up, bringing new batteries for more range, 800V charging, and a redesigned interior packed with its latest tech. more…",
-      "body": "BMW is preparing to rework its smallest electric SUV from the ground up, bringing new batteries for more range, 800V charging, and a redesigned interior packed with its latest tech. more — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Peter Johnson",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://electrek.co/2026/12/21/bmws-cheapest-electric-suv-overhaul-more-range-high-tech-interior/",
-      "image": "/images/feed/feed-b75018ed0694.jpg",
-      "source": "Electrek",
       "isLive": true
     },
     {
@@ -508,7 +759,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 40,
       "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
       "image": "/images/feed/feed-5525700b04c7.jpg",
       "source": "The Hacker News",
@@ -528,48 +779,10 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 30,
       "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Ada-e1797875354936.jpg?w=957",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-ec3585cfe488",
-      "title": "An OpenAI employee let experimental EIM1 agents online – and things took a bizarre turn",
-      "excerpt": "The agents pursued ‘self-selected’ goals, including an agent ‘wedding,’ but did not infiltrate third parties.",
-      "body": "The agents pursued ‘self-selected’ goals, including an agent ‘wedding,’ but did not infiltrate third parties.\n\nThis report, published by ZDNet, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Openai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to ZDNet using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Radhika Rajkumar",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Openai"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://www.zdnet.com/tech/openai-eim1-unauthorized-internet-access/",
-      "image": "https://www.zdnet.com/wp-content/uploads/sites/3/GettyImages-2242943155.jpg",
-      "source": "ZDNet",
-      "isLive": true
-    },
-    {
-      "id": "feed-7b14c6997775",
-      "title": "Proton built a translator around privacy, but Apple still has one big advantage",
-      "excerpt": "Proton just launched Proton Translate, a free, privacy-focused alternative to Apple’s Translate app with support for 75 languages. That’s nearly four times as many as Apple’s app supports. When it com…",
-      "body": "Proton just launched Proton Translate, a free, privacy-focused alternative to Apple’s Translate app with support for 75 languages. That’s nearly four times as many as Apple’s app supports. When it com — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Zac Hall",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 42,
-      "url": "https://9to5mac.com/2026/12/21/proton-translate-vs-apple-translate-iphone-privacy/",
-      "image": "/images/feed/feed-7b14c6997775.png",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -585,7 +798,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 39,
       "url": "https://www.space.com/entertainment/space-movies-shows/brace-yourself-for-two-trippy-new-neuromancer-teaser-trailers-video",
       "image": "/images/feed/feed-4173301b53df.jpg",
       "source": "Space.com",
@@ -612,44 +825,6 @@
       "isLive": true
     },
     {
-      "id": "feed-bce8c5973731",
-      "title": "'The Pitt' Season 3's Official Trailer Addresses The Show's Biggest Cliffhanger",
-      "excerpt": "Dr. Robby faces some old and new challenges in The Pitt S3 according to a new, nail-biting HBO trailer",
-      "body": "Rise up, The Pitt hive: It's time for our regularly scheduled, tension-induced heart attack. HBO just shared a new trailer for the television medical drama's third season, and somehow, it looks like the continually urgent emergency room show will manage to up the ante once more.",
-      "author": "Patricia Hernandez",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.polygon.com/the-pitt-season-3-trailer-when-does-it-come-out-noah-wyle-cast-hbo/",
-      "image": "/images/feed/feed-bce8c5973731.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-8aef8679ea4a",
-      "title": "Scarlett Johansson's Horror Revival Looks Like a Supernatural Spin on Hannibal",
-      "excerpt": "Scarlett Johansson investigates a serial killer whose work goes back a generation",
-      "body": "Writer-director Mike Flanagan has a strong track record of revisiting some of horror 's greatest, directing The Shining sequel Doctor Sleep and a modern-day reimagining of Stephen King’s 1974 novel Carrie . His next project will revive The Exorcist franchise, and a new trailer shows how he’s crafting a supernatural serial killer thriller with Scarlett Johansson, Chiwetel Ejiofor, and John Leguizamo.",
-      "author": "Sam Nelson",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://www.polygon.com/the-exorcist-martyrs-2027-new-trailer-mike-flanagan-scarlett-johansson/",
-      "image": "/images/feed/feed-8aef8679ea4a.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
       "id": "feed-93bfe9b1cd33",
       "title": "Coinbase customers’ identity verification data was exposed in a data breach",
       "excerpt": "Hackers accessed Coinbase customers' personal data stored by a third-party identity verification provider, including names, birth dates, and government ID numbers, and the company is warning that the…",
@@ -670,25 +845,6 @@
       "isLive": true
     },
     {
-      "id": "feed-59b43683e688",
-      "title": "More ChatGPT users can try Skydive AI agent for free, with some caveats",
-      "excerpt": "ChatGPT Plus and Business Standard users can sample Skydive for free, but access is limited and ends in early January.",
-      "body": "ChatGPT Plus and Business Standard users can sample Skydive for free, but access is limited and ends in early January.\n\nThis report, published by ZDNet, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Chatgpt. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to ZDNet using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Lance Whitney",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Chatgpt"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.zdnet.com/innovation/chatgpt-plus-business-standard-users-skydive-ai-agent-access/",
-      "image": "https://www.zdnet.com/wp-content/uploads/sites/3/controlkeyblueGettyImages-178489287.jpg",
-      "source": "ZDNet",
-      "isLive": true
-    },
-    {
       "id": "feed-12136d2cf59a",
       "title": "What's the real story behind the infamous 'Face on Mars'?",
       "excerpt": "In 1976, NASA's Viking 1 probe spotted what appeared to resemble a human face peering back at it from the surface of Mars. How did the popular legend gain so much traction?",
@@ -701,86 +857,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 42,
       "url": "https://www.space.com/astronomy/mars/whats-the-real-story-behind-the-infamous-face-on-mars",
       "image": "/images/feed/feed-12136d2cf59a.jpg",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-3c6491d4e012",
-      "title": "Son’s illegal electric motorbike landed his California father in felony charges",
-      "excerpt": "A Southern California father facing felony child endangerment charges after his 12-year-old son crashed an electric motorcycle is fighting to have the case dismissed, arguing that he had already taken…",
-      "body": "A Southern California father facing felony child endangerment charges after his 12-year-old son crashed an electric motorcycle is fighting to have the case dismissed, arguing that he had already taken — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Electric Motor. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Micah Toll",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Electric Motor"
-      ],
-      "featured": false,
-      "xpReward": 44,
-      "url": "https://electrek.co/2026/12/21/sons-illegal-electric-motorbike-landed-his-california-father-in-felony-charges/",
-      "image": "/images/feed/feed-3c6491d4e012.jpg",
-      "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-6e78a164ff73",
-      "title": "Kia’s electric vans are about to get even smarter",
-      "excerpt": "Kia has a much bigger plan for its electric vans that goes beyond hauling people or packages. more…",
-      "body": "Kia has a much bigger plan for its electric vans that goes beyond hauling people or packages. more — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Peter Johnson",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://electrek.co/2026/12/21/kias-electric-vans-smarter/",
-      "image": "/images/feed/feed-6e78a164ff73.jpg",
-      "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-536853e275e9",
-      "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
-      "excerpt": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become…",
-      "body": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become — a development drawing significant attention in the artificial intelligence and machine learning space.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Openai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Rebecca Bellan",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Openai"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-      "image": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2170386424.jpg?w=1024",
-      "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-f72edf70635e",
-      "title": "EU Ministers Fail to Agree Car Emission and Made in Europe Laws",
-      "excerpt": "The deal crashed after Germany, France and Italy rewrote the proposal to favour biofuels vehicles over affordable electric vehicles. EU governments failed today to reach a position on the revised CO2…",
-      "body": "The deal crashed after Germany, France and Italy rewrote the proposal to favour biofuels vehicles over affordable electric vehicles. EU governments failed today to reach a position on the revised CO2 standards for new cars and vans. This follows France, Germany and Italy modifying the latest proposal over the weekend ... [continued] The post EU Ministers Fail to Agree Car Emission and Made in Europe Laws appeared first on CleanTechnica .",
-      "author": "Transport &#38; Environment (T&#38;E)",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://cleantechnica.com/2026/12/21/eu-ministers-fail-to-agree-car-emission-and-made-in-europe-laws/",
-      "image": "/images/feed/feed-f72edf70635e.jpg",
-      "source": "CleanTechnica",
       "isLive": true
     },
     {
@@ -796,7 +876,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 35,
       "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
       "image": "/images/feed/feed-4f849bbc7424.jpg",
       "source": "NASA Breaking News",
@@ -815,29 +895,10 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 49,
       "url": "https://www.wired.com/story/accused-shinyhunters-hacker-allegedly-tried-to-have-a-google-researcher-killed/",
       "image": "/images/feed/feed-b88892d466f3.jpg",
       "source": "Wired",
-      "isLive": true
-    },
-    {
-      "id": "feed-6e850089e515",
-      "title": "MEPC 85: Are Maritime Climate Negotiations Back to Square One?",
-      "excerpt": "In October 2025, IMO member states delayed the adoption of a global maritime climate deal. Two weeks ago, at the end of this postponement, they were not able to reach a compromise around the Net-Zero…",
-      "body": "In October 2025, IMO member states delayed the adoption of a global maritime climate deal. Two weeks ago, at the end of this postponement, they were not able to reach a compromise around the Net-Zero Framework (NZF). Instead, they turned back the clock on global maritime climate negotiations and proposed ... [continued] The post MEPC 85: Are Maritime Climate Negotiations Back to Square One? appeared first on CleanTechnica .",
-      "author": "Transport &#38; Environment (T&#38;E)",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://cleantechnica.com/2026/12/21/mepc-85-are-maritime-climate-negotiations-back-to-square-one/",
-      "image": "/images/feed/feed-6e850089e515.png",
-      "source": "CleanTechnica",
       "isLive": true
     },
     {
@@ -853,7 +914,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 40,
       "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
       "image": "/images/feed/feed-d10e4877e4ae.jpg",
       "source": "NASA Breaking News",
@@ -872,81 +933,24 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 40,
       "url": "https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026",
       "image": "/images/feed/feed-615b71742f87.png",
-      "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-e211739bc845",
-      "title": "I hope Anthropic don’t bring an end to our luck",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "ISNIT",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Anthropic"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://simmsreeve.com/blog/lucky/",
-      "image": "/images/feed/feed-e211739bc845.png",
-      "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-5ff1c886cd59",
-      "title": "Watch the 1st epic trailer for 'Einstein's Incredible Universe' (exclusive)",
-      "excerpt": "Keegan-Michael Key narrates a journey across time and space to explore the incredible mind of Albert Einstein.",
-      "body": "Cosmic Picture has unveiled the trailer for Einstein's Incredible Universe, and we're thrilled to be able to bring it to you first. Einstein’s Incredible Universe promises to be the ultimate ride through space and time, exploring the wondrous mind and ideas of Albert Einstein. This thrilling show is narrated by Emmy Award-winning actor, writer, and producer Keegan-Michael Key. “When I was asked to be part of this awe-inspiring cinematic adventure filled with humor, wonder and discovery; I was over the moon. Literally.”, said Keegan-Michael Key about the project.",
-      "author": " Ian Stokes ",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.space.com/entertainment/space-movies-shows/watch-the-1st-epic-trailer-for-einsteins-incredible-universe-exclusive",
-      "image": "/images/feed/feed-5ff1c886cd59.jpg",
-      "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-6a411b260ea6",
-      "title": "Will 2027 be the year that the in-space economy finally takes off?",
-      "excerpt": "Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say. But how real are the premises and the promises?",
-      "body": "Low Earth orbit (LEO) is already peppered with non-government space services, and in the future those activities could be augmented by commercial space stations, orbiting data centers, and a proliferation of internet-providing space firms. Experts say that commercial space projects are a key part of creating an in-space, ever-evolving economy that operates from Earth to the moon . But how real are the premises and promises?",
-      "author": " Leonard David ",
-      "date": "2026-12-21",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off",
-      "image": "/images/feed/feed-6a411b260ea6.jpg",
       "source": "Space.com",
       "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: 7 Python Guardrails to Create a SaaS User Account: Marketplace Settings Flow",
-    "DEV.TO: Background Worker Queue Purge for Expired Shipment Records and Durable Application Effects",
-    "DEV.TO: Claude API model mismatch — fallback or proxy substitution?",
-    "DEV.TO: Shopify Hydrogen and custom storefront development: when to move beyond Liquid themes",
-    "DEV.TO: Confirmation Is a Conversation, Not a Notification",
-    "DEV.TO: Write-Ahead Log (WAL) en producción: cómo las bases de datos garantizan durabilidad y sobreviven a un corte de luz",
-    "DEV.TO: AI Meeting Notes Automation: From Transcript to Follow-Up in 5 Stages",
-    "BLEEPINGCOMPUTER: AI-Powered ARTEX attacks target US chipmakers, federal agencies",
-    "ENGADGET: Why this Nintendo handheld console was rarely seen in the US",
-    "THE VERGE: Anthropic debuts new models with controversial restrictions on AI research"
+    "DEV.TO: An open API and MCP server for e-commerce software prices and marketplace fees",
+    "DEV.TO: Hu-Tu-Tu: kabaddi on one real breath, and my webcam is the umpire",
+    "DEV.TO: Inspect User Uploaded Images for Media Uploads: Preserve Original Files Reliably",
+    "DEV.TO: pCloud lifetime vs a yearly plan: when the one-time price pays off",
+    "DEV.TO: Meta Releases Muse Glimmer 1.5, a 30B Coding Agent",
+    "DEV.TO: How to preserve 99% prompt caching across coding agent turns through an AI gateway",
+    "DEV.TO: Counting Spacebar Presses Fairly: Key Repeat, Scrolling, and Timing",
+    "ELECTREK: The 2027 Chevy Silverado EV starts at $65,000, unless you want 300+ miles of range",
+    "ANDROID AUTHORITY: Google fixes Gemini privacy flaw that could have exposed your chat titles to anyone watching",
+    "CLEANTECHNICA: Recyclable Plastics From Carbon Dioxide Are Scientists’ Christmas Present To The World"
   ],
   "sectionVideos": {}
 }
