@@ -1,6 +1,405 @@
 {
-  "fetchedAt": "2026-12-22T17:12:00.390Z",
+  "fetchedAt": "2026-12-22T18:13:57.604Z",
   "articles": [
+    {
+      "id": "feed-ceaf628beb52",
+      "title": "My PDF shipped with 80 stray backslashes. Python raw strings keep them",
+      "excerpt": "A reader on Peerlist asked me to add a sample page to a PDF I sell. While I was cropping one, I noticed that every callout heading in the document said: WHAT THEY\\'RE CHECKING Eighty of them, on 30 pa…",
+      "body": "A reader on Peerlist asked me to add a sample page to a PDF I sell. While I was cropping one, I noticed that every callout heading in the document said: WHAT THEY\\'RE CHECKING Eighty of them, on 30 pages, with a stray backslash in each. The PDF had been live for a week. My build checks had all passed. The cause: a backslash that a raw string keeps The PDF is built from Markdown. One step turns lines like **What they're checking:** ... into styled callouts with a regex: body = re . sub ( r \"&lt;p&gt;&lt;strong&gt;What they(?:&amp;rsquo;|'|’)re checking:&lt;/strong&gt;(.*?)&lt;/p&gt;\" , r '&lt;p class=\"check\"&gt;&lt;span&gt;What they\\'re checking&lt;/span&gt;\\1&lt;/p&gt;' , body , flags = re . S , ) The replacement is a raw string in single quotes, so I escaped the apostrophe with \\' .",
+      "author": "Samyak",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Python"
+      ],
+      "featured": true,
+      "xpReward": 44,
+      "url": "https://dev.to/samyak_vaghela_ff0e1e6dd8/my-pdf-shipped-with-80-stray-backslashes-python-raw-strings-keep-them-2op4",
+      "image": "/images/feed/feed-ceaf628beb52.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-f1ce5d7c714a",
+      "title": "How monitoring your GPU silently drains laptop battery (and avoiding WinRing0 in C#)",
+      "excerpt": "If you use a gaming or creator laptop on Windows, unplugged battery life often collapses from 6 hours to 90 minutes even when CPU usage looks like 3%. Two separate Windows behaviors cause most of this…",
+      "body": "If you use a gaming or creator laptop on Windows, unplugged battery life often collapses from 6 hours to 90 minutes even when CPU usage looks like 3%. Two separate Windows behaviors cause most of this: Monitoring polls wake sleeping dGPUs: Querying GPU telemetry directly via NVML can bump an NVIDIA dGPU (or its PCIe Root Port / HD Audio device) out of D3cold sleep back to D0 , burning extra watts on every poll tick. Kernel driver warnings ( WinRing0.sys ): Many hardware monitors rely on legacy ring-0 drivers that Windows Defender and HVCI Memory Integrity actively block.",
+      "author": "RaidoDex",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 33,
+      "url": "https://dev.to/raidodex/how-monitoring-your-gpu-silently-drains-laptop-battery-and-avoiding-winring0-in-c-1ioe",
+      "image": "/images/feed/feed-f1ce5d7c714a.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-97000a846482",
+      "title": "Laravel Rust 0.4 to 0.5: Three Breaking Changes, and Two That Stay Quiet",
+      "excerpt": "Laravel Rust 0.5 came out today. By the evening I had moved everything I maintain to it: ten packages, the code of my book in 21 steps, and my site. It was the easiest upgrade so far. Nine of the ten…",
+      "body": "Laravel Rust 0.5 came out today. By the evening I had moved everything I maintain to it: ten packages, the code of my book in 21 steps, and my site . It was the easiest upgrade so far. Nine of the ten packages needed only a new version number. The tenth, my admin panel, writes a Cargo.toml for you, so the number changed there too. None of the three breaking changes touched them. Two other changes deserve a closer look, because your code compiles and your tests pass either way. They are marked ⚡.",
+      "author": "Vitaly Ax",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 47,
+      "url": "https://dev.to/axvidev/laravel-rust-04-to-05-three-breaking-changes-and-two-that-stay-quiet-7a8",
+      "image": "/images/feed/feed-97000a846482.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-3afe0cc39bf6",
+      "title": "How Spring @Transactional Works Behind the Scenes: A Deep Dive into AOP, Proxies, and Transaction Management",
+      "excerpt": "Introduction The @Transactional annotation is one of the most widely used features in Spring Boot applications. We frequently use it in service-layer methods to ensure that database operations execute…",
+      "body": "Introduction The @Transactional annotation is one of the most widely used features in Spring Boot applications. We frequently use it in service-layer methods to ensure that database operations execute within a single transaction. For example: @Service public class PaymentService { @Transactional public void transferMoney ( Long fromAccount , Long toAccount , BigDecimal amount ) { debitAccount ( fromAccount , amount ) ; creditAccount ( toAccount , amount ) ; saveTransactionHistory ( fromAccount , toAccount , amount ) ; } } At first glance, it looks simple. If any operation fails, Spring rolls back the transaction. Otherwise, it commits. But what actually happens behind the scenes? Does Spring automatically open a database transaction? Who intercepts the method call?",
+      "author": "Ramanjaneyulu Boya",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 48,
+      "url": "https://dev.to/ramthearchitect/how-spring-transactional-works-behind-the-scenes-a-deep-dive-into-aop-proxies-and-transaction-1h31",
+      "image": "/images/feed/feed-3afe0cc39bf6.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-56800dbbfd39",
+      "title": "Safer Updates in Bulk Google Business Profile Management",
+      "excerpt": "Suppose an engineer reviews a list of website changes at ten in the morning. By lunchtime a colleague has corrected one of the same profiles. At two, a worker sends the morning’s approved values to Go…",
+      "body": "Suppose an engineer reviews a list of website changes at ten in the morning. By lunchtime a colleague has corrected one of the same profiles. At two, a worker sends the morning’s approved values to Google. Every request succeeds. One shop has just lost a perfectly good correction. The interesting bug in this example sits between approval and execution. To catch it, a bulk Google Business Profile management job needs to remember what the reviewer saw, alongside what they approved. Here’s a small design exercise for a team changing one field across a group of locations. The examples describe application logic you can implement in your own system. Give each proposed change a value to compare against Start with one row per location.",
+      "author": "AreaAce",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 32,
+      "url": "https://dev.to/areaace-local-seo/safer-updates-in-bulk-google-business-profile-management-4cjp",
+      "image": "/images/feed/feed-56800dbbfd39.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8e35400042ab",
+      "title": "Matt Pocock's Skills on Kiro Crew: 5 Gaps I Had to Fix",
+      "excerpt": "This is a personal project and article. The opinions expressed here are my own and do not reflect the opinions of AWS or Amazon. If you use Matt Pocock's skills in Claude Code, you know the appeal: th…",
+      "body": "This is a personal project and article. The opinions expressed here are my own and do not reflect the opinions of AWS or Amazon. If you use Matt Pocock's skills in Claude Code, you know the appeal: the skills are small, the ideas are good, and a lot of people use them. Now try to run them in another agent. The install section lists a Claude Code plugin, a Codex marketplace plugin and Gemini CLI. My agent is none of those. His repo describes itself as \"My agent skills that I use every day to do real engineering, not vibe coding.\" It is MIT licensed and had 354,527 stars when I checked it on 2026-12-21. I run Kiro Crew , so I forked it into tverney/kiro-crew-skills and ported it. All the skills are Matt's work.",
+      "author": "Thiago V.",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 45,
+      "url": "https://dev.to/tverney_77/matt-pococks-skills-on-kiro-crew-5-gaps-i-had-to-fix-2efc",
+      "image": "https://assets.dev.to/assets/github-logo-5a155e1f9a670af7944dd5e12375bc76ed542ea80224905ecaf878b9157cdefc.svg",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-61889f683805",
+      "title": "How LimoLane Phishing Relays LastPass MFA Codes (and How to Hunt It)",
+      "excerpt": "LimoLane is a phishing campaign that sends fake LastPass security alerts and relays master passwords and one-time codes to the real service while the victim types. LastPass has not confirmed any compr…",
+      "body": "LimoLane is a phishing campaign that sends fake LastPass security alerts and relays master passwords and one-time codes to the real service while the victim types. LastPass has not confirmed any compromised accounts. FIDO2 keys and passkeys generally hold up against it; typed codes do not. What happened LastPass’s threat intelligence team says the campaign began around December 16, 2026. It published an analysis with Doppel on December 18. The emails claim that a password was changed, MFA was turned off, or someone requested account recovery or Emergency Access. LastPass did not send them, and no breach of LastPass has been reported. How the relay works The email arrives from a mailbox that was probably compromised, not spoofed. SPF and DKIM can pass for that sender’s domain.",
+      "author": "Loginsoft",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://dev.to/loginsoft/how-limolane-phishing-relays-lastpass-mfa-codes-and-how-to-hunt-it-566i",
+      "image": "/images/feed/feed-61889f683805.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-e5dafc855d33",
+      "title": "Everyone’s Favorite Part Of The Zelda Movie Trailer Is Howard From The Big Bang Theory",
+      "excerpt": "'Oh hey, the Gorons actually look pretty coo-HOWARD WOLOWITZ?'",
+      "body": "'Oh hey, the Gorons actually look pretty coo-HOWARD WOLOWITZ?'\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ash Parrish",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://kotaku.com/everyones-favorite-part-of-the-zelda-movie-trailer-is-howard-from-the-big-bang-theory-2001012182",
+      "image": "/images/feed/feed-e5dafc855d33.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-c2d4e57e591f",
+      "title": "Avengers: Doomsday Officially Hits $1B at Box Office, Trailing Behind Another Avengers Movie",
+      "excerpt": "Avengers: Doomsday hit $1 billion at the box office, only six days into its run.",
+      "body": "Avengers: Doomsday has officially hit a major milestone: In just six days, it has crossed $1 billion at the global box office. That ties it with 2026’s other huge Marvel release, Spider-Man: Brand New Day , as the second-fastest movie to do so. Both films are behind Avengers: Endgame , which hit $1.22 billion in five days, a feat that Marvel likely won’t repeat any time soon.",
+      "author": "Elijah Gonzalez",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.polygon.com/avengers-doosmday-1-billion-box-office/",
+      "image": "/images/feed/feed-c2d4e57e591f.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-5ad22f9938f7",
+      "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+      "excerpt": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
+      "body": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Lily Hay Newman",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
+      "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-1f7aed635f67",
+      "title": "Motorola’s Moto AI Pin surfaces in two colors with an automatic lens cover for privacy",
+      "excerpt": "Leaked images give us a look at Motorola’s wearable 4K camera ahead of CES 2027.",
+      "body": "Credit: Mixed Just last week, we learned that Motorola could be working on a pair of earbuds with built-in cameras . Not everyone will be keen on the idea of wearing a camera on each ear, but the company may have another option for you in the works. A new leak has revealed the Moto AI Pin, a wearable 4K camera that gives Motorola’s Qira AI assistant a look at the world around you. MIXED has obtained images and product details of the device ahead of CES 2027. Pictured in black and silver, the circular gadget can either be pinned to your clothing or worn around your neck as a pendant. To be clear, Motorola presumably hasn’t inexplicably written “MIXED” across the front of the device — that’s the publication’s watermark.",
+      "author": "Matt Horne",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/",
+      "image": "/images/feed/feed-1f7aed635f67.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-7f51fad88b0c",
+      "title": "Steam’s Winter Sale is a great chance to grab some of our favorite games of 2026",
+      "excerpt": "Big Walk, a game in which you walk a lot and talk little. | Image: Panic Like clockwork, Steam’s annual Winter Sale has returned. The ongoing promotion — which kicked off last week and runs through 10…",
+      "body": "Big Walk, a game in which you walk a lot and talk little. | Image: Panic Like clockwork, Steam’s annual Winter Sale has returned. The ongoing promotion — which kicked off last week and runs through 10AM PT on January 4th — is a great opportunity for PC gamers to save on a variety of great titles both new and old, including some of our favorite games from the past year (and beyond). Prices vary considerably from one title to the next, and while we have certainly seen some of these titles on sale for less, it’s still a solid opportunity to add to your backlog. At the top of my personal list are two multiplayer titles, Big Walk ($14.99 $19.99 ) and Marathon ($19.99 $39.99 ), which couldn’t be more different.",
+      "author": "Brandon Widder",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.theverge.com/gadgets/1060604/steam-winter-sale-2026-pc-game-deals-shark-chillpill-fan-sale",
+      "image": "/images/feed/feed-7f51fad88b0c.jpg",
+      "source": "The Verge",
+      "isLive": true
+    },
+    {
+      "id": "feed-63d6b754bace",
+      "title": "Thin laptops are great, but there are a few drawbacks to consider before buying",
+      "excerpt": "Ultralight laptops have fixed most of their old flaws, yet a few trade-offs remain that could matter depending on how you work and how long you keep one.",
+      "body": "Ultralight laptops have fixed most of their old flaws, yet a few trade-offs remain that could matter depending on how you work and how long you keep one.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Laptop. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Nimrod Aldea)",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Laptop"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.engadget.com/2347923/thin-laptop-drawbacks-to-consider-before-buying/",
+      "image": "/images/feed/feed-63d6b754bace.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-a36f73ab4503",
+      "title": "The Best Games To Play After Finishing GTA 6",
+      "excerpt": "Not every game on this list is another GTA, but yes there are some other GTA titles on here",
+      "body": "Not every game on this list is another GTA, but yes there are some other GTA titles on here\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Zack Zwiezen",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://kotaku.com/the-best-games-to-play-after-finishing-gta-6-2001012273",
+      "image": "/images/feed/feed-a36f73ab4503.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-89e58264d277",
+      "title": "Geely is shipping 1,000 E5 electric SUVs to Canada without a price",
+      "excerpt": "Geely’s first electric SUVs have landed in Canada, and the Chinese automaker says more than 1,000 of them will be in the country before the end of the year. That’s a serious number for a brand that st…",
+      "body": "Geely’s first electric SUVs have landed in Canada, and the Chinese automaker says more than 1,000 of them will be in the country before the end of the year. That’s a serious number for a brand that still won’t say what the E5 costs, and that’s the only thing that will decide if it sells. more…",
+      "author": "Fred Lambert",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://electrek.co/2026/12/22/geely-e5-canada-1000-shipment-price/",
+      "image": "/images/feed/feed-89e58264d277.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-8e60453aa779",
+      "title": "Toyota says its all-solid-state EV batteries are coming in 2027 or 2028",
+      "excerpt": "Toyota has been talking about its game-changing solid-state batteries for years, but the company says development is now on track as it aims to bring the new battery tech to market as soon as next yea…",
+      "body": "Toyota has been talking about its game-changing solid-state batteries for years, but the company says development is now on track as it aims to bring the new battery tech to market as soon as next yea — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ev. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Peter Johnson",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Ev"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://electrek.co/2026/12/22/toyota-says-all-solid-state-ev-batteries-coming-2027-2028/",
+      "image": "/images/feed/feed-8e60453aa779.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-0017d84548f2",
+      "title": "Italian startup Space Industries maps growth plans for new factory",
+      "excerpt": "ATLANTA – Space Industries S.p.A., a Turin, Italy-based startup, is aiming to bolster manufacturing in Europe through a differentiated 20 million euro ($21.4 million) factory that opened in October. T…",
+      "body": "ATLANTA – Space Industries S.p.A., a Turin, Italy-based startup, is aiming to bolster manufacturing in Europe through a differentiated 20 million euro ($21.4 million) factory that opened in October. The [&#8230;] The post Italian startup Space Industries maps growth plans for new factory appeared first on SpaceNews .",
+      "author": "Caleb Henry",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://spacenews.com/italian-startup-space-industries-maps-growth-plans-for-new-factory/",
+      "image": "/images/feed/feed-0017d84548f2.jpg",
+      "source": "SpaceNews",
+      "isLive": true
+    },
+    {
+      "id": "feed-7615ba257524",
+      "title": "Your digital car key in Samsung Wallet may soon reveal your car’s battery level, range, and more",
+      "excerpt": "Samsung Wallet could tap SmartThings to help you stay on top of your car’s status.",
+      "body": "TL;DR Samsung is working on adding new functionality to digital car keys in Samsung Wallet. Wallet users could see a new &quot;Vehicle Status&quot; section for car keys. Vehicle Status would provide several details on your car, such as range, odometer, and battery level. Credit: Edgar Cervantes / Android Authority Before hopping into your car, wouldn’t it be nice to know how much further your vehicle can travel? Or say you’re at the auto shop and you’re asked how many miles are on your odometer, it would be great if you could simply pull up the answer on your phone. Having these details on hand could be pretty useful, and it appears Samsung Wallet is working on making that happen.",
+      "author": "Ryan McNeal",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.androidauthority.com/samsung-wallet-car-key-vehicle-status-3749320/",
+      "image": "/images/feed/feed-7615ba257524.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-6a1342767d7b",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "borisjabes",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Claude"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "image": "/images/feed/feed-6a1342767d7b.jpg",
+      "source": "Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-2d091fe8b044",
+      "title": "Why spam calls keep using your own area code",
+      "excerpt": "Pretending to call from a certain area code is a social engineering ploy to get you to answer spam calls.",
+      "body": "Pretending to call from a certain area code is a social engineering ploy to get you to answer spam calls.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Kari Paul)",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.engadget.com/2347910/spam-calls-use-your-area-code-why/",
+      "image": "/images/feed/feed-2d091fe8b044.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-0119ef8ffa0f",
+      "title": "Security Bite Podcast: A peak into today’s infostealers and how DADBOD catches them, with Stuart Ashenbrenner (Part 1)",
+      "excerpt": "9to5Mac Security Bite is exclusively brought to you by Mosyle, the only Apple Unified Platform. Making Apple devices work-ready and enterprise-safe is all we do. Our unique integrated approach to mana…",
+      "body": "9to5Mac Security Bite is exclusively brought to you by Mosyle, the only Apple Unified Platform . Making Apple devices work-ready and enterprise-safe is all we do. Our unique integrated approach to management and security combines state-of-the-art Apple-specific security solutions for fully automated Hardening &amp; Compliance, Next Generation EDR, AI-powered Zero Trust, and exclusive Privilege Management with the most powerful and modern Apple MDM on the market. The result is a totally automated Apple Unified Platform currently trusted by over 45,000 organizations to make millions of Apple devices work-ready with no effort and at an affordable cost. Request your EXTENDED TRIAL today and understand why Mosyle is everything you need to work with Apple .",
+      "author": "Arin Waichulis",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://9to5mac.com/2026/12/22/security-bite-podcast-a-peak-into-todays-infostealers-and-how-dadbod-catches-them-with-stuart-ashenbrenner-part-1/",
+      "image": "/images/feed/feed-0119ef8ffa0f.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
     {
       "id": "feed-03527c1e65a9",
       "title": "Jason Statham's The Beekeeper 2 Is Officially Expanding Its Universe Before Release",
@@ -13,8 +412,8 @@
       "tags": [
         "Gaming"
       ],
-      "featured": true,
-      "xpReward": 38,
+      "featured": false,
+      "xpReward": 49,
       "url": "https://www.polygon.com/beekeeper-2-arg-cipher-1/",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/bk2_tp_00001.png",
       "source": "Polygon",
@@ -32,106 +431,11 @@
       "tags": [
         "Gaming"
       ],
-      "featured": true,
-      "xpReward": 41,
+      "featured": false,
+      "xpReward": 43,
       "url": "https://www.polygon.com/avengers-doomsday-extended-cut-deleted-scenes/",
       "image": "/images/feed/feed-25692ce91afb.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-f9b878567c92",
-      "title": "RS256 vs HS256 vs ES256 for your JWTs, timed in Node",
-      "excerpt": "Through jose (263 million npm downloads last week, against jsonwebtoken's 91 million), verifying an RS256 token took 38.5 µs at the median on a GitHub runner. HS256 took 29.4 µs. One Postgres SELECT b…",
-      "body": "Through jose (263 million npm downloads last week, against jsonwebtoken's 91 million), verifying an RS256 token took 38.5 µs at the median on a GitHub runner. HS256 took 29.4 µs. One Postgres SELECT by primary key on the same runner took 96.1 µs, so the algorithm the folklore calls slow costs under half of one query on a request that makes several. RS256 vs HS256 comes down to who verifies the token, not speed. HS256 signs and verifies with one shared secret; RS256 signs with a private key and verifies with a public one. Use HS256 with a 32-byte random secret when only your own service checks tokens, ES256 when anyone else does, and give each key exactly one algorithm. That last part is where a forged token still gets in.",
-      "author": "Theo Calder",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 43,
-      "url": "https://dev.to/fullstackschool/rs256-vs-hs256-vs-es256-for-your-jwts-timed-in-node-4gk8",
-      "image": "/images/feed/feed-f9b878567c92.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-7449281b2fcd",
-      "title": "Renovate: The Bot That Patches My Dependencies Before They Patch Me",
-      "excerpt": "Dependency vulnerabilities are the quiet kind of breach. Nobody brute-forces your front door; someone just installs an old version of a library that already has a CVE, and your $5 VPS becomes a doorwa…",
-      "body": "Dependency vulnerabilities are the quiet kind of breach. Nobody brute-forces your front door; someone just installs an old version of a library that already has a CVE, and your $5 VPS becomes a doorway. I ran my servers manually for a year — checking npm audit and apt list --upgradable whenever I remembered. That is not a strategy, that's procrastination with extra steps. So I automated it. What I use now Renovate, pointed at my GitHub repos. It opens a merge request for each outdated dependency, with the changelog linked and tests already run. If CI is green, I merge. If not, I read the diff before merging.",
-      "author": "Kai Zhou",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/kaizhou_sec/renovate-the-bot-that-patches-my-dependencies-before-they-patch-me-15ij",
-      "image": "/images/feed/feed-7449281b2fcd.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-805a5cc89915",
-      "title": "A frozen 7B model builds its own small models: it worked in 4 of 10 runs",
-      "excerpt": "A deployed language model does not learn from use. What you put in the prompt is gone after the session, and the weights do not change. So if you have a rule of your own, a made-up format or a routing…",
-      "body": "A deployed language model does not learn from use. What you put in the prompt is gone after the session, and the weights do not change. So if you have a rule of your own, a made-up format or a routing table, the model cannot pick it up and keep it. The usual fixes each cost something. A LoRA adapter changes the weights in effect, and it is tied to the one base model it was trained against. Examples in the prompt work, but you pay for them on every call. I tried something else and wrote it up as a preprint: Organs, not adapters (DOI 10.5281/zenodo.25534967 , CC BY 4.0). The idea Keep one \"core\" model frozen. When it meets a new skill, its job is to build a separate small model for that skill. I call that small model an organ.",
-      "author": "Krishna",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/chkrishna2001/a-frozen-7b-model-builds-its-own-small-models-it-worked-in-4-of-10-runs-57oh",
-      "image": "/images/feed/feed-805a5cc89915.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-5d3e92ac9d84",
-      "title": "One green run proves almost nothing",
-      "excerpt": "The problem passed 24 verdict: FLAKY failures: 3x AssertionError: reply is missing the field 'total' 3x TimeoutError: the model did not answer in #s With --target 0.95, it exits 0 only when the whole…",
-      "body": "The problem Agent tests are flaky by nature. The same input can get a different answer from the model, a different tool call, or a timeout. So a green run means “it passed this time,” and nothing more. The usual fix is to run it a few times. Ten runs, nine pass, call it 90%. But nine of ten does not mean 90%. With ten runs, the true pass rate could sit anywhere from about 60% to 98%. That gap is the difference between a feature you can ship and one that fails a third of the time in front of a client. I wanted a command that runs a test many times and says plainly how much the result can be trusted. What the numbers say These are 95% ranges for the true pass rate, from the Wilson score interval.",
-      "author": "Ramón Cortez",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 48,
-      "url": "https://dev.to/rcortez056/one-green-run-proves-almost-nothing-4f20",
-      "image": "/images/feed/feed-5d3e92ac9d84.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-394a536be106",
-      "title": "Um parser de CSV em JavaScript que aguenta aspas, vírgulas e quebras de linha (com testes)",
-      "excerpt": "linha.split(',') funciona até ao dia em que alguém escreve \"Silva, Ana\" numa célula. A partir daí, colunas deslizam, valores trocam de lugar e o erro só aparece no relatório final. O formato CSV mais…",
-      "body": "linha.split(',') funciona até ao dia em que alguém escreve \"Silva, Ana\" numa célula. A partir daí, colunas deslizam, valores trocam de lugar e o erro só aparece no relatório final. O formato CSV mais comum está descrito no RFC 4180, e as regras essenciais cabem num parágrafo: os campos são separados por vírgulas e as linhas por quebras de linha (CRLF ou LF); um campo pode vir entre aspas duplas, e aí pode conter vírgulas e quebras de linha; dentro de um campo entre aspas, uma aspa literal escreve-se duplicada: \"\" . Vamos escrever um parser pequeno que respeita estas regras, mais a função inversa, e testá-los com node:test . A ideia: uma pequena máquina de estados Lemos o texto carácter a carácter e só precisamos de saber uma coisa: estamos ou não dentro de aspas?",
-      "author": "Rich Polo",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Javascript"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://dev.to/rich202603/um-parser-de-csv-em-javascript-que-aguenta-aspas-virgulas-e-quebras-de-linha-com-testes-4nbh",
-      "image": "/images/feed/feed-394a536be106.webp",
-      "source": "Dev.to",
       "isLive": true
     },
     {
@@ -147,48 +451,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 42,
       "url": "https://kotaku.com/judge-lets-sony-off-the-hook-in-ps5-tariff-refund-lawsuit-2001012253",
       "image": "/images/feed/feed-288bfb1bc206.jpg",
       "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-4416bad404e1",
-      "title": "Ryant Connelly on Learning in Public Without Pretending",
-      "excerpt": "By Ryant Connelly Learning in public can change your career, but only if you stay honest. Share what you are studying, what confused you, and what finally clicked. People trust a learner who shows rea…",
-      "body": "By Ryant Connelly Learning in public can change your career, but only if you stay honest. Share what you are studying, what confused you, and what finally clicked. People trust a learner who shows real progress more than someone pretending to be an expert overnight. Your notes today may become the guide another beginner needed. Pick one skill with a clear payoff: AI tools for your job, basic investing, bookkeeping, writing, or a trade-related business skill. Study in short daily sessions and publish a small summary each week. Teaching forces clarity. If you cannot explain it simply, you have found the next thing to learn. Invite correction with humility. Thank people who add context, update your post when you learn better, and keep a record of changes.",
-      "author": "Ryant Connelly",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://dev.to/ryantconnelly/ryant-connelly-on-learning-in-public-without-pretending-28lk",
-      "image": "/images/feed/feed-4416bad404e1.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-98f158f997d2",
-      "title": "Drawing One Space in Three Views: Unity Layers and Per-Camera Visibility",
-      "excerpt": "SPATHA is a side-scrolling shoot-em-up aimed at the feel of 1980s arcade shooters. With the monitor layout set to SINGLE, you fly while watching three views at once: the cockpit (front), the side and…",
-      "body": "SPATHA is a side-scrolling shoot-em-up aimed at the feel of 1980s arcade shooters. With the monitor layout set to SINGLE, you fly while watching three views at once: the cockpit (front), the side and the top. With DUAL, the side and top views stop, and you get the front view plus two beacon monitors. It's built solo in Unity and is scheduled for Steam and Epic on 2027-03-05. This post covers how several views are drawn from one scene: which layers I use, and how I decide what each view shows and what it leaves out. The code is quoted from the project. One space, several cameras There is no scene per view. Enemies, enemy shots and rocks all live in one space, and the cockpit, side and top views look at it from different angles.",
-      "author": "Flow Lab Atelier",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://dev.to/flow_labatelier_09712dbf/drawing-one-space-in-three-views-unity-layers-and-per-camera-visibility-687",
-      "image": "/images/feed/feed-98f158f997d2.webp",
-      "source": "Dev.to",
       "isLive": true
     },
     {
@@ -204,7 +470,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 51,
       "url": "https://www.engadget.com/2354185/google-admits-far-fewer-people-click-through-to-see-the-source-in-search/",
       "image": "/images/feed/feed-351a7794e53c.jpg",
       "source": "Engadget",
@@ -223,7 +489,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 43,
       "url": "https://www.androidauthority.com/android-18-daylight-saving-time-zone-notifications-apk-teardown-3749290/",
       "image": "/images/feed/feed-97a5bfaf617a.jpg",
       "source": "Android Authority",
@@ -242,48 +508,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 30,
       "url": "https://electrek.co/2026/12/22/powerful-bike-review-the-60-mph-valtinsu-em-5-ultra-storm-e-moto-packs-serious-power/",
       "image": "/images/feed/feed-f52facad19c3.jpg",
       "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-6042f7af06ca",
-      "title": "The types of MacBook apps you should probably stay away from",
-      "excerpt": "Before you fill a new laptop with downloads, find out which kinds of programs Apple's built-in tools already cover and which ones deserve a second look.",
-      "body": "Before you fill a new laptop with downloads, find out which kinds of programs Apple's built-in tools already cover and which ones deserve a second look.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Macbook. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Filipe Espósito)",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Macbook"
-      ],
-      "featured": false,
-      "xpReward": 44,
-      "url": "https://www.engadget.com/2347862/macbook-app-types-to-avoid/",
-      "image": "/images/feed/feed-6042f7af06ca.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-f89a0c365f6b",
-      "title": "This INIU power bank plugs straight into the wall, now 36% off",
-      "excerpt": "Clip the on-page coupon to save $15 on a power bank, wall charger, and cable in one.",
-      "body": "Keeping a phone charged usually means carrying a power bank, a wall charger, and a cable. This INIU 45W power bank rolls all three into one device, and it’s down to $27.68 on Amazon when you clip the on-page coupon. That’s $15 (36%) off its $42.99 list price. See the deal at Amazon",
-      "author": "Matt Horne",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://www.androidauthority.com/iniu-wall-plug-power-bank-deal-3749351/",
-      "image": "/images/feed/feed-f89a0c365f6b.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -306,44 +534,6 @@
       "isLive": true
     },
     {
-      "id": "feed-7bb751c3fb10",
-      "title": "The 'Zelda' Movie Officially Makes A Major Change To The Series' Villain",
-      "excerpt": "Uli Latukefu’s Ganondorf is not the villain Zelda fans know from the games, and that might be a good thing for Nintendo’s movie",
-      "body": "Fans finally got to see Uli Latukefu's version of Ganondorf in the first official trailer for The Legend of Zelda movie , and from the looks of it, Nintendo is taking the series villain in a new and unexpected direction. Ganondorf is still connected to the Gerudo in this retelling of the story, and he's definitely framed as the central baddie of the movie. The twist, however, seems to be how Ganondorf turns into the infamous demon king.",
-      "author": "Patricia Hernandez",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://www.polygon.com/the-legend-of-zelda-movie-ganondorf-origin-uli-lakutefu/",
-      "image": "/images/feed/feed-7bb751c3fb10.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-f4c0ccd24900",
-      "title": "Here’s everything new Apple TV has coming in January",
-      "excerpt": "Apple TV will kick off the new year with three big series premieres in January, including the highly anticipated sci-fi epic Neuromancer. Here’s everything new coming to Apple TV in January. more…",
-      "body": "Apple TV will kick off the new year with three big series premieres in January, including the highly anticipated sci-fi epic Neuromancer. Here’s everything new coming to Apple TV in January. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Ryan Christoffel",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://9to5mac.com/2026/12/22/heres-everything-new-apple-tv-has-coming-in-january-2/",
-      "image": "/images/feed/feed-f4c0ccd24900.jpg",
-      "source": "9to5Mac",
-      "isLive": true
-    },
-    {
       "id": "feed-e6eae75b95db",
       "title": "2026 in EVs: the year the US gave up while the world went electric",
       "excerpt": "The US gave up on electric cars in 2026. Battery-electric vehicles made up 6.4% of new US sales in the third quarter, the best quarter of the year. They were 7.8% in 2025. Everyone else kept going. EV…",
@@ -356,29 +546,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 31,
       "url": "https://electrek.co/2026/12/22/2026-ev-year-us-gave-up/",
       "image": "/images/feed/feed-e6eae75b95db.jpg",
       "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-aaf9f1b4610d",
-      "title": "Logitech’s G Pro X TKL keyboard hits a record low with $99 off",
-      "excerpt": "This wireless gaming keyboard with PBT keycaps and a volume roller is 45% off.",
-      "body": "Logitech’s Pro series is built with competitive gamers in mind, and one of its best wireless keyboards has never been cheaper by our tracking. The Logitech G Pro X TKL Lightspeed is down to $120.99 on Amazon , a saving of $99 (45%) on its $219.99 list price. See the deal at Amazon",
-      "author": "Matt Horne",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.androidauthority.com/logitech-g-pro-x-tkl-lightspeed-deal-3749350/",
-      "image": "/images/feed/feed-aaf9f1b4610d.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -394,87 +565,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 35,
       "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
       "image": "/images/feed/feed-3b76ca9a8cf1.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-dd008af55038",
-      "title": "Zelda Movie Trailer Breakdown Reveals It Really Is Just Breath of the Wild",
-      "excerpt": "The first trailer for The Legend of Zelda shows that the movie is drawing a lot of inspiration from Breath of the Wild.",
-      "body": "After a lot of anxious anticipation, we finally know what The Legend of Zelda's first movie adaptation looks like. The Wes Ball-directed film's first trailer was released this morning, and it's full of references and Easter eggs aimed at eagle-eyed fans. It's not so different from what we've seen in Nintendo's recent Mario movies, but in the context of a live-action movie that is very clearly coming from the director of The Maze Runner .",
-      "author": "Giovanni Colantonio",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.polygon.com/the-legend-of-zelda-movie-trailer-breakdown/",
-      "image": "/images/feed/feed-dd008af55038.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-034268bd9b8f",
-      "title": "10 Hilarious 'Peanuts' Comics About Snowball Fights",
-      "excerpt": "Many of Charles Schulz’s Peanuts comics featured snowball fights. These are the 10 funniest",
-      "body": "One of the things people love most about Charles Schulz’s Peanuts comics is their gentle sense of humor . While the comic strip was rarely laugh-out-loud funny, that was okay because it was meant to be more “amusing” than “hilarious,” and something about that pleasant, quiet, slice-of-life humor makes them endlessly comforting.",
-      "author": "Brian VanHooker",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.polygon.com/10-funniest-peanuts-snowball-fights/",
-      "image": "/images/feed/feed-034268bd9b8f.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-4b69a2df6f7f",
-      "title": "16 Things We Noticed In The Legend Of Zelda Movie Trailer",
-      "excerpt": "Is it some sort of rule that every fantasy/action trailer needs a deep voice saying, 'And so it begins'?",
-      "body": "Is it some sort of rule that every fantasy/action trailer needs a deep voice saying, 'And so it begins'?\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Rebekah Valentine",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://kotaku.com/16-things-we-noticed-in-the-legend-of-zelda-movie-trailer-2001012177",
-      "image": "/images/feed/feed-4b69a2df6f7f.jpg",
-      "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-c190b5d2424d",
-      "title": "Deals: Apple Watch Series 12 $90 off, AirPods $89, MacBook up to $500 off, Find My gear, more",
-      "excerpt": "Christmas is almost here, and there’s no telling when the $100 price drop on AirPods Pro 3 (also live at Best Buy for today only with in-store pickup) and the $89 all-time low on AirPods 5 will disapp…",
-      "body": "Christmas is almost here, and there’s no telling when the $100 price drop on AirPods Pro 3 (also live at Best Buy for today only with in-store pickup) and the $89 all-time low on AirPods 5 will disappear. That said, and now less than 72 hours left before the big day, we are highlighting what might be your last chance to bring Apple Watch Series 12 home at up to $90 off in time for Christmas. The same goes for the most affordable M5 MacBook Air at $300 off as well as MacBook Neo down at the $629 , and the major discount on M5 Pro MacBook Pro at up to $500 off . All of that awaits below alongside this deep deal on the Satechi Passport Holder with Find My at 35% off and a host of official Apple Watch Ultra bands. more…",
-      "author": "Justin Kahn",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Macbook",
-        "Apple Watch"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://9to5mac.com/2026/12/22/deals-apple-watch-series-12-airpods-macbook-find-my/",
-      "image": "/images/feed/feed-c190b5d2424d.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -490,7 +584,7 @@
         "Rivian"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 38,
       "url": "https://cleantechnica.com/2026/12/22/is-now-the-time-to-buy-rivian-stock/",
       "image": "/images/feed/feed-86b9a3677f07.jpg",
       "source": "CleanTechnica",
@@ -509,7 +603,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 34,
       "url": "https://www.space.com/astronomy/dark-universe/lets-take-a-marvel-ous-journey-across-multiverse-science-for-avengers-doomsday",
       "image": "/images/feed/feed-74880d18f1a6.png",
       "source": "Space.com",
@@ -528,7 +622,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 41,
       "url": "https://www.space.com/entertainment/space-movies-shows/spaceballs-the-new-one-mocks-avengers-doomsday-and-infinity-vision-with-latest-trailer-video",
       "image": "/images/feed/feed-254444e31f16.png",
       "source": "Space.com",
@@ -547,7 +641,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 46,
       "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
       "image": "https://www.nasa.gov/wp-content/uploads/2026/12/stsci-01m912a0qa0jkbn3a99gavhwzq.jpg",
       "source": "NASA Breaking News",
@@ -566,7 +660,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 34,
       "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
       "image": "/images/feed/feed-1104c16066ab.jpg",
       "source": "BleepingComputer",
@@ -585,7 +679,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 36,
       "url": "https://electrek.co/2026/12/22/vw-already-upgrading-id-4-replacement-with-more-range-and-faster-charging/",
       "image": "/images/feed/feed-7f7b5f47eacf.jpg",
       "source": "Electrek",
@@ -625,7 +719,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 50,
       "url": "https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026",
       "image": "/images/feed/feed-1b589c36fd5c.png",
       "source": "Space.com",
@@ -644,7 +738,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 53,
       "url": "https://spacenews.com/sparkwing-is-ready-for-geo-first-geostationary-flight-wing-completed-for-swissto12s-hummingsat/",
       "image": "/images/feed/feed-ab3c6a57dc92.png",
       "source": "SpaceNews",
@@ -663,7 +757,7 @@
         "Zero-day"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 38,
       "url": "https://www.zdnet.com/tech/apple-ios-27-3-1-zero-day-patch/",
       "image": "/images/feed/feed-1a67407eba6c.jpg",
       "source": "ZDNet",
@@ -682,48 +776,10 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 44,
       "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
       "image": "/images/feed/feed-f13510dd1d73.jpg",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-2279dad2bf00",
-      "title": "Britain Finally Put Hydrogen’s Customers Ahead of Production Targets",
-      "excerpt": "Britain’s December hydrogen policy has a sentence its 2021 strategy badly needed: electrification will almost always be cheaper than hydrogen where both can do the job. The Department for Energy Secur…",
-      "body": "Britain&#8217;s December hydrogen policy has a sentence its 2021 strategy badly needed: electrification will almost always be cheaper than hydrogen where both can do the job. The Department for Energy Security and Net Zero&#8217;s new framework puts that judgement into its funding approach. Instead of treating the old ambition for ... [continued] The post Britain Finally Put Hydrogen&#8217;s Customers Ahead of Production Targets appeared first on CleanTechnica .",
-      "author": "Michael Barnard",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://cleantechnica.com/2026/12/22/britain-finally-put-hydrogens-customers-ahead-of-production-targets/",
-      "image": "/images/feed/feed-2279dad2bf00.png",
-      "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-428f17a7bdc0",
-      "title": "Rivian R2 becomes a police SUV, with first US department lined up",
-      "excerpt": "The Rivian R2 is getting a badge. HedFleet, a police vehicle upfitter in Irvine, California, has unveiled the R2PD Adventure Patrol, which it calls the “world’s first Rivian R2 police vehicle.” The co…",
-      "body": "The Rivian R2 is getting a badge. HedFleet, a police vehicle upfitter in Irvine, California, has unveiled the R2PD Adventure Patrol, which it calls the “world’s first Rivian R2 police vehicle.” The company says validation is done on its lead build, and it plans to name the first customer, a US police department, in the first quarter of 2027. There’s no price yet. more…",
-      "author": "Fred Lambert",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Rivian"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/",
-      "image": "/images/feed/feed-428f17a7bdc0.jpg",
-      "source": "Electrek",
       "isLive": true
     },
     {
@@ -740,7 +796,7 @@
         "Astronaut"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 44,
       "url": "https://www.space.com/space-exploration/international-space-station/astronauts-move-spacex-crew-dragon-capsule-at-iss-to-make-room-for-boeings-starliner-video",
       "image": "/images/feed/feed-0208c0cfd31b.jpg",
       "source": "Space.com",
@@ -759,29 +815,10 @@
         "Vulnerability"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 50,
       "url": "https://lwn.net/Articles/1115634/",
       "image": "/images/topics/topic-cybersecurity.png",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-3e0c3a808977",
-      "title": "This newly discovered ancient star is a mysterious Christmas present for astronomers",
-      "excerpt": "Astronomers have been given a mystery Christmas present to unwrap, in the form of a newly detected ancient star that could reveal how the first stars were born and how the universe evolved.",
-      "body": "Astronomers have been given a mystery Christmas present to unwrap, in the form of a newly detected ancient star with a unique chemistry. The stellar surprise could reveal how the first stars were born and how the universe evolved. The star. called DESI 1917, appears to have less than one-millionth of the iron contained in the sun . That makes it one of the most \"iron-poor\" stars ever seen. However, DESI 1917 is simultaneously rich in other heavy elements. No known star has ever been so iron-poor and so heavy-element-rich, leading the discovery team to suggest that DESI 1917 may be a direct descendant of the universe's first stars . However, there are many mysteries surrounding DESI 1917 that astronomers will now tackle.",
-      "author": " Robert Lea ",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 32,
-      "url": "https://www.space.com/astronomy/stars/this-newly-discovered-ancient-star-is-a-mysterious-christmas-present-for-astronomers",
-      "image": "/images/feed/feed-3e0c3a808977.png",
-      "source": "Space.com",
       "isLive": true
     },
     {
@@ -797,7 +834,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
       "image": "/images/feed/feed-b125f95f6972.jpg",
       "source": "BleepingComputer",
@@ -817,7 +854,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 33,
       "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
       "image": "/images/feed/feed-f9dc90624b09.jpg",
       "source": "The Hacker News",
@@ -837,7 +874,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 40,
       "url": "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
       "image": "/images/feed/feed-14ac54cd37f8.jpg",
       "source": "The Hacker News",
@@ -856,27 +893,8 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 33,
       "url": "https://news.ycombinator.com/item?id=51004152",
-      "image": "/images/topics/topic-ai-ml.png",
-      "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-142cd786e1c7",
-      "title": "I'm canceling my Anthropic Max subscription",
-      "excerpt": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.",
-      "body": "In light of Anthropic’s recent restrictions on mathematics, research, biology, and security, I’ve decided I can no longer contribute to its revenue.\n\nThis report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Can_K",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Anthropic"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://news.ycombinator.com/item?id=51002983",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
       "isLive": true
@@ -894,7 +912,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 34,
       "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
       "image": "/images/feed/feed-fc237acb4e79.webp",
       "source": "Hacker News",
@@ -913,43 +931,24 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 45,
       "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
       "isLive": true
-    },
-    {
-      "id": "feed-b1d8e2fc810a",
-      "title": "Opening an OpenAI Office in Canada",
-      "excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-      "body": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.\n\nThis report, published by OpenAI Blog, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Openai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to OpenAI Blog using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "OpenAI Blog",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Openai"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "image": "/images/feed/feed-b1d8e2fc810a.png",
-      "source": "OpenAI Blog",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "POLYGON: Jason Statham's The Beekeeper 2 Is Officially Expanding Its Universe Before Release",
-    "POLYGON: Is There an ‘Avengers: Doomsday’ Extended Cut? Here’s What We Actually Know",
-    "DEV.TO: RS256 vs HS256 vs ES256 for your JWTs, timed in Node",
-    "DEV.TO: Renovate: The Bot That Patches My Dependencies Before They Patch Me",
-    "DEV.TO: A frozen 7B model builds its own small models: it worked in 4 of 10 runs",
-    "DEV.TO: One green run proves almost nothing",
-    "DEV.TO: Um parser de CSV em JavaScript que aguenta aspas, vírgulas e quebras de linha (com testes)",
-    "KOTAKU: Judge Lets Sony Off The Hook In PS5 Tariff Refund Lawsuit",
-    "DEV.TO: Ryant Connelly on Learning in Public Without Pretending",
-    "DEV.TO: Drawing One Space in Three Views: Unity Layers and Per-Camera Visibility"
+    "DEV.TO: My PDF shipped with 80 stray backslashes. Python raw strings keep them",
+    "DEV.TO: How monitoring your GPU silently drains laptop battery (and avoiding WinRing0 in C#)",
+    "DEV.TO: Laravel Rust 0.4 to 0.5: Three Breaking Changes, and Two That Stay Quiet",
+    "DEV.TO: How Spring @Transactional Works Behind the Scenes: A Deep Dive into AOP, Proxies, and Transaction Management",
+    "DEV.TO: Safer Updates in Bulk Google Business Profile Management",
+    "DEV.TO: Matt Pocock's Skills on Kiro Crew: 5 Gaps I Had to Fix",
+    "DEV.TO: How LimoLane Phishing Relays LastPass MFA Codes (and How to Hunt It)",
+    "KOTAKU: Everyone’s Favorite Part Of The Zelda Movie Trailer Is Howard From The Big Bang Theory",
+    "POLYGON: Avengers: Doomsday Officially Hits $1B at Box Office, Trailing Behind Another Avengers Movie",
+    "WIRED: There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report"
   ],
   "sectionVideos": {}
 }
