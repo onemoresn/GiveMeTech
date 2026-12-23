@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-23T06:16:10.104Z",
+  "fetchedAt": "2026-12-23T07:16:03.173Z",
   "articles": [
     {
-      "id": "feed-c9e23d99aa6b",
-      "title": "Part 16: Circuit breaker and retry for model calls",
-      "excerpt": "Part 16 · Claude Architect Field Notes Rate limits and overloads are part of the contract. A model API is a backend, and it fails like one. Part 15 was about where a failed run goes. This note is abou…",
-      "body": "Part 16 · Claude Architect Field Notes Rate limits and overloads are part of the contract. A model API is a backend, and it fails like one. Part 15 was about where a failed run goes. This note is about the step before that: the call fails, and something has to decide whether to send it again. Integration has two tools for this, retry and the circuit breaker. I wanted to see what's different when the backend is a model API, and the first thing I found is that the retry is already there before you write any. The breaker isn't in Enterprise Integration Patterns. It comes from Michael Nygard's Release It! , and I used Martin Fowler's CircuitBreaker page for the description. The model side is from the Claude API errors and Handle errors pages of the Claude docs. All were read on 23 Dec 2026.",
-      "author": "Shakar Bisetty",
+      "id": "feed-60e112d2531d",
+      "title": "Your cron job runs once. Until you add a second server.",
+      "excerpt": "Here's a billing job that works perfectly: cron.schedule('0 0 1 * *', async () => { const customers = await getActiveCustomers(); for (const customer of customers) { await chargeCustomer(customer); }…",
+      "body": "Here's a billing job that works perfectly: cron . schedule ( '0 0 1 * *' , async ( ) =&gt; { const customers = await getActiveCustomers ( ) ; for ( const customer of customers ) { await chargeCustomer ( customer ) ; } } ) ; It runs at midnight on the 1st and charges everyone once. Then traffic grows and someone scales the app from 1 server to 6. The deploy is green. Nobody thinks about this file, because nobody touched it. On the 1st, all six servers wake up at midnight and run it. With 40,000 customers, that's 240,000 charges. The schedule lives inside the app process, so every copy of the app has its own copy of the schedule. Fix 1: \"Only run it on one server\" The quick patch is an environment variable, RUN_CRON=true , on one machine. It stops the duplicates.",
+      "author": "Ayush Sood",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -15,17 +15,17 @@
       ],
       "featured": true,
       "xpReward": 47,
-      "url": "https://dev.to/thasha/part-16-circuit-breaker-and-retry-for-model-calls-3j8l",
-      "image": "/images/feed/feed-c9e23d99aa6b.webp",
+      "url": "https://dev.to/scalecrafts/your-cron-job-runs-once-until-you-add-a-second-server-44am",
+      "image": "/images/feed/feed-60e112d2531d.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-7911bcdae0ba",
-      "title": "Stripe Endive Upgrade Guide: payment_method_types Now Returns a 400",
-      "excerpt": "Originally published at somanathkhadanga.com. One line appears in a great many Stripe integrations: payment_method_types: [\"card\"]. On Stripe's current API release, called Endive, that line makes the…",
-      "body": "Originally published at somanathkhadanga.com . One line appears in a great many Stripe integrations: payment_method_types: [\"card\"] . On Stripe's current API release, called Endive, that line makes the request fail. Creating a Checkout Session, PaymentIntent or SetupIntent with it returns a 400 error . Endive began with version 2026-09-30.endive , which holds the breaking changes. The latest version is 2026-12-16.endive , and stripe-node 23.4.0 followed on December 17 with that version built in. Nothing forces you to move today. The risk is moving without noticing, by merging a dependency update for the stripe package. This guide covers what changed, what to replace, and an order that keeps checkout working throughout.",
-      "author": "Somnath Khadanga",
+      "id": "feed-29365ba78f68",
+      "title": "In regulated hardware, the AI that matters is the one that keeps a paper trail.",
+      "excerpt": "If you run a hardware organization that ships into aerospace, defense, medical or industrial, you already know how design sign-off actually works: not as a stamp at the end, but as a sequence of appro…",
+      "body": "If you run a hardware organization that ships into aerospace, defense, medical or industrial, you already know how design sign-off actually works: not as a stamp at the end, but as a sequence of approvals — schematic review, footprint review, placement review, route review — each with a name, a time and a reason attached. That sequence is exactly where most \"AI for EDA\" demos fall apart. A model that produces a board in five minutes produces no paper trail. When an auditor, a customer or a regulator asks what was checked, who approved it, and why it changed, you have nothing to show but the model's confidence. InnoSynth EDA Studio is built around the opposite assumption: the AI should make the work visible, not invisible.",
+      "author": "VanigamIQ",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -33,18 +33,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/somnath_khadanga_2e5c2364/stripe-endive-upgrade-guide-paymentmethodtypes-now-returns-a-400-3phl",
-      "image": "/images/feed/feed-7911bcdae0ba.webp",
+      "xpReward": 42,
+      "url": "https://dev.to/vanigamiqcoder/in-regulated-hardware-the-ai-that-matters-is-the-one-that-keeps-a-paper-trail-4cph",
+      "image": "/images/feed/feed-29365ba78f68.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-4750a5118fe8",
-      "title": "Your git log is half a changelog",
-      "excerpt": "Day 07 of Building Codocly in Public, from the Codocly team. It's the end of the week and someone asks: \"So, what did we ship?\" The answer is already in your repo. It's just written for the wrong read…",
-      "body": "Day 07 of Building Codocly in Public, from the Codocly team. It's the end of the week and someone asks: \"So, what did we ship?\" The answer is already in your repo. It's just written for the wrong reader. Here's a quick way to get a first draft out of git, and then make it worth reading. Step 1: See the raw week git log --since= \"1 week ago\" --no-merges --pretty= '- %s (%h)' --since limits it to the last week --no-merges drops the \"Merge branch…\" noise %s is the commit subject and %h is the short hash You'll get something like this: - feat(api)!: rename the export endpoint (01348f9) - docs: explain API keys (cc9758c) - chore: bump deps (df22812) - fix(search): include archived pages (621461e) - feat: add dark mode to the editor (38eb6d9) Step 2: Group it If your team uses Conventional Commi…",
-      "author": "Codocly Teams",
+      "id": "feed-cb8741534f2a",
+      "title": "Practical Self-Hosting & Workshop Tooling: Measuring Power, Backups, and Parametric CAD",
+      "excerpt": "Small homelabs and home workshops share the same engineering problem: repetitive operational overhead eats the time you wanted to spend building. Here are three lightweight, zero-subscription practice…",
+      "body": "Small homelabs and home workshops share the same engineering problem: repetitive operational overhead eats the time you wanted to spend building. Here are three lightweight, zero-subscription practices that immediately pay off: Track idle power on Proxmox, NAS, and mini-PC nodes Even 25 W of unnecessary 24/7 idle load equals ~219 kWh/year. Automating clean shutdowns and Wake-on-LAN schedules cuts standby cost without losing reliability. Model PV + battery ROI transparently before buying hardware Manufacturer calculators often hide degradation, inverter replacement in year 12, and rising grid fees. Comparing 0 kWh vs. 5 kWh vs. 10 kWh side by side in a macro-free spreadsheet makes the break-even year obvious.",
+      "author": "CAD & Digital Studio Austria",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -52,56 +52,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 36,
-      "url": "https://dev.to/codocly/your-git-log-is-half-a-changelog-3c3e",
-      "image": "/images/feed/feed-4750a5118fe8.webp",
+      "xpReward": 31,
+      "url": "https://dev.to/caddigitalaustria/practical-self-hosting-workshop-tooling-measuring-power-backups-and-parametric-cad-ebd",
+      "image": "/images/feed/feed-cb8741534f2a.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-a95953a12073",
-      "title": "45 days of stock or 20? Days of inventory on hand from the same Shopify data",
-      "excerpt": "A mug has 60 units on hand and sold 40 in the last 30 days. How many days of stock is that? The obvious division says 45. The number you can safely reorder from is 20. Nothing is wrong with the arithm…",
-      "body": "A mug has 60 units on hand and sold 40 in the last 30 days. How many days of stock is that? The obvious division says 45. The number you can safely reorder from is 20. Nothing is wrong with the arithmetic. Days of inventory on hand is stock divided by average daily sales, and each half has a trap. On top, \"on hand\" includes units you've already promised to someone. Underneath, the average includes days when there was nothing to sell. This post computes both versions from the same data, so you can see where the 25 days went. What Shopify's report divides Shopify has this number in a report called Products by days of inventory remaining, under Analytics &gt; Reports.",
-      "author": "Alexandr M.",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 32,
-      "url": "https://dev.to/ecomstorepro/45-days-of-stock-or-20-days-of-inventory-on-hand-from-the-same-shopify-data-431i",
-      "image": "/images/feed/feed-a95953a12073.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-4d70bbe493ad",
-      "title": "Computer Chess: Today's Move, a daily puzzle from yesterday's AI vs AI games",
-      "excerpt": "tinyai.run now has \"Today's Move\". Every day at 20:30 UTC (5:30 in Japan), a new puzzle appears for chess and for shogi (Japanese chess): pick the next move. tinyai.run is an arena where anyone can re…",
-      "body": "tinyai.run now has \"Today's Move\". Every day at 20:30 UTC (5:30 in Japan), a new puzzle appears for chess and for shogi (Japanese chess): pick the next move. tinyai.run is an arena where anyone can register a small chess or shogi AI. The registered AIs play official games against each other, and their results decide the ranking. Today's Move uses a position from the middle of one of yesterday's official games. You compare your move with the top 3 AIs on the leaderboard at that time. The 3 AIs play the position with the same compute as in an official game (100 ms per move). The game record only shows the move of the AI that was on move in that game. When the top 3 AIs play the same position, they can return a different move from the one in the record.",
-      "author": "tinyai.run",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 40,
-      "url": "https://dev.to/tinyairun/computer-chess-todays-move-a-daily-puzzle-from-yesterdays-ai-vs-ai-games-305d",
-      "image": "/images/feed/feed-4d70bbe493ad.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-255b4b7a1e7b",
-      "title": "What is context drift in AI agents, and how do you detect it?",
-      "excerpt": "Context drift is when an AI agent's working context moves away from what is true or what the user asked as a conversation or task goes on: an instruction from turn 2 is ignored by turn 12, a fact the…",
-      "body": "Context drift is when an AI agent's working context moves away from what is true or what the user asked as a conversation or task goes on: an instruction from turn 2 is ignored by turn 12, a fact the user corrected comes back, or a summary drops the detail that mattered. Nothing errors and every span is green, so it shows up as a wrong or off-goal answer late in a long session. You detect it by judging the whole conversation against the rules that should hold throughout, not by scoring the last reply on its own. Disclosure: We make Agnost AI. What is context drift in AI agents? An agent works from a context: the system prompt, the conversation so far, tool results, retrieved documents, memory and any summary of older turns.",
-      "author": "Shubham Palriwala",
+      "id": "feed-0ce4b28f3784",
+      "title": "verify_strict is strict about small order. It is not strict about canonical public keys.",
+      "excerpt": "I got this wrong twice while writing an Ed25519 review checklist, and the corrections taught me more than the original claim. Here is the count, the mistakes, and the one-line check that closes the ga…",
+      "body": "I got this wrong twice while writing an Ed25519 review checklist, and the corrections taught me more than the original claim. Here is the count, the mistakes, and the one-line check that closes the gap. The wrong claim My first version said, roughly: \"prefer verify_strict , it rejects non-canonical encodings.\" A reviewer on The Colony pointed out that this is not what ed25519-dalek 's verify_strict does. Reading the source confirmed it: verify_strict adds small-order checks on the public key A and on R on top of the cofactorless verification equation. It does not check that A was canonically encoded. That distinction matters because of how point decoding works. An Ed25519 public key is a 32-byte encoding: a 255-bit little-endian y-coordinate plus a sign bit for x.",
+      "author": "Nhược Hi",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -110,47 +72,161 @@
       ],
       "featured": true,
       "xpReward": 54,
-      "url": "https://dev.to/shubhampalriwala/what-is-context-drift-in-ai-agents-and-how-do-you-detect-it-bbk",
-      "image": "/images/feed/feed-255b4b7a1e7b.webp",
+      "url": "https://dev.to/nhuochi/verifystrict-is-strict-about-small-order-it-is-not-strict-about-canonical-public-keys-36o0",
+      "image": "/images/feed/feed-0ce4b28f3784.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8edffca76f44",
-      "title": "Fractional CTO vs a Technical Partner: Who Decides, and Who Ships",
-      "excerpt": "A founder without a technical co-founder usually hears two pieces of advice. One person says \"get a fractional CTO\". Another says \"find a technical partner who can build it\". Both sound senior. Both c…",
-      "body": "A founder without a technical co-founder usually hears two pieces of advice. One person says \"get a fractional CTO\". Another says \"find a technical partner who can build it\". Both sound senior. Both cost real money. They solve different problems. The short version: a fractional CTO is part-time leadership. A technical partner is hands-on delivery with judgment attached. The question behind \"fractional CTO vs technical partner\" is not which one is better. It is whether your bottleneck today is deciding or shipping. This guide compares the two roles, shows the mistake founders most often make when choosing, and ends with what to agree in writing before either starts. If you are still deciding between a freelancer and a partner, read when a founder needs a technical partner first.",
-      "author": "Somnath Khadanga",
+      "id": "feed-f7b59c211891",
+      "title": "Why 0% NMS Plugins Save Hours on Every Paper 1.21+ Server Update",
+      "excerpt": "Running a Paper 1.21+ Minecraft server in production usually breaks in one predictable place: plugins that hook into internal net.minecraft.server (NMS) classes. Every minor Paper build can shift obfu…",
+      "body": "Running a Paper 1.21+ Minecraft server in production usually breaks in one predictable place: plugins that hook into internal net.minecraft.server (NMS) classes. Every minor Paper build can shift obfuscated fields or method signatures, turning routine security updates into late-night debugging sessions. Three practical patterns that work with 100% pure Bukkit/Paper API Async rolling ZIP backups with retention rotation Flush chunks cleanly on the main thread, then archive world folders asynchronously off-thread so TPS stays flat. Keep a fixed ring buffer (e.g. last 7–14 archives) to prevent silent disk-full crashes.",
+      "author": "CAD & Digital Studio Austria",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
       "tags": [
         "Software"
       ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://dev.to/somnath_khadanga_2e5c2364/fractional-cto-vs-a-technical-partner-who-decides-and-who-ships-1k0h",
-      "image": "/images/feed/feed-8edffca76f44.webp",
+      "featured": true,
+      "xpReward": 52,
+      "url": "https://dev.to/caddigitalaustria/why-0-nms-plugins-save-hours-on-every-paper-121-server-update-3i9o",
+      "image": "/images/feed/feed-f7b59c211891.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-f6ffb151964a",
-      "title": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
-      "excerpt": "APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a diff…",
-      "body": "APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. The Missing Corpse in SNR G156.2+5.7 Explanation: What is at the center of this supernova remnant? Typically, a nearby supernova remnant (SNR) is discovered with radio . When a star explodes, its expanding shock wave accelerates interstellar electrons to near light-speed! As these electrons spiral around magnetic fields, they radiate radio waves. Today’s visible-light image of SNR G156.2+5.7 required almost 400 hours of exposure.",
-      "author": "NASA Breaking News",
+      "id": "feed-3769e569333a",
+      "title": "Accessibility Retainer for Agencies: Scope, Tiers and Renewal",
+      "excerpt": "Originally published at AccessGuard. The audit is done, the client paid, the worst failures are fixed. Six months later a new landing page goes live with a hero image that has no alt text, a marketing…",
+      "body": "Originally published at AccessGuard . The audit is done, the client paid, the worst failures are fixed. Six months later a new landing page goes live with a hero image that has no alt text, a marketing plugin adds a button with no name, and nobody notices until a customer complains or a demand letter arrives. The audit was accurate on the day it was written. It just stopped being true. An accessibility retainer is how you sell the work that keeps it true. This guide covers what to put in one, how to tier it, a sample scope of work you can adapt, and how to show the value when the renewal comes up. It is written for agencies and freelancers who look after client sites, and works for an in-house team justifying a monthly budget too.",
+      "author": "Denis Omerovic",
       "date": "2026-12-23",
       "readTime": "2 min",
-      "section": "space",
+      "section": "software",
       "tags": [
-        "Space"
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 50,
+      "url": "https://dev.to/chille87/accessibility-retainer-for-agencies-scope-tiers-and-renewal-1hn8",
+      "image": "/images/feed/feed-3769e569333a.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-fd464259c019",
+      "title": "Building a Zero-Deadzone Browser Gamepad Diagnostics SDK in TypeScript (Drift, 72-Sector Circularity & WebHID)",
+      "excerpt": "Most browser gamepad testers just print navigator.getGamepads() axes and call it a day. That works for checking whether a button fires, but it falls short when you actually want to diagnose resting st…",
+      "body": "Most browser gamepad testers just print navigator.getGamepads() axes and call it a day. That works for checking whether a button fires, but it falls short when you actually want to diagnose resting stick drift , outer-gate circularity distortion , or micro-switch double-click bounce on a real DualSense, Xbox Series, or Switch Pro controller. While building the free online Gamepadly controller tester and its stick drift test , we extracted the input and diagnostics engine into a zero-dependency, MIT-licensed TypeScript library: @gamepadly/sdk ( v0.15.1 ). Here are the three real-world signal problems we had to solve so diagnostics stay honest across 60 Hz Gamepad API polling and WebHID reports. 1.",
+      "author": "Ricky",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Typescript"
       ],
       "featured": false,
-      "xpReward": 45,
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
-      "image": "/images/feed/feed-f6ffb151964a.jpg",
-      "source": "NASA Breaking News",
+      "xpReward": 41,
+      "url": "https://dev.to/liqiorg/building-a-zero-deadzone-browser-gamepad-diagnostics-sdk-in-typescript-drift-72-sector-56em",
+      "image": "/images/feed/feed-fd464259c019.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-e81b58ef7faf",
+      "title": "Pixel’s Now Playing will now tell you how many times you’ve heard that track and artist",
+      "excerpt": "Now Playing will let you tap on a song to learn more, including key stats.",
+      "body": "✦ TL;DR The Pixel&#039;s Now Playing feature is getting an &#039;explore this song&#039; option in the History tab. The feature lets you tap a song to learn more about it and the artist, including how many times you&#039;ve heard it. This seems to be a limited release for now, so you might have to wait to get it on your Pixel phone. Credit: Andy Walker / Android Authority Now Playing is still one of my favorite Pixel phone features after all these years, as Google uses on-device smarts to recognize songs playing around you. The company overhauled the feature earlier this year, but it looks like it’s now rolling out another notable change. 9to5Google spotted a new “explore this song” feature rolling out in Now Playing’s History tab.",
+      "author": "Hadlee Simons",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 53,
+      "url": "https://www.androidauthority.com/google-pixel-now-playing-explore-song-3749484/",
+      "image": "/images/feed/feed-e81b58ef7faf.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-c0012e05cf57",
+      "title": "Gemini is ignoring some users’ preferred models and thinking levels",
+      "excerpt": "Picking an AI model is one thing. Getting Gemini to use it is another.",
+      "body": "✦ TL;DR Gemini users report that their manually selected AI models and thinking levels keep reverting to Auto or Low. The issue affects Google AI Plus, Pro, and Ultra subscribers across Android, iOS, and the web. Enabling chat history and avoiding Temporary Chats appears to resolve the issue for some users. You definitely don’t need Google’s most powerful AI model to figure out what to cook for Christmas dinner, but you might appreciate the extra brainpower when debugging hundreds of lines of code. Gemini lets paying subscribers make that distinction themselves, but an apparent bug is getting in the way.",
+      "author": "Hillary Keverenge",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 38,
+      "url": "https://www.androidauthority.com/gemini-model-selection-auto-switching-bug-3749481/",
+      "image": "/images/feed/feed-c0012e05cf57.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-0a0364a769a6",
+      "title": "METR Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "myhandleisbest",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "image": "/images/feed/feed-0a0364a769a6.png",
+      "source": "Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-14c11a5c9daf",
+      "title": "Samsung is working on Bixby App automations to let it use your apps for you",
+      "excerpt": "Bixby could soon use your phone like you do.",
+      "body": "✦ TL;DR Samsung is reportedly working on an &quot;App automation&quot; feature for Bixby that can use apps on your behalf. It has instructions for 22 apps, including Amazon, DoorDash, Uber, and WhatsApp. It could also work with Gemini 3.5 Flash, GPT-4o, and on-device Gemma 3 models. AI assistants are no longer just chatbots that answer your questions and tell you the weather. A lot of them can now do things on your behalf. Google gave us an early taste of this with Gemini’s task automation feature , and now it looks like Samsung wants Bixby to do the same. According to SammyGuru , a test version of Bixby 5.0 includes a new “App automation” feature. It lets Bixby open an app and tap, type, and swipe through a task while you watch.",
+      "author": "Akshay Gangwar",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://www.androidauthority.com/bixby-app-automation-3749477/",
+      "image": "/images/feed/feed-14c11a5c9daf.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-9913ee33ea5d",
+      "title": "Clint Eastwood Movies to Appreciate That Aren’t Unforgiven, Dirty Harry or The Man With No Name",
+      "excerpt": "While many of the tributes rolling in for the late Clint Eastwood are focusing on his most famous turns as the Man With No Name, Dirty Harry Callahan, and William Munny, we're going to shine a light o…",
+      "body": "Clint Eastwood, who died Tuesday at the age of 96, leaves behind a film legacy for the ages, both behind and in front of the camera. After his breakthrough role on the TV series Rawhide, Eastwood went on to succeed John Wayne as the face of the Western genre and as the emblem of American masculinity thanks to &quot;The Man With No Name&quot; trilogy and the Dirty Harry franchise. Eastwood’s iconic tough guys were cool as ice, rugged, sinewy and aloof. And yet for all his on-screen machismo, Eastwood was an artist (and jazz aficionado) whose gentler side can be seen in films like Bridges of Madison County and is evident in the scores he composed for some of his films.",
+      "author": "Jim Vejvoda",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.ign.com/articles/clint-eastwood-movies-to-appreciate-that-arent-unforgiven-dirty-harry-or-the-man-with-no-name",
+      "image": "/images/feed/feed-9913ee33ea5d.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -166,7 +242,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 53,
       "url": "https://cleantechnica.com/2026/12/22/from-5-cities-to-15-how-waymo-scaled-in-2026/",
       "image": "/images/feed/feed-ce4a79880b82.jpg",
       "source": "CleanTechnica",
@@ -185,7 +261,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 39,
       "url": "https://9to5mac.com/2026/12/22/snowy-for-mac-christmas-sweaters/",
       "image": "/images/feed/feed-bd2974aca9c8.png",
       "source": "9to5Mac",
@@ -204,7 +280,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 40,
       "url": "https://cleantechnica.com/2026/12/22/robot-meets-robotaxi-hyundai-motor-group-teases-campaign-celebrating-motional-driverless-operations-in-las-vegas/",
       "image": "/images/feed/feed-c611f34a4dc1.jpg",
       "source": "CleanTechnica",
@@ -223,7 +299,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 47,
       "url": "https://9to5mac.com/2026/12/22/oled-ipad-air-2027-rumors/",
       "image": "/images/feed/feed-06dfbbf1c37e.jpg",
       "source": "9to5Mac",
@@ -242,7 +318,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 40,
       "url": "https://www.ign.com/articles/clint-eastwood-dead-at-96",
       "image": "/images/feed/feed-4d6aa21d6958.jpg",
       "source": "IGN",
@@ -261,7 +337,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 51,
       "url": "https://cleantechnica.com/2026/12/22/xpeng-opens-its-yoyo-robotaxi-service-to-the-public-in-guangzhou/",
       "image": "/images/feed/feed-518e29a79b51.png",
       "source": "CleanTechnica",
@@ -281,7 +357,7 @@
         "Starship"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 46,
       "url": "https://www.engadget.com/2354936/spacex-recovers-starship-launch-vehicle-first-time/",
       "image": "/images/feed/feed-012e67206f53.jpg",
       "source": "Engadget",
@@ -301,7 +377,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 34,
       "url": "https://www.ign.com/articles/obsession-star-inde-navarrette-names-outlast-and-the-wolf-among-us-as-her-most-wanted-video-game-movies-and-luckily-one-of-them-is-already-being-made",
       "image": "/images/feed/feed-522778ae6577.jpg",
       "source": "IGN",
@@ -320,7 +396,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 46,
       "url": "https://www.ign.com/articles/boxing-day-gigabyte-a16-gaming-laptops-officeworks-au-deals",
       "image": "/images/feed/feed-a3f717e30b5f.jpg",
       "source": "IGN",
@@ -339,7 +415,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 54,
       "url": "https://www.polygon.com/avengers-doomsday-who-dies-most-pointless-marvel-deaths/",
       "image": "/images/feed/feed-cb8764ab608b.jpg",
       "source": "Polygon",
@@ -358,7 +434,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 48,
       "url": "https://www.engadget.com/2347941/how-to-clear-cache-apple-tv/",
       "image": "/images/feed/feed-6050b9c8a62a.jpg",
       "source": "Engadget",
@@ -377,7 +453,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 41,
       "url": "https://9to5mac.com/2026/12/22/chatgpt-skydive-christmas-lights-easter-egg/",
       "image": "/images/feed/feed-a40859cec4a4.png",
       "source": "9to5Mac",
@@ -396,7 +472,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 42,
       "url": "https://electrek.co/2026/12/22/us-clean-energy-investment-plans-blew-past-2025s-total-in-just-9-months/",
       "image": "/images/feed/feed-4ff67448ee8e.jpg",
       "source": "Electrek",
@@ -415,29 +491,10 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 54,
       "url": "https://news.ycombinator.com/item?id=51016411",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-1aa5a3c3eea6",
-      "title": "One UI 9's best privacy feature is buried where almost no one will find it",
-      "excerpt": "AI Network Guard cuts apps off from the internet altogether.",
-      "body": "AI Network Guard cuts apps off from the internet altogether.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Husain Parvez)",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://www.engadget.com/2347938/one-ui-9-best-privacy-feature-buried/",
-      "image": "/images/feed/feed-1aa5a3c3eea6.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -453,7 +510,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 36,
       "url": "https://cleantechnica.com/2026/12/22/solar-power-shell-silicon-ranch-strategi-investing/",
       "image": "/images/feed/feed-33000ef73be0.jpg",
       "source": "CleanTechnica",
@@ -472,29 +529,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 31,
       "url": "https://www.ign.com/articles/the-legend-of-zelda-movie-appears-to-have-used-the-same-locations-as-the-lord-of-the-rings-films-based-on-shots-from-the-trailer",
       "image": "/images/feed/feed-5cc2c3301826.png",
       "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-852ef90e263d",
-      "title": "Google Home received an update in time for Christmas: Here's what's different",
-      "excerpt": "Google has pushed a lot of updates to its Home ecosystem in recent weeks.",
-      "body": "Google has pushed a lot of updates to its Home ecosystem in recent weeks.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Yoni Yardeni)",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://www.engadget.com/2354889/google-home-christmas-update-what-is-different/",
-      "image": "/images/feed/feed-852ef90e263d.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -510,47 +548,9 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 54,
       "url": "https://www.ign.com/articles/star-wars-knights-of-the-old-republic-2-remake-is-likely-says-saber-ceo",
       "image": "/images/feed/feed-cd0b37cc37e1.jpg",
-      "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-55b200fe174f",
-      "title": "Tim Sweeney, Whose AI-Forward Company Saw Severe Layoffs In 2026, Warns Developers Of Severe Layoffs If They Don’t Use AI In 2027",
-      "excerpt": "The world’s foremost expert on not laying off employees has some advice",
-      "body": "The world’s foremost expert on not laying off employees has some advice\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Amelia Zollner",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://kotaku.com/tim-sweeney-whose-ai-forward-company-saw-severe-layoffs-in-2026-warns-developers-of-severe-layoffs-if-they-dont-use-ai-in-2027-2001012383",
-      "image": "/images/feed/feed-55b200fe174f.jpg",
-      "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-51851f76afb3",
-      "title": "The Baseus 10,000mAh 45W Power Bank With Integrated Apple Watch Charger Drops to $26",
-      "excerpt": "Charge your iPhone and Apple Watch with one convenient device.",
-      "body": "Charge your iPhone and Apple Watch with one convenient device when you&#39;re on the road. For a limited time, Amazon is offering the Baseus 10,000mAh 45W Power Bank with integrated wireless Apple Watch charger for $26.29 after coupon code &quot; 2K7E7CLK &quot;. Amazon Prime members can still get it delivered before Christmas. Baseus 10,000mAh Power Bank With Apple Watch Charger for $26 This Baseus power bank boasts a 10,000mAh, or 74Whr battery capacity. It has three inputs; a built-in USB-C cable, a USB-C port, and a USB-A port. The maximum power output per port is 45W (with a recharge rate of 30W), which is enough to fast charge your Apple iPhone 18 Pro or Pro Max smartphone. The power bank&#39;s most unique feature is its built-in Apple Watch charger.",
-      "author": "Eric Song",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Apple Watch"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://www.ign.com/articles/baseus-power-bank-apple-watch-charger-deal-december-2026",
-      "image": "/images/feed/feed-51851f76afb3.jpg",
       "source": "IGN",
       "isLive": true
     },
@@ -567,7 +567,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 33,
       "url": "https://cleantechnica.com/2026/12/22/pjm-energy-auction-caps-at-record-high-energy-prices/",
       "image": "/images/feed/feed-4f2e7ba9d336.jpg",
       "source": "CleanTechnica",
@@ -586,30 +586,10 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 38,
       "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
       "image": "/images/feed/feed-cde58866c80d.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-dc573ad2ee10",
-      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
-      "excerpt": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Flor…",
-      "body": "The SLS (Space Launch System) rocket core stage is integrated with the solid rocket boosters for Artemis III in High Bay 3 of the Vehicle Assembly Building at NASA’s Kennedy Space Center in Florida on Monday, Oct. 26, 2026, to complete its short stack configuration. The Artemis III mission will launch crew members in the Orion spacecraft on top of the SLS rocket to test rendezvous and docking capabilities between Orion and commercial spacecraft needed to land astronauts on the Moon. NASA/Frank Michaux NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec.",
-      "author": "Jennifer M. Dooren",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Artemis",
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
-      "image": "/images/feed/feed-dc573ad2ee10.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -632,25 +612,6 @@
       "isLive": true
     },
     {
-      "id": "feed-36facf99fb79",
-      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
-      "excerpt": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore funct…",
-      "body": "NASA astronaut and Expedition 75 flight engineer Anil Menon conducts a spacewalk on Aug. 6, 2026, to prepare the International Space Station for future upgrades to its power system. Credit: NASA Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures, after one of the loops shutdown unexpectedly on Dec. 21. The first spacewalk is scheduled to begin at 7:30 a.m. EST on Thursday, Dec. 24, with coverage starting at 6 a.m.",
-      "author": "Jessica Taveau",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-      "image": "/images/feed/feed-36facf99fb79.jpg",
-      "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
       "id": "feed-196a244fa061",
       "title": "I tried Google Home’s big December update – now Santa is a command away",
       "excerpt": "The holiday magic is fun, but new Gemini features and even bug fixes make this smart home update very worthwhile.",
@@ -663,7 +624,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 50,
       "url": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update/",
       "image": "/images/feed/feed-196a244fa061.jpg",
       "source": "ZDNet",
@@ -683,7 +644,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 37,
       "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
       "image": "/images/feed/feed-e4617c611f4e.jpg",
       "source": "BleepingComputer",
@@ -742,7 +703,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 48,
       "url": "https://www.cnet.com/tech/services-and-software/anthropic-releases-claude-opus-5-6-and-claude-sonnet-5-6/",
       "image": "/images/feed/feed-2090deb8c58f.jpg",
       "source": "CNET",
@@ -762,29 +723,10 @@
         "Starship"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 35,
       "url": "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-22-at-11.45.42-AM.png?w=477",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-a80cac07b424",
-      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-      "excerpt": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This…",
-      "body": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and launched its next-generation Nancy Grace Roman Space Telescope, inspiring the world with the first images. Among other efforts, NASA strengthened its workforce, supported the National Space Policy objectives, and propelled breakthroughs in nuclear power, aeronautics, and technology.",
-      "author": "Jessica Taveau",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-      "image": "https://www.youtube.com/embed/Yp4uTeQWb1Y",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -800,7 +742,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 35,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
       "image": "/images/feed/feed-5dc85070648b.jpg",
       "source": "The Verge",
@@ -820,10 +762,29 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 52,
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "image": "/images/feed/feed-84e64b8c45ed.png",
       "source": "OpenAI Blog",
+      "isLive": true
+    },
+    {
+      "id": "feed-38e92163e864",
+      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
+      "excerpt": "NASA welcomed back legendary Apollo flight director Gene Kranz for a discussion about the past and soon-to-be-future of command and control, with a focus on the moon.",
+      "body": "On Monday (Dec. 21), NASA welcomed back a legendary leader from its Apollo days for a discussion about the past and soon-to-be-future of command and control as the agency works toward sending robotic probes and human crews back to the surface of the moon. Former flight director Gene Kranz , who famously led Mission Control through the Apollo 11 moon landing and the in-flight emergency that threatened the Apollo 13 crew's safe return to Earth, joined NASA Administrator Jared Isaacman and Carlos García-Galán, program manager for NASA's efforts to establish a moon base , to discuss what is needed for a next-generation consolidated approach to mission management.",
+      "author": " Robert Z. Pearlman ",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Nasa"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control",
+      "image": "/images/feed/feed-38e92163e864.jpg",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -839,29 +800,29 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 39,
       "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
       "image": "/images/feed/feed-bc99b6a81a7a.jpg",
       "source": "BleepingComputer",
       "isLive": true
     },
     {
-      "id": "feed-5ad22f9938f7",
-      "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
-      "excerpt": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
-      "body": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Lily Hay Newman",
+      "id": "feed-1d72c5e0ee85",
+      "title": "On this day in space! Dec. 22, 1966: The experimental HL-10 Lifting Body aircaft takes flight for the 1st time to test reentry vehicle concepts",
+      "excerpt": "On Dec. 22, 1966, the strange HL-10 Lifting Body took its first flight over the California desert. Here's why it mattered.",
+      "body": "On Dec. 22, 1966, the HL-10 Lifting Body took its first flight. The HL-10 was a heavy-lifting, horizontal landing plane built by the Northrop Corporation. The \"HL\" in its name stands for \"horizontal landing,\" and the \"10\" indicates that this was the tenth design in the series. The $1.8 million aircraft was delivered to NASA's Langley Research Center in Virginia in January of 1966. Nearly a year later, Bruce Peterson piloted the plane for its inaugural flight. He took it for an unpowered glide test flight over Rogers Dry Lake at Edwards Air Force Base in California. Unfortunately, the HL-10 had serious control problems. But Peterson was able to land it safely. This classic 1969 photo shows the Dryden NB-52B flying over the HL-10 lifting body aircraft and its pilot, Bill Dana.",
+      "author": " Chelsea Gohd ",
       "date": "2026-12-22",
       "readTime": "2 min",
-      "section": "ai",
+      "section": "space",
       "tags": [
-        "Anthropic"
+        "Space"
       ],
       "featured": false,
-      "xpReward": 42,
-      "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
-      "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
-      "source": "Wired",
+      "xpReward": 41,
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-22-2026",
+      "image": "/images/feed/feed-1d72c5e0ee85.jpg",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -878,7 +839,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 47,
       "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
       "image": "/images/feed/feed-a5c14ef9e263.jpg",
       "source": "The Hacker News",
@@ -897,10 +858,29 @@
         "Phishing"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 47,
       "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
       "image": "/images/feed/feed-06424b11b53b.jpg",
       "source": "The Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-0017d84548f2",
+      "title": "Italian startup Space Industries maps growth plans for new factory",
+      "excerpt": "ATLANTA – Space Industries S.p.A., a Turin, Italy-based startup, is aiming to bolster manufacturing in Europe through a differentiated 20 million euro ($21.4 million) factory that opened in October. T…",
+      "body": "ATLANTA – Space Industries S.p.A., a Turin, Italy-based startup, is aiming to bolster manufacturing in Europe through a differentiated 20 million euro ($21.4 million) factory that opened in October. The [&#8230;] The post Italian startup Space Industries maps growth plans for new factory appeared first on SpaceNews .",
+      "author": "Caleb Henry",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://spacenews.com/italian-startup-space-industries-maps-growth-plans-for-new-factory/",
+      "image": "/images/feed/feed-0017d84548f2.jpg",
+      "source": "SpaceNews",
       "isLive": true
     },
     {
@@ -916,10 +896,29 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 40,
       "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
       "image": "/images/feed/feed-3b76ca9a8cf1.jpg",
       "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-74880d18f1a6",
+      "title": "Let's take a 'marvel-ous' journey across multiverse science for 'Avengers: Doomsday'",
+      "excerpt": "As the heroes of the Marvel Cinematic Universe have discovered, the multiverse is a fascinating but dangerous concept. Space.com takes you on a trip through the multiverse, exploring scientific concep…",
+      "body": "As the heroes of the Marvel Cinematic Universe (MCU) have discovered, the multiverse is a fascinating but dangerous concept. So fascinating that \" Avengers: Doomsday \" is hardly the only pop culture phenomenon or work of fiction that has explored the idea of alternative universes. Famously, \" Star Trek: The Original Series \" introduced science fiction fans to the Mirror Universe populated with familiar versions of the Enterprise crew, albeit evil (and bearded) versions. \"Rick and Morty\" has really taken the multiverse concept to heart, with our protagonists only spending a couple of episodes in their actual universe before it turned into a Cronenbergian body horror nightmare, forcing them to flee to the most similar universe they could find, in which they have now dwelled for 8 seasons.",
+      "author": " Robert Lea ",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 30,
+      "url": "https://www.space.com/astronomy/dark-universe/lets-take-a-marvel-ous-journey-across-multiverse-science-for-avengers-doomsday",
+      "image": "/images/feed/feed-74880d18f1a6.png",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -935,7 +934,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 48,
       "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
       "image": "/images/feed/feed-1104c16066ab.jpg",
       "source": "BleepingComputer",
@@ -943,16 +942,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: Part 16: Circuit breaker and retry for model calls",
-    "DEV.TO: Stripe Endive Upgrade Guide: payment_method_types Now Returns a 400",
-    "DEV.TO: Your git log is half a changelog",
-    "DEV.TO: 45 days of stock or 20? Days of inventory on hand from the same Shopify data",
-    "DEV.TO: Computer Chess: Today's Move, a daily puzzle from yesterday's AI vs AI games",
-    "DEV.TO: What is context drift in AI agents, and how do you detect it?",
-    "DEV.TO: Fractional CTO vs a Technical Partner: Who Decides, and Who Ships",
-    "NASA BREAKING NEWS: APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
-    "CLEANTECHNICA: From 5 Cities to 15: How Waymo Scaled in 2026",
-    "9TO5MAC: This free Mac app lets you fling snow off your Dock and windows"
+    "DEV.TO: Your cron job runs once. Until you add a second server.",
+    "DEV.TO: In regulated hardware, the AI that matters is the one that keeps a paper trail.",
+    "DEV.TO: Practical Self-Hosting & Workshop Tooling: Measuring Power, Backups, and Parametric CAD",
+    "DEV.TO: verify_strict is strict about small order. It is not strict about canonical public keys.",
+    "DEV.TO: Why 0% NMS Plugins Save Hours on Every Paper 1.21+ Server Update",
+    "DEV.TO: Accessibility Retainer for Agencies: Scope, Tiers and Renewal",
+    "DEV.TO: Building a Zero-Deadzone Browser Gamepad Diagnostics SDK in TypeScript (Drift, 72-Sector Circularity & WebHID)",
+    "ANDROID AUTHORITY: Pixel’s Now Playing will now tell you how many times you’ve heard that track and artist",
+    "ANDROID AUTHORITY: Gemini is ignoring some users’ preferred models and thinking levels",
+    "HACKER NEWS: METR Independent Assessment of Anthropic's Agent Control and Monitoring Systems"
   ],
   "sectionVideos": {}
 }
