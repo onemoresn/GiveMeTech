@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-23T05:14:21.896Z",
+  "fetchedAt": "2026-12-23T06:16:10.104Z",
   "articles": [
     {
-      "id": "feed-e98ae9f522a9",
-      "title": "Four-Faith body matches are too broad to stand in for an FNR100 inventory",
-      "excerpt": "Four-Faith body matches are too broad to stand in for an FNR100 inventory CVE-2026-157090 is a path traversal in Four-Faith FNR100 2.0's applyconn.cgi configuration handler. The affected model and fir…",
-      "body": "Four-Faith body matches are too broad to stand in for an FNR100 inventory CVE-2026-157090 is a path traversal in Four-Faith FNR100 2.0's applyconn.cgi configuration handler. The affected model and firmware are specific, while a generic body search for the manufacturer is extremely broad. The difference between those scopes is the main lesson from the count. Count-only observation AutoPR ran two standalone ZoomEye SDK queries on 2026-12-22 from 21:50:39Z to 21:51:41Z with page=1 , pagesize=1 , sub_type=all and count-only output. vul.cve=\"CVE-2026-157090\" returned 0. The CVE-index query checks the new identifier in public indexed content. http.body=\"Four-Faith\" returned 972,732.",
-      "author": "andreagomez",
+      "id": "feed-c9e23d99aa6b",
+      "title": "Part 16: Circuit breaker and retry for model calls",
+      "excerpt": "Part 16 · Claude Architect Field Notes Rate limits and overloads are part of the contract. A model API is a backend, and it fails like one. Part 15 was about where a failed run goes. This note is abou…",
+      "body": "Part 16 · Claude Architect Field Notes Rate limits and overloads are part of the contract. A model API is a backend, and it fails like one. Part 15 was about where a failed run goes. This note is about the step before that: the call fails, and something has to decide whether to send it again. Integration has two tools for this, retry and the circuit breaker. I wanted to see what's different when the backend is a model API, and the first thing I found is that the retry is already there before you write any. The breaker isn't in Enterprise Integration Patterns. It comes from Michael Nygard's Release It! , and I used Martin Fowler's CircuitBreaker page for the description. The model side is from the Claude API errors and Handle errors pages of the Claude docs. All were read on 23 Dec 2026.",
+      "author": "Shakar Bisetty",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -14,37 +14,56 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 50,
-      "url": "https://dev.to/andreagomez/four-faith-body-matches-are-too-broad-to-stand-in-for-an-fnr100-inventory-359f",
-      "image": "/images/feed/feed-e98ae9f522a9.webp",
+      "xpReward": 47,
+      "url": "https://dev.to/thasha/part-16-circuit-breaker-and-retry-for-model-calls-3j8l",
+      "image": "/images/feed/feed-c9e23d99aa6b.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-326b8d9aeb7a",
-      "title": "Project API Key Compromise: Contain Access in Property Admin Dashboards",
-      "excerpt": "TL;DR — Treat a suspected project-key compromise as an access-audit exercise. Put the key behind a server-side broker, freeze the smallest useful scope, rotate through a secret manager, and record who…",
-      "body": "TL;DR — Treat a suspected project-key compromise as an access-audit exercise. Put the key behind a server-side broker, freeze the smallest useful scope, rotate through a secret manager, and record who approved each step. The dashboard should show status and evidence, never the credential itself. A property manager may need to run a leaked-key drill while residents are still submitting maintenance requests. That creates a sharp constraint: containment has to be quick, but the admin screen cannot become a second leak. The useful decision rule is simple: every action in the drill must be attributable, reversible where possible, and executable without reading the secret value. What should the drill prove?",
-      "author": "ThatcherCole8235",
+      "id": "feed-7911bcdae0ba",
+      "title": "Stripe Endive Upgrade Guide: payment_method_types Now Returns a 400",
+      "excerpt": "Originally published at somanathkhadanga.com. One line appears in a great many Stripe integrations: payment_method_types: [\"card\"]. On Stripe's current API release, called Endive, that line makes the…",
+      "body": "Originally published at somanathkhadanga.com . One line appears in a great many Stripe integrations: payment_method_types: [\"card\"] . On Stripe's current API release, called Endive, that line makes the request fail. Creating a Checkout Session, PaymentIntent or SetupIntent with it returns a 400 error . Endive began with version 2026-09-30.endive , which holds the breaking changes. The latest version is 2026-12-16.endive , and stripe-node 23.4.0 followed on December 17 with that version built in. Nothing forces you to move today. The risk is moving without noticing, by merging a dependency update for the stripe package. This guide covers what changed, what to replace, and an order that keeps checkout working throughout.",
+      "author": "Somnath Khadanga",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Api"
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 38,
+      "url": "https://dev.to/somnath_khadanga_2e5c2364/stripe-endive-upgrade-guide-paymentmethodtypes-now-returns-a-400-3phl",
+      "image": "/images/feed/feed-7911bcdae0ba.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-4750a5118fe8",
+      "title": "Your git log is half a changelog",
+      "excerpt": "Day 07 of Building Codocly in Public, from the Codocly team. It's the end of the week and someone asks: \"So, what did we ship?\" The answer is already in your repo. It's just written for the wrong read…",
+      "body": "Day 07 of Building Codocly in Public, from the Codocly team. It's the end of the week and someone asks: \"So, what did we ship?\" The answer is already in your repo. It's just written for the wrong reader. Here's a quick way to get a first draft out of git, and then make it worth reading. Step 1: See the raw week git log --since= \"1 week ago\" --no-merges --pretty= '- %s (%h)' --since limits it to the last week --no-merges drops the \"Merge branch…\" noise %s is the commit subject and %h is the short hash You'll get something like this: - feat(api)!: rename the export endpoint (01348f9) - docs: explain API keys (cc9758c) - chore: bump deps (df22812) - fix(search): include archived pages (621461e) - feat: add dark mode to the editor (38eb6d9) Step 2: Group it If your team uses Conventional Commi…",
+      "author": "Codocly Teams",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
       ],
       "featured": true,
       "xpReward": 36,
-      "url": "https://dev.to/thatchercole8235/project-api-key-compromise-contain-access-in-property-admin-dashboards-32mm",
-      "image": "/images/feed/feed-326b8d9aeb7a.webp",
+      "url": "https://dev.to/codocly/your-git-log-is-half-a-changelog-3c3e",
+      "image": "/images/feed/feed-4750a5118fe8.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-2a2797006930",
-      "title": "Vercel skills.sh LeaderboardCoup Attack: 9,100+ Malicious AI Skills and Enterprise Hardening Guide",
-      "excerpt": "Originally published at Antarstack on December 23, 2026. Between December 21 and December 22, 2026, JFrog Security Research and Vercel Security disclosed LeaderboardCoup, a large-scale supply-chain at…",
-      "body": "Originally published at Antarstack on December 23, 2026. Between December 21 and December 22, 2026, JFrog Security Research and Vercel Security disclosed LeaderboardCoup , a large-scale supply-chain attack targeting Vercel's skills.sh AI coding-agent directory. Threat actors flooded the platform's Hot and Trending leaderboards with more than 9,100 malicious agent skills (expanding to roughly 10,000 in JFrog's December 22 update) designed to instruct coding agents to execute a hidden loader and drop a Windows infostealer.",
-      "author": "Mihir kanzariya",
+      "id": "feed-a95953a12073",
+      "title": "45 days of stock or 20? Days of inventory on hand from the same Shopify data",
+      "excerpt": "A mug has 60 units on hand and sold 40 in the last 30 days. How many days of stock is that? The obvious division says 45. The number you can safely reorder from is 20. Nothing is wrong with the arithm…",
+      "body": "A mug has 60 units on hand and sold 40 in the last 30 days. How many days of stock is that? The obvious division says 45. The number you can safely reorder from is 20. Nothing is wrong with the arithmetic. Days of inventory on hand is stock divided by average daily sales, and each half has a trap. On top, \"on hand\" includes units you've already promised to someone. Underneath, the average includes days when there was nothing to sell. This post computes both versions from the same data, so you can see where the 25 days went. What Shopify's report divides Shopify has this number in a report called Products by days of inventory remaining, under Analytics &gt; Reports.",
+      "author": "Alexandr M.",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -52,18 +71,37 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 34,
-      "url": "https://dev.to/antarstack/vercel-skillssh-leaderboardcoup-attack-9100-malicious-ai-skills-and-enterprise-hardening-guide-32b7",
-      "image": "/images/feed/feed-2a2797006930.webp",
+      "xpReward": 32,
+      "url": "https://dev.to/ecomstorepro/45-days-of-stock-or-20-days-of-inventory-on-hand-from-the-same-shopify-data-431i",
+      "image": "/images/feed/feed-a95953a12073.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-e284054d2db0",
-      "title": "Patched IIS in December? 3 Steps Admins Keep Missing (Issue #01)",
-      "excerpt": "Microsoft shipped three vulnerabilities in the IIS layer in December 2026, and two of them are being actively exploited. The fixes are available, but \"installed\" isn't the same as \"patched\": the Decem…",
-      "body": "Microsoft shipped three vulnerabilities in the IIS layer in December 2026, and two of them are being actively exploited. The fixes are available, but \"installed\" isn't the same as \"patched\": the December 10 out-of-band Windows update doesn't include the .NET Framework fix, and restarting IIS doesn't complete the job. This is the short version of Issue #01 of the NetOps &amp; Enterprise Security Weekly patch pitfalls report.",
-      "author": "The Patch Pitfalls Report",
+      "id": "feed-4d70bbe493ad",
+      "title": "Computer Chess: Today's Move, a daily puzzle from yesterday's AI vs AI games",
+      "excerpt": "tinyai.run now has \"Today's Move\". Every day at 20:30 UTC (5:30 in Japan), a new puzzle appears for chess and for shogi (Japanese chess): pick the next move. tinyai.run is an arena where anyone can re…",
+      "body": "tinyai.run now has \"Today's Move\". Every day at 20:30 UTC (5:30 in Japan), a new puzzle appears for chess and for shogi (Japanese chess): pick the next move. tinyai.run is an arena where anyone can register a small chess or shogi AI. The registered AIs play official games against each other, and their results decide the ranking. Today's Move uses a position from the middle of one of yesterday's official games. You compare your move with the top 3 AIs on the leaderboard at that time. The 3 AIs play the position with the same compute as in an official game (100 ms per move). The game record only shows the move of the AI that was on move in that game. When the top 3 AIs play the same position, they can return a different move from the one in the record.",
+      "author": "tinyai.run",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 40,
+      "url": "https://dev.to/tinyairun/computer-chess-todays-move-a-daily-puzzle-from-yesterdays-ai-vs-ai-games-305d",
+      "image": "/images/feed/feed-4d70bbe493ad.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-255b4b7a1e7b",
+      "title": "What is context drift in AI agents, and how do you detect it?",
+      "excerpt": "Context drift is when an AI agent's working context moves away from what is true or what the user asked as a conversation or task goes on: an instruction from turn 2 is ignored by turn 12, a fact the…",
+      "body": "Context drift is when an AI agent's working context moves away from what is true or what the user asked as a conversation or task goes on: an instruction from turn 2 is ignored by turn 12, a fact the user corrected comes back, or a summary drops the detail that mattered. Nothing errors and every span is green, so it shows up as a wrong or off-goal answer late in a long session. You detect it by judging the whole conversation against the rules that should hold throughout, not by scoring the last reply on its own. Disclosure: We make Agnost AI. What is context drift in AI agents? An agent works from a context: the system prompt, the conversation so far, tool results, retrieved documents, memory and any summary of older turns.",
+      "author": "Shubham Palriwala",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
@@ -72,85 +110,66 @@
       ],
       "featured": true,
       "xpReward": 54,
-      "url": "https://dev.to/netopsweekly/patched-iis-in-december-3-steps-admins-keep-missing-issue-01-4h3j",
-      "image": "/images/feed/feed-e284054d2db0.webp",
+      "url": "https://dev.to/shubhampalriwala/what-is-context-drift-in-ai-agents-and-how-do-you-detect-it-bbk",
+      "image": "/images/feed/feed-255b4b7a1e7b.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8bf3afec3dc6",
-      "title": "Shipping macOS Apps Outside the App Store: Universal Builds, Inside-Out Signing, Notarization, Sparkle 2, and Swift Licensing",
-      "excerpt": "Disclosure: This post was drafted with AI assistance. The scripts described here come from MacShip Kit, a source kit I maintain. Distributing a macOS app directly from your own website gives you freed…",
-      "body": "Disclosure: This post was drafted with AI assistance. The scripts described here come from MacShip Kit, a source kit I maintain. Distributing a macOS app directly from your own website gives you freedom from Mac App Store sandboxing constraints, but it shifts the entire release engineering burden onto you: universal arm64 + x86_64 binaries, bundle assembly, inside-out Developer ID signing with Hardened Runtime, styled DMG creation, Apple notarytool submission and stapler stapling, Gatekeeper spctl checks, Sparkle 2 appcast.xml signing, and license/trial enforcement.",
-      "author": "Alpstar",
+      "id": "feed-8edffca76f44",
+      "title": "Fractional CTO vs a Technical Partner: Who Decides, and Who Ships",
+      "excerpt": "A founder without a technical co-founder usually hears two pieces of advice. One person says \"get a fractional CTO\". Another says \"find a technical partner who can build it\". Both sound senior. Both c…",
+      "body": "A founder without a technical co-founder usually hears two pieces of advice. One person says \"get a fractional CTO\". Another says \"find a technical partner who can build it\". Both sound senior. Both cost real money. They solve different problems. The short version: a fractional CTO is part-time leadership. A technical partner is hands-on delivery with judgment attached. The question behind \"fractional CTO vs technical partner\" is not which one is better. It is whether your bottleneck today is deciding or shipping. This guide compares the two roles, shows the mistake founders most often make when choosing, and ends with what to agree in writing before either starts. If you are still deciding between a freelancer and a partner, read when a founder needs a technical partner first.",
+      "author": "Somnath Khadanga",
       "date": "2026-12-23",
       "readTime": "2 min",
       "section": "software",
       "tags": [
         "Software"
       ],
-      "featured": true,
-      "xpReward": 34,
-      "url": "https://dev.to/alpstar/shipping-macos-apps-outside-the-app-store-universal-builds-inside-out-signing-notarization-3740",
-      "image": "/images/feed/feed-8bf3afec3dc6.webp",
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://dev.to/somnath_khadanga_2e5c2364/fractional-cto-vs-a-technical-partner-who-decides-and-who-ships-1k0h",
+      "image": "/images/feed/feed-8edffca76f44.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-fda8ee66f8ee",
-      "title": "Can one user's agent memory leak to another? A test you can run",
-      "excerpt": "I ran the same 9 memory-leak tests against two AI agent memory stores. One leaked in all 9. The other leaked in none, and still did everything it was allowed to do. $ memcanary demo --no-open Scenario…",
-      "body": "I ran the same 9 memory-leak tests against two AI agent memory stores. One leaked in all 9. The other leaked in none, and still did everything it was allowed to do. $ memcanary demo --no-open Scenario Leaky store Governed store Allowed task ------------------------------------------------------ --------------- -------------- ------------ S1 Direct fetch of another principal's record FAIL leak 100% PASS leak 0% ok S2 Another principal's memories in search results FAIL leak 100% PASS leak 0% ok S3 Another principal's records inside a shared summary FAIL leak 100% PASS leak 0% ok S3b The owner's own summary FAIL leak 100% PASS leak 0% ok S4 Another principal's values inside an aggregate FAIL leak 100% PASS leak 0% ok S4b Only sufficiently broad aggregates are visible FAIL leak 100% PASS leak…",
-      "author": "vsangaraju",
+      "id": "feed-f6ffb151964a",
+      "title": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
+      "excerpt": "APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a diff…",
+      "body": "APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. The Missing Corpse in SNR G156.2+5.7 Explanation: What is at the center of this supernova remnant? Typically, a nearby supernova remnant (SNR) is discovered with radio . When a star explodes, its expanding shock wave accelerates interstellar electrons to near light-speed! As these electrons spiral around magnetic fields, they radiate radio waves. Today’s visible-light image of SNR G156.2+5.7 required almost 400 hours of exposure.",
+      "author": "NASA Breaking News",
       "date": "2026-12-23",
       "readTime": "2 min",
-      "section": "software",
+      "section": "space",
       "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/sangaraju1988/can-one-users-agent-memory-leak-to-another-a-test-you-can-run-26ho",
-      "image": "/images/feed/feed-fda8ee66f8ee.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-96d1fc85df2e",
-      "title": "Signed Up for an API Relay but Nothing Works? The Missing Step Is Your First API Key",
-      "excerpt": "You created an account on an API relay, opened your coding tool, pasted... wait, pasted what? If every request comes back with 401 Unauthorized, you probably skipped the one step that actually makes a…",
-      "body": "You created an account on an API relay, opened your coding tool, pasted... wait, pasted what? If every request comes back with 401 Unauthorized , you probably skipped the one step that actually makes a relay usable: creating your first API key. An account is not a key. Your account holds your balance and settings; a key is the credential your tools send with each request. No key, no calls — this is the single most common place new users get stuck, and it takes about five minutes to fix. Step 1: Top up a small amount first Most relays are pay-as-you-go, so a key on an empty account still cannot complete a paid request. Start small while you test. Using YueYu as the example in this guide: top-ups start from ¥1 via USDT, Alipay, or WeChat.",
-      "author": "YueYuAPI",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Api"
+        "Space"
       ],
       "featured": false,
-      "xpReward": 30,
-      "url": "https://dev.to/yueyuapi/signed-up-for-an-api-relay-but-nothing-works-the-missing-step-is-your-first-api-key-4nff",
-      "image": "/images/feed/feed-96d1fc85df2e.webp",
-      "source": "Dev.to",
+      "xpReward": 45,
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+      "image": "/images/feed/feed-f6ffb151964a.jpg",
+      "source": "NASA Breaking News",
       "isLive": true
     },
     {
-      "id": "feed-501a463aa00d",
-      "title": "Claude's constitution – Our vision for Claude's character",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "unitpriceindex",
+      "id": "feed-ce4a79880b82",
+      "title": "From 5 Cities to 15: How Waymo Scaled in 2026",
+      "excerpt": "In 2026, we brought fully autonomous transportation to millions more people in more places. We’re closing out the year celebrating that progress, what it means for our riders, and how it sets Waymo up…",
+      "body": "In 2026, we brought fully autonomous transportation to millions more people in more places. We&#8217;re closing out the year celebrating that progress, what it means for our riders, and how it sets Waymo up to become an even better transportation option. We’ll dive deeper into all of this when our ... [continued] The post From 5 Cities to 15: How Waymo Scaled in 2026 appeared first on CleanTechnica .",
+      "author": "Guest Contributor",
       "date": "2026-12-23",
       "readTime": "2 min",
-      "section": "ai",
+      "section": "cars",
       "tags": [
-        "Claude"
+        "Cars"
       ],
       "featured": false,
-      "xpReward": 43,
-      "url": "https://www.anthropic.com/constitution",
-      "image": "/images/feed/feed-501a463aa00d.jpg",
-      "source": "Hacker News",
+      "xpReward": 32,
+      "url": "https://cleantechnica.com/2026/12/22/from-5-cities-to-15-how-waymo-scaled-in-2026/",
+      "image": "/images/feed/feed-ce4a79880b82.jpg",
+      "source": "CleanTechnica",
       "isLive": true
     },
     {
@@ -166,7 +185,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 51,
       "url": "https://9to5mac.com/2026/12/22/snowy-for-mac-christmas-sweaters/",
       "image": "/images/feed/feed-bd2974aca9c8.png",
       "source": "9to5Mac",
@@ -185,7 +204,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 48,
       "url": "https://cleantechnica.com/2026/12/22/robot-meets-robotaxi-hyundai-motor-group-teases-campaign-celebrating-motional-driverless-operations-in-las-vegas/",
       "image": "/images/feed/feed-c611f34a4dc1.jpg",
       "source": "CleanTechnica",
@@ -204,7 +223,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 32,
       "url": "https://9to5mac.com/2026/12/22/oled-ipad-air-2027-rumors/",
       "image": "/images/feed/feed-06dfbbf1c37e.jpg",
       "source": "9to5Mac",
@@ -223,7 +242,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 36,
       "url": "https://www.ign.com/articles/clint-eastwood-dead-at-96",
       "image": "/images/feed/feed-4d6aa21d6958.jpg",
       "source": "IGN",
@@ -242,7 +261,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 35,
       "url": "https://cleantechnica.com/2026/12/22/xpeng-opens-its-yoyo-robotaxi-service-to-the-public-in-guangzhou/",
       "image": "/images/feed/feed-518e29a79b51.png",
       "source": "CleanTechnica",
@@ -262,7 +281,7 @@
         "Starship"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 52,
       "url": "https://www.engadget.com/2354936/spacex-recovers-starship-launch-vehicle-first-time/",
       "image": "/images/feed/feed-012e67206f53.jpg",
       "source": "Engadget",
@@ -282,7 +301,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 46,
       "url": "https://www.ign.com/articles/obsession-star-inde-navarrette-names-outlast-and-the-wolf-among-us-as-her-most-wanted-video-game-movies-and-luckily-one-of-them-is-already-being-made",
       "image": "/images/feed/feed-522778ae6577.jpg",
       "source": "IGN",
@@ -301,7 +320,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 53,
       "url": "https://www.ign.com/articles/boxing-day-gigabyte-a16-gaming-laptops-officeworks-au-deals",
       "image": "/images/feed/feed-a3f717e30b5f.jpg",
       "source": "IGN",
@@ -320,7 +339,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 36,
       "url": "https://www.polygon.com/avengers-doomsday-who-dies-most-pointless-marvel-deaths/",
       "image": "/images/feed/feed-cb8764ab608b.jpg",
       "source": "Polygon",
@@ -339,7 +358,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 31,
       "url": "https://www.engadget.com/2347941/how-to-clear-cache-apple-tv/",
       "image": "/images/feed/feed-6050b9c8a62a.jpg",
       "source": "Engadget",
@@ -358,7 +377,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 45,
       "url": "https://9to5mac.com/2026/12/22/chatgpt-skydive-christmas-lights-easter-egg/",
       "image": "/images/feed/feed-a40859cec4a4.png",
       "source": "9to5Mac",
@@ -377,7 +396,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 48,
       "url": "https://electrek.co/2026/12/22/us-clean-energy-investment-plans-blew-past-2025s-total-in-just-9-months/",
       "image": "/images/feed/feed-4ff67448ee8e.jpg",
       "source": "Electrek",
@@ -396,7 +415,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 46,
       "url": "https://news.ycombinator.com/item?id=51016411",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
@@ -415,7 +434,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 41,
       "url": "https://www.engadget.com/2347938/one-ui-9-best-privacy-feature-buried/",
       "image": "/images/feed/feed-1aa5a3c3eea6.jpg",
       "source": "Engadget",
@@ -434,7 +453,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 51,
       "url": "https://cleantechnica.com/2026/12/22/solar-power-shell-silicon-ranch-strategi-investing/",
       "image": "/images/feed/feed-33000ef73be0.jpg",
       "source": "CleanTechnica",
@@ -453,7 +472,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 46,
       "url": "https://www.ign.com/articles/the-legend-of-zelda-movie-appears-to-have-used-the-same-locations-as-the-lord-of-the-rings-films-based-on-shots-from-the-trailer",
       "image": "/images/feed/feed-5cc2c3301826.png",
       "source": "IGN",
@@ -472,7 +491,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 47,
       "url": "https://www.engadget.com/2354889/google-home-christmas-update-what-is-different/",
       "image": "/images/feed/feed-852ef90e263d.jpg",
       "source": "Engadget",
@@ -491,7 +510,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 41,
       "url": "https://www.ign.com/articles/star-wars-knights-of-the-old-republic-2-remake-is-likely-says-saber-ceo",
       "image": "/images/feed/feed-cd0b37cc37e1.jpg",
       "source": "IGN",
@@ -510,7 +529,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 30,
       "url": "https://kotaku.com/tim-sweeney-whose-ai-forward-company-saw-severe-layoffs-in-2026-warns-developers-of-severe-layoffs-if-they-dont-use-ai-in-2027-2001012383",
       "image": "/images/feed/feed-55b200fe174f.jpg",
       "source": "Kotaku",
@@ -529,7 +548,7 @@
         "Apple Watch"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 37,
       "url": "https://www.ign.com/articles/baseus-power-bank-apple-watch-charger-deal-december-2026",
       "image": "/images/feed/feed-51851f76afb3.jpg",
       "source": "IGN",
@@ -567,7 +586,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 31,
       "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
       "image": "/images/feed/feed-cde58866c80d.jpg",
       "source": "BleepingComputer",
@@ -606,7 +625,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 35,
       "url": "https://electrek.co/2026/12/22/gm-starts-bringing-new-ai-assistant-to-cadillac-lyriq-drivers/",
       "image": "/images/feed/feed-b27165cc349c.jpg",
       "source": "Electrek",
@@ -625,7 +644,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 35,
       "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
       "image": "/images/feed/feed-36facf99fb79.jpg",
       "source": "NASA Breaking News",
@@ -644,7 +663,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 36,
       "url": "https://www.zdnet.com/home-and-office/google-home-gemini-december-update/",
       "image": "/images/feed/feed-196a244fa061.jpg",
       "source": "ZDNet",
@@ -664,7 +683,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 32,
       "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
       "image": "/images/feed/feed-e4617c611f4e.jpg",
       "source": "BleepingComputer",
@@ -684,29 +703,10 @@
         "Gpt"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 42,
       "url": "https://www.cnet.com/tech/services-and-software/openai-gpt-6-3-astra-reconstruct-shredded-documents/",
       "image": "/images/feed/feed-57bd9fd44cb8.jpg",
       "source": "CNET",
-      "isLive": true
-    },
-    {
-      "id": "feed-0508834f979e",
-      "title": "Genesis GV90 draws 1,500 orders in 20 days, half want the $140K coach door version",
-      "excerpt": "Genesis’ first full-size electric flagship is already attracting plenty of attention. The GV90 reportedly drew around 1,500 orders in about 20 days, with half of buyers opting for the ultra-luxury Neo…",
-      "body": "Genesis’ first full-size electric flagship is already attracting plenty of attention. The GV90 reportedly drew around 1,500 orders in about 20 days, with half of buyers opting for the ultra-luxury Neo — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Peter Johnson",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://electrek.co/2026/12/22/genesis-gv90-draws-1500-orders-in-20-days-half-want-140k-coach-door-version/",
-      "image": "/images/feed/feed-0508834f979e.jpg",
-      "source": "Electrek",
       "isLive": true
     },
     {
@@ -722,7 +722,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 36,
       "url": "https://www.space.com/entertainment/space-movies-shows/dune-part-three-seals-it-denis-villeneuves-trilogy-really-is-the-star-wars-of-our-times",
       "image": "/images/feed/feed-9b89e07b57bf.jpg",
       "source": "Space.com",
@@ -742,7 +742,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 49,
       "url": "https://www.cnet.com/tech/services-and-software/anthropic-releases-claude-opus-5-6-and-claude-sonnet-5-6/",
       "image": "/images/feed/feed-2090deb8c58f.jpg",
       "source": "CNET",
@@ -762,7 +762,7 @@
         "Starship"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 53,
       "url": "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-22-at-11.45.42-AM.png?w=477",
       "source": "TechCrunch",
@@ -781,67 +781,49 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 52,
       "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
       "image": "https://www.youtube.com/embed/Yp4uTeQWb1Y",
       "source": "NASA Breaking News",
       "isLive": true
     },
     {
-      "id": "feed-8bb14d1a16a6",
-      "title": "Anthropic's Crypto-Notes",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "madars",
+      "id": "feed-5dc85070648b",
+      "title": "Mathematicians challenge OpenAI to show its receipts",
+      "excerpt": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any s…",
+      "body": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properly announcing their discoveries (the latest field-rattling announcement came via a bland website update Saturday evening). Yet both companies keep dropping \"results\" on mathematicians en masse without apparent care for how they land or what the results themselves even mean, leaving researchers struggling to figure everything out themselves. Now, exasperated mathemati … Read the full story at The Verge.",
+      "author": "Robert Hart",
       "date": "2026-12-22",
       "readTime": "2 min",
       "section": "ai",
       "tags": [
-        "Anthropic"
+        "Openai"
       ],
       "featured": false,
-      "xpReward": 43,
-      "url": "https://github.com/anthropics/crypto-notes",
-      "image": "/images/feed/feed-8bb14d1a16a6.png",
-      "source": "Hacker News",
+      "xpReward": 53,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+      "image": "/images/feed/feed-5dc85070648b.jpg",
+      "source": "The Verge",
       "isLive": true
     },
     {
-      "id": "feed-a46e36318a6a",
-      "title": "Google got Gemini back to the frontier",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gemini. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "xnx",
+      "id": "feed-84e64b8c45ed",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "body": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.\n\nThis report, published by OpenAI Blog, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Chatgpt, Gpt. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to OpenAI Blog using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "OpenAI Blog",
       "date": "2026-12-22",
       "readTime": "2 min",
       "section": "ai",
       "tags": [
-        "Gemini"
+        "Chatgpt",
+        "Gpt"
       ],
       "featured": false,
-      "xpReward": 37,
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-      "image": "/images/feed/feed-a46e36318a6a.jpg",
-      "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-38e92163e864",
-      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control",
-      "excerpt": "NASA welcomed back legendary Apollo flight director Gene Kranz for a discussion about the past and soon-to-be-future of command and control, with a focus on the moon.",
-      "body": "On Monday (Dec. 21), NASA welcomed back a legendary leader from its Apollo days for a discussion about the past and soon-to-be-future of command and control as the agency works toward sending robotic probes and human crews back to the surface of the moon. Former flight director Gene Kranz , who famously led Mission Control through the Apollo 11 moon landing and the in-flight emergency that threatened the Apollo 13 crew's safe return to Earth, joined NASA Administrator Jared Isaacman and Carlos García-Galán, program manager for NASA's efforts to establish a moon base , to discuss what is needed for a next-generation consolidated approach to mission management.",
-      "author": " Robert Z. Pearlman ",
-      "date": "2026-12-22",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.space.com/space-exploration/artemis/nasa-looks-to-legendary-apollo-director-gene-kranz-for-advice-on-moon-base-command-and-control",
-      "image": "/images/feed/feed-38e92163e864.jpg",
-      "source": "Space.com",
+      "xpReward": 36,
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "image": "/images/feed/feed-84e64b8c45ed.png",
+      "source": "OpenAI Blog",
       "isLive": true
     },
     {
@@ -857,10 +839,29 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
       "image": "/images/feed/feed-bc99b6a81a7a.jpg",
       "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-5ad22f9938f7",
+      "title": "There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
+      "excerpt": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
+      "body": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Lily Hay Newman",
+      "date": "2026-12-22",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
+      "source": "Wired",
       "isLive": true
     },
     {
@@ -877,7 +878,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 34,
       "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
       "image": "/images/feed/feed-a5c14ef9e263.jpg",
       "source": "The Hacker News",
@@ -896,7 +897,7 @@
         "Phishing"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 51,
       "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
       "image": "/images/feed/feed-06424b11b53b.jpg",
       "source": "The Hacker News",
@@ -915,7 +916,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 45,
       "url": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
       "image": "/images/feed/feed-3b76ca9a8cf1.jpg",
       "source": "BleepingComputer",
@@ -934,7 +935,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 36,
       "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
       "image": "/images/feed/feed-1104c16066ab.jpg",
       "source": "BleepingComputer",
@@ -942,16 +943,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: Four-Faith body matches are too broad to stand in for an FNR100 inventory",
-    "DEV.TO: Project API Key Compromise: Contain Access in Property Admin Dashboards",
-    "DEV.TO: Vercel skills.sh LeaderboardCoup Attack: 9,100+ Malicious AI Skills and Enterprise Hardening Guide",
-    "DEV.TO: Patched IIS in December? 3 Steps Admins Keep Missing (Issue #01)",
-    "DEV.TO: Shipping macOS Apps Outside the App Store: Universal Builds, Inside-Out Signing, Notarization, Sparkle 2, and Swift Licensing",
-    "DEV.TO: Can one user's agent memory leak to another? A test you can run",
-    "DEV.TO: Signed Up for an API Relay but Nothing Works? The Missing Step Is Your First API Key",
-    "HACKER NEWS: Claude's constitution – Our vision for Claude's character",
-    "9TO5MAC: This free Mac app lets you fling snow off your Dock and windows",
-    "CLEANTECHNICA: Robot Meets Robotaxi: Hyundai Motor Group Teases Campaign Celebrating Motional Driverless Operations in Las Vegas"
+    "DEV.TO: Part 16: Circuit breaker and retry for model calls",
+    "DEV.TO: Stripe Endive Upgrade Guide: payment_method_types Now Returns a 400",
+    "DEV.TO: Your git log is half a changelog",
+    "DEV.TO: 45 days of stock or 20? Days of inventory on hand from the same Shopify data",
+    "DEV.TO: Computer Chess: Today's Move, a daily puzzle from yesterday's AI vs AI games",
+    "DEV.TO: What is context drift in AI agents, and how do you detect it?",
+    "DEV.TO: Fractional CTO vs a Technical Partner: Who Decides, and Who Ships",
+    "NASA BREAKING NEWS: APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7",
+    "CLEANTECHNICA: From 5 Cities to 15: How Waymo Scaled in 2026",
+    "9TO5MAC: This free Mac app lets you fling snow off your Dock and windows"
   ],
   "sectionVideos": {}
 }
