@@ -1,12 +1,107 @@
 {
-  "fetchedAt": "2026-12-24T09:13:06.887Z",
+  "fetchedAt": "2026-12-24T10:12:41.852Z",
   "articles": [
     {
-      "id": "feed-c99a65c0d32c",
-      "title": "A small data-validation pattern for invoice allocations before they reach Excel",
-      "excerpt": "A payment can be split across several invoices. That sounds simple until a spreadsheet import contains the same bank transaction twice, or the allocation rows add up to less than the payment. A tidy-l…",
-      "body": "A payment can be split across several invoices. That sounds simple until a spreadsheet import contains the same bank transaction twice, or the allocation rows add up to less than the payment. A tidy-looking total doesn't necessarily mean the records reconcile. Here's a small, fictional example that you can reproduce. It works as a data-validation pattern whether your records eventually go into Excel, an ERP report, or a review queue. Define the two different records Keep the bank transaction and its invoice allocations separate. One payment ID can have multiple allocation rows, but the original bank transaction should be counted just once. Payment ID Bank amount Invoice Allocated amount P001 300.00 INV-201 180.00 P001 300.00 INV-202 120.00 The expected allocation is 300.00.",
-      "author": "Hamza abid",
+      "id": "feed-d3b636d47a15",
+      "title": "From 50k to 15 Messages/Minute",
+      "excerpt": "How Slack choked unlisted AI apps without shutting down a single endpoint. Most small software founders worry about a platform copying their app. A slower, quieter move can hurt just as much. The host…",
+      "body": "How Slack choked unlisted AI apps without shutting down a single endpoint. Most small software founders worry about a platform copying their app. A slower, quieter move can hurt just as much. The host just turns down the tap on your API. That is what Slack did on May 29, 2025. For years, plenty of small teams built paid search and AI tools on top of Slack. The idea was simple. Pull in a company's Slack messages, mix them with Notion or Google Drive, and charge a monthly fee to search everything in one place. To make that work, those apps needed to read a lot of chat history fast. Under Slack's Tier 3 API limits, an app could make 50 or more calls a minute and grab up to 1,000 messages per call. That gave you over 50,000 messages a minute.",
+      "author": "Host Risk",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 52,
+      "url": "https://dev.to/hostrisk/from-50k-to-15-messagesminute-3c3i",
+      "image": "/images/feed/feed-d3b636d47a15.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-6c75d7a619e9",
+      "title": "三丰云免费云服务器实测：新增负载观察与故障自救，回应常见疑问",
+      "excerpt": "之前那篇提到“每7天手动续期”的文章发出来不少，后台私信和评论区都在问同一个核心问题：机器到底稳不稳？有没有偷偷限速？遇到小毛病怎么搞？这篇补上最近两个月的实测细节，顺便把大家关心的“负载”和“故障”摊开讲讲。 最近我在上面跑的不是之前的Web服务，而是换成了数据分析场景：JupyterHub + Python notebook + 一个定时拉取公开数据集的脚本。这个组合对内存压力比纯Web服务大…",
+      "body": "之前那篇提到“每7天手动续期”的文章发出来不少，后台私信和评论区都在问同一个核心问题：机器到底稳不稳？有没有偷偷限速？遇到小毛病怎么搞？这篇补上最近两个月的实测细节，顺便把大家关心的“负载”和“故障”摊开讲讲。 负载观察：内存是主要瓶颈 最近我在上面跑的不是之前的Web服务，而是换成了数据分析场景：JupyterHub + Python notebook + 一个定时拉取公开数据集的脚本。这个组合对内存压力比纯Web服务大不少。 日常挂着小任务时，内存占用稳定在400MB到500MB之间，CPU基本在5%以下，非常安逸。但一旦notebook里跑起大规模数据清洗或机器学习训练，内存瞬间飙升。1G的物理内存明显吃紧，系统开始频繁使用swap。我特意加了一块2G的swap文件，这才让任务能跑完，虽然速度慢了30%左右，但没崩。这说明它适合轻量实验和日常脚本，不适合重负载计算。5M带宽拉数据绰绰有余，瓶颈全在内存。 一次小故障自救记录 上周凌晨，SSH突然连不上。控制台看机器状态是“运行中”，但端口不通。我怀疑是防火墙规则被误改，或者是IP临时变更。 我先在控制台重置了密码，没用。然后进VNC登录，发现系统其实活着，只是SSH服务挂了。重启SSH服务后，端口立刻通了。整个过程花了15分钟，没有数据丢失。这次经历让我确认：遇到连接问题，优先查VNC和系统日志，别盲目重启机器。客服响应依然在线，我提了工单询问是否有后台维护，两小时内得到回复：无计划内维护，故障是进程级问题。这种透明的反馈机制，比盲目猜测靠谱。 为什么还愿意继续用？ 零成本门槛：免费云服务器和免费虚拟主机都无需绑卡，心理负担极低 续期机制简单：每7天手动点击一次，操作耗时30秒内，有日历提醒就不会忘 资源分配稳定：没有暗扣流量，监控面板与nginx日志数据对得上 故障可自救：VNC入口保留，遇到SSH挂掉能进系统救急，…",
+      "author": "杨树",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 44,
+      "url": "https://dev.to/yangshu114514/san-feng-yun-mian-fei-yun-fu-wu-qi-shi-ce-xin-zeng-fu-zai-guan-cha-yu-gu-zhang-zi-jiu-hui-ying-chang-jian-yi-wen-437h",
+      "image": "/images/feed/feed-6c75d7a619e9.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-1519624a7470",
+      "title": "I broke 82 things in a demo shop and ran three link checkers on it",
+      "excerpt": "Originally published on pinloud.com. I build Broken Link Checker at Pinloud. It is one of the tools compared below, and the demo shop is ours too, so read the numbers with that in mind. The commands w…",
+      "body": "Originally published on pinloud.com . I build Broken Link Checker at Pinloud. It is one of the tools compared below, and the demo shop is ours too, so read the numbers with that in mind. The commands work without it. To check a whole website for broken links, you need a tool that opens the home page, follows every link it finds there and repeats this on each new page. Clicking through the site yourself works for five pages. On a shop with a thousand of them you will miss most of the damage. There are four good ways to do it, and you can start with any of them for free: A browser extension suits most site owners. You open the site, press one button and see the page where each bad link sits. wget is a small command line program. It gives you a plain list of missing addresses.",
+      "author": "Maksym Kozlov",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 37,
+      "url": "https://dev.to/maksym_kozlov/i-broke-82-things-in-a-demo-shop-and-ran-three-link-checkers-on-it-414e",
+      "image": "/images/feed/feed-1519624a7470.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-89a3e737629b",
+      "title": "Self-Host Actual Budget in Docker and Sync It With Android",
+      "excerpt": "I wanted our family budget to live on hardware I control, not on a vendor's server. Actual Budget fits that approach: the program is local-first, so the budget file stays on my own machine, and the An…",
+      "body": "I wanted our family budget to live on hardware I control, not on a vendor's server. Actual Budget fits that approach: the program is local-first, so the budget file stays on my own machine, and the Android app only needs a sync server I run. Here is how I set it up with Docker on a home server, NAS, or old PC, connected an Android phone, and checked that changes sync both ways. What you need first A machine that stays on most of the time: home server, NAS, mini-PC, or old laptop. During first setup it should be on the same LAN as your phone. Docker and the Docker Compose plugin installed on that machine. A free TCP port, usually 5006 . The server's local IP address, for example 192.168.1.50 . You will type this into the phone.",
+      "author": "AI Release",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 40,
+      "url": "https://dev.to/qunirice_verase_1ab0caeba/self-host-actual-budget-in-docker-and-sync-it-with-android-122n",
+      "image": "/images/feed/feed-89a3e737629b.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-222c1e1006ed",
+      "title": "Same purchase, different request: why duplicate prevention in agent payments must be about purchases",
+      "excerpt": "LinkedIn series: behavioral correctness of x402 payments Five standalone adapted from the manuscript of 9 December 2026, meant to go out roughly one-two per week in this order. Vendors are not named;…",
+      "body": "LinkedIn series: behavioral correctness of x402 payments Five standalone adapted from the manuscript of 9 December 2026, meant to go out roughly one-two per week in this order. Vendors are not named; each article links to the public registry for detail. Post 2 of 5 Two HTTP requests can have different IDs, signatures and timestamps and still represent one single purchase. If your duplicate protection only looks at the request or the transaction, it will not notice. That was one of the clearest results of our concurrency testing of x402 clients and servers. We call the underlying idea purchase identity: what the buyer intends to buy once, as opposed to any single message that carries it.",
+      "author": "Igor",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 45,
+      "url": "https://dev.to/igorvii/same-purchase-different-request-why-duplicate-prevention-in-agent-payments-must-be-about-purchases-eb4",
+      "image": "/images/feed/feed-222c1e1006ed.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-968021ed3fb1",
+      "title": "Our site has no error.tsx and no global-error.tsx, so a React render error is something Sentry's own SDK says it will not hear about",
+      "excerpt": "Notifio's website is a Next.js 16 App Router site with Sentry on it. If a page threw while rendering in a visitor's browser, I could not have told you what they would see or whether I would hear about…",
+      "body": "Notifio's website is a Next.js 16 App Router site with Sentry on it. If a page threw while rendering in a visitor's browser, I could not have told you what they would see or whether I would hear about it. So I read the code and the SDK instead of guessing. I did not trigger an error on production, and I did not want to. Everything here is a read of the repository and of the installed packages ( next 16.4.6, @sentry/nextjs 11.20.0). What the repository has $ find server/src/app -name \"error*\" -o -name \"global-error*\" -o -name \"not-found*\" (nothing) $ grep -rn \"ErrorBoundary|componentDidCatch|getDerivedStateFromError\" server/src (nothing) No error.tsx , no global-error.tsx , no not-found.tsx (the last one is the subject of an earlier post on our 404 ), and no hand-written boundary.",
+      "author": "Daniel Pertu",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
@@ -15,123 +110,237 @@
       ],
       "featured": true,
       "xpReward": 53,
-      "url": "https://dev.to/hamza_abid_c2f50f67ddeed5/a-small-data-validation-pattern-for-invoice-allocations-before-they-reach-excel-1egd",
-      "image": "/images/feed/feed-c99a65c0d32c.webp",
+      "url": "https://dev.to/daniel_pertu/our-site-has-no-errortsx-and-no-global-errortsx-so-a-react-render-error-is-something-sentrys-508l",
+      "image": "/images/feed/feed-968021ed3fb1.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-b4f4965900ac",
-      "title": "Margin vs markup: the pricing mistake that quietly eats a small store's profit",
-      "excerpt": "I build Storofy, an ecommerce store builder platform and Shopify alternative for small and mid-size brands. Talking to small sellers, I keep seeing the same pricing mistake: they think margin and mark…",
-      "body": "I build Storofy, an ecommerce store builder platform and Shopify alternative for small and mid-size brands. Talking to small sellers, I keep seeing the same pricing mistake: they think margin and markup are the same number. They are not, and the difference decides whether a store actually makes money. The simple example You buy a product for $40 and sell it for $100. Profit: $60 Markup: 60 / 40 = 150% Margin: 60 / 100 = 60% Same sale, two very different percentages. Markup compares profit to your cost. Margin compares profit to the selling price, which is what your bank account feels. Where sellers lose money Say you want a 40% margin on a product that costs you $60. Many sellers add 40% markup: $60 x 1.4 = $84. But the margin on $84 is only (84 - 60) / 84 = 28.6%.",
-      "author": "Huzaifa",
+      "id": "feed-a845ed5075ac",
+      "title": "Why we removed our vector database: one store for AI agent records, and the benchmark behind it",
+      "excerpt": "We took Qdrant out of ZizkaDB and moved vector search into Postgres with pgvector. The reason is evidence, not speed. Here is the decision, the numbers, and what it means for teams that have to prove…",
+      "body": "We took Qdrant out of ZizkaDB and moved vector search into Postgres with pgvector. The reason is evidence, not speed. Here is the decision, the numbers, and what it means for teams that have to prove what their AI agents did. We removed a whole database from our product. ZizkaDB records what AI agents do, why they did it, and proves nobody changed the record afterwards. Until now, every agent event lived in two places: PostgreSQL held the event, its causal links and its hash chain, and Qdrant held a copy of its vector for semantic search. Today there is one place. Vectors are stored and searched in Postgres with pgvector, in the same row as the event they describe. Every edition runs this way now: the open-source release, ZizkaDB Cloud, and ZizkaDB Enterprise in customers' own clouds.",
+      "author": "Mir Arshad Ali Talpur",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/ihuzaifa/margin-vs-markup-the-pricing-mistake-that-quietly-eats-a-small-stores-profit-1kci",
-      "image": "/images/feed/feed-b4f4965900ac.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-43cd2bbbde35",
-      "title": "Docker Is Eating Your Disk. Here's What's Safe to Delete",
-      "excerpt": "Your laptop says the disk is almost full. You haven't downloaded anything big. Then you remember: every docker pull, every rebuild and every old project left something behind. The scary part is not cl…",
-      "body": "Your laptop says the disk is almost full. You haven't downloaded anything big. Then you remember: every docker pull, every rebuild and every old project left something behind. The scary part is not cleaning up. It's deleting the wrong thing. Three kinds of leftovers To see the totals in a terminal, run docker system df. 1. Look before you delete I built Colima Desk , a free, open-source app for Colima. Its Images page shows the size of each image and groups unused images separately. 2. Clean up images Press the prune button in the toolbar. Before anything happens, the app tells you how many images will go and how much space you get back. By default only untagged images are removed. Tick the box if you also want unused images that have a tag.",
-      "author": "Manly Beach Labs",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 46,
-      "url": "https://dev.to/necoz/docker-is-eating-your-disk-heres-whats-safe-to-delete-2548",
-      "image": "/images/feed/feed-43cd2bbbde35.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-8c91cc5bc71e",
-      "title": "The tenant came from the request body (take it from the session)",
-      "excerpt": "One customer opened another customer's invoice. The lookup asked for it by id, and nothing in that query tied the id to a tenant. The endpoint had a tenant in the request, so the code used it, and the…",
-      "body": "One customer opened another customer's invoice. The lookup asked for it by id, and nothing in that query tied the id to a tenant. The endpoint had a tenant in the request, so the code used it, and the request is exactly the part an attacker controls. Video version of this post: watch on YouTube . More short security videos on the channel: @strictmodets . The tenant is not an input In a multi-tenant app the tenant is an authorization fact: it says which slice of the data this caller may see. Authorization facts come from the session or the token the server verified, never from a field the client fills in. app . get ( \"/invoices/:id\" , async ( req , res ) =&gt; { const { tenantId } = req . body ; // the caller decides the tenant const invoice = await db . invoice .",
-      "author": "Shireff Nady",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 50,
-      "url": "https://dev.to/shireff/the-tenant-came-from-the-request-body-take-it-from-the-session-5151",
-      "image": "/images/feed/feed-8c91cc5bc71e.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-51a7c597da5d",
-      "title": "Understanding Docker Image Layers and Build Cache: What's Happening Behind a Docker Build?",
-      "excerpt": "In my previous article, I explored Docker fundamentals, including images, containers, and Docker Hub. Now that I understand the basics, I want to go one step deeper and understand what actually happen…",
-      "body": "In my previous article, I explored Docker fundamentals, including images, containers, and Docker Hub. Now that I understand the basics, I want to go one step deeper and understand what actually happens when we build a Docker image. Have you ever wondered why Docker doesn't rebuild everything every time you run docker build ? Or why changing just one line in a Dockerfile can sometimes make the build process slower? The answer lies in Docker Image Layers and Build Cache . Let's understand them step by step. 1. What Are Docker Image Layers? A Docker image is not created as one big block. It is built using multiple layers. Each instruction in a Dockerfile that changes the image's filesystem can create a new layer. For example: FROM nginx:alpine WORKDIR /usr/share/nginx/html COPY index.html .",
-      "author": "Arpit Mungone ",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 42,
-      "url": "https://dev.to/arpit_mungone_0107/understanding-docker-image-layers-and-build-cache-whats-happening-behind-a-docker-build-295c",
-      "image": "/images/feed/feed-51a7c597da5d.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-a473ad299e77",
-      "title": "WireGuard split routes that cover your own endpoint: handshake OK, tunnel dead",
-      "excerpt": "If your WireGuard client uses split routes such as 0.0.0.0/1, 128.0.0.0/1, or a long list that excludes your LAN, and the server endpoint falls inside that list, the tunnel dies in a way that looks he…",
-      "body": "If your WireGuard client uses split routes such as 0.0.0.0/1, 128.0.0.0/1 , or a long list that excludes your LAN, and the server endpoint falls inside that list, the tunnel dies in a way that looks healthy: wg show reports a recent handshake, the \"sent\" counter climbs fast, and nothing gets through. We reproduced it on a test bench and read the wg-quick source to see why 0.0.0.0/0 does not have the problem. The test bench Two Linux network namespaces, kernel 6.8.0, wireguard-tools v1.0.20210914, wg-quick on the client. Server endpoint 198.51.100.10:51820 , reached by the client through its default route ( via 10.99.0.1 ), like a VPS on the internet. Tunnel addresses: client 10.8.0.2 , server 10.8.0.1 . PersistentKeepalive = 5 .",
-      "author": "ricco020",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 53,
-      "url": "https://dev.to/ricco020/wireguard-split-routes-that-cover-your-own-endpoint-handshake-ok-tunnel-dead-n48",
-      "image": "/images/feed/feed-a473ad299e77.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-5e13a1eb9d3b",
-      "title": "PDF to Markdown: Convert Documents Without Losing Headings and Tables",
-      "excerpt": "By Aman Mishra. Originally published on Unsiloed AI. A PDF report can look correct on screen while its extracted text puts a table's revenue under the wrong quarter or joins sentences from separate co…",
-      "body": "By Aman Mishra. Originally published on Unsiloed AI . A PDF report can look correct on screen while its extracted text puts a table's revenue under the wrong quarter or joins sentences from separate columns. Converting PDF to Markdown means recovering those relationships, then expressing them as headings, paragraphs, and tables. This guide walks through a local Python conversion, an Unsiloed API workflow, and the checks that tell you whether the output is usable. Start with one representative PDF and inspect the result before converting a folder. For a document with selectable text, use the local example below as a baseline. For a managed workflow that also returns source locations, use the API example. Neither route guarantees that every heading or cell survives correctly.",
-      "author": "Unsiloed AI",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
+        "Database"
       ],
       "featured": false,
-      "xpReward": 42,
-      "url": "https://dev.to/unsiloed/pdf-to-markdown-convert-documents-without-losing-headings-and-tables-4e2g",
-      "image": "/images/feed/feed-5e13a1eb9d3b.webp",
+      "xpReward": 36,
+      "url": "https://dev.to/mir_arshadalitalpur_1b3/why-we-removed-our-vector-databaseone-store-for-ai-agent-records-and-thebenchmark-behind-it-34na",
+      "image": "/images/feed/feed-a845ed5075ac.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-0ae943495a1b",
+      "title": "Survey says Google Messages’ potential inbox fix might not go far enough for your needs",
+      "excerpt": "Readers want more order and more options.",
+      "body": "✦ TL;DR Most readers want inbox categories in Google Messages, with 73.5% of poll respondents wanting them to some degree. Just under 30% would take Google&#039;s potential two-tab Primary and Others setup as is, while 44% want more categories or richer sorting. The feature was uncovered through a teardown of the Messages app, and therefore may not launch, despite readers&#039; interest. Google Messages remains the preferred messaging app on Android devices, at least from Google’s perspective. Since Samsung shut down Samsung Messages in the US this July, Google Messages has become the go-to RCS app for most Android users. But one of its major flaws is a lack of deep organizational tools. Google is seemingly attempting to solve this.",
+      "author": "Andy Walker",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 48,
+      "url": "https://www.androidauthority.com/google-messages-inbox-categories-poll-results-3749108/",
+      "image": "/images/feed/feed-0ae943495a1b.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-eeb11fb4acd1",
+      "title": "I tried the new Android Auto redesign, and you should too. Here’s how to get it",
+      "excerpt": "The old Android Auto UI looks archaic in comparison to the redesign.",
+      "body": "Credit: Tushar Mehta / Android Authority Like many of you reading Android Authority , I’d prefer Android over iOS any day. I do, however, start questioning my love and appreciation when I see Apple CarPlay. Recently, I’ve felt envious because CarPlay feels more modern and refined, and offers more options through widgets right on the default navigation screen than Android Auto. But after years of fighting this feeling, I finally see a way out, thanks to Google finally refreshing Android Auto with a modern UI . After being announced at Google I/O 2026, Android Auto’s redesign is finally here. From an expansive Maps view and colorful accents to richer audio, the new Android Auto has much to fill the gaps from previous years.",
+      "author": "Tushar Mehta",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://www.androidauthority.com/i-tested-new-android-auto-beta-redesign-3748738/",
+      "image": "/images/feed/feed-eeb11fb4acd1.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-be1c6e55af84",
+      "title": "A Mysterious Radio Burst From Deep Space Traveled 11 Billion Years to Reach Earth",
+      "excerpt": "Astronomers traced its origins back to “cosmic noon,” a period when star formation was at its peak and half of the galaxies existing today were formed.",
+      "body": "Astronomers traced its origins back to “cosmic noon,” a period when star formation was at its peak and half of the galaxies existing today were formed.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Space. As the situation continues to evolve, professionals and enthusiasts in the space exploration and astronomy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Josef Tuček",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 48,
+      "url": "https://www.wired.com/story/a-mysterious-radio-burst-from-deep-space-traveled-11-billion-years-to-reach-earth/",
+      "image": "/images/feed/feed-be1c6e55af84.jpg",
+      "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-317d9cb9e743",
+      "title": "Keanu Reeves’ Action Masterpiece Is About to Disappear From Free Streaming",
+      "excerpt": "Watch John Wick free on Tubi before Keanu Reeves’ stylish revenge thriller leaves the service at the end of December.",
+      "body": "Action heroes usually need a world-ending threat to get moving: a bomb, a kidnapped president, maybe a villain with his finger over a very large button. But in 2014, one of the decade’s most exciting action movies started with something much smaller and far more personal. What followed was a lean, stylish revenge story that reintroduced Keanu Reeves as a force to be reckoned with, and your chance to watch it for free is running out.",
+      "author": "Sam Hill",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.polygon.com/john-wick-leaving-tubi-december-2026/",
+      "image": "/images/feed/feed-317d9cb9e743.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-3bf68644731f",
+      "title": "MongoDB warns of critical flaw enabling admin password resets",
+      "excerpt": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]",
+      "body": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Sergiu Gatlan",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
+      "image": "/images/feed/feed-3bf68644731f.jpg",
+      "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-90e38c21dc46",
+      "title": "T-Mobile’s app is warning some customers against switching to new T-Mix plans (Updated: Statement)",
+      "excerpt": "T-Life told one customer \"We don't recommend this plan for you,\" citing the promotions they could lose.",
+      "body": "✦ TL;DR T-Mobile&#039;s T-Life app told one existing customer &quot;We don&#039;t recommend this plan for you&quot; when they looked at T-Mix plans. It says T-Mix More and T-Mix Loaded have fewer Picks than they&#039;d need to keep their promotions, but they can still switch. The screenshots come from one account, so it&#039;s unclear how many customers see the warning. We&#039;ve asked T-Mobile for comment. Update, December 24, 2026 (04:48 AM ET): T-Mobile has confirmed the T-Life messages and says they have been live since T-Mix launched nationally. You can read T-Mobile’s full response . Original article, December 23, 2026 (04:00 AM ET): T-Mobile’s own app is warning some customers against switching to its new T-Mix plans.",
+      "author": "Aamir Siddiqui",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.androidauthority.com/t-mobile-t-life-app-t-mix-plan-warning-3749529/",
+      "image": "/images/feed/feed-90e38c21dc46.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-c2b756ff215b",
+      "title": "The Legend of Vox Machina Sets Official Release Date for Fifth and Final Season",
+      "excerpt": "Vox Machina will return to Prime Video for one final time with its fifth season in April 2027.",
+      "body": "Prime Video's The Legend of Vox Machina is often described as the best Dungeons & Dragons screen adaptation ever, and with good reason. Based on Critical Role 's hit actual-play D&D show and animated by Titmouse, The Legend of Vox Machina takes all the elements that make the fantasy tabletop role-playing game so popular and brings them to life with colorful, fast-paced animation and great voice acting.",
+      "author": "Francesco Cacciatore",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 31,
+      "url": "https://www.polygon.com/the-legend-of-vox-machina-final-season-5-release-date/",
+      "image": "/images/feed/feed-c2b756ff215b.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-6076be0a9bfd",
+      "title": "T-Mobile confirms its app advises against T-Mix if it thinks you’re already on the best plan",
+      "excerpt": "The carrier tells us the T-Life warning isn't new, and explains when you can keep your phone promotions.",
+      "body": "✦ TL;DR T-Mobile says T-Life advises against T-Mix when it believes a customer is already on the best plan for their account. The carrier tells Android Authority that the messages have been live since T-Mix launched nationally. Customers who switch can keep eligible device promotions, but only if they have enough Picks to carry them over. T-Mobile has confirmed that its T-Life app advises some customers against switching to a T-Mix plan when it believes they’re already on the best plan for their account. The carrier also tells Android Authority that these messages have been live since T-Mix launched nationally, so they aren’t a recent addition. We recently reported that T-Life was warning a customer against T-Mix , based on screenshots shared on Reddit.",
+      "author": "Aamir Siddiqui",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://www.androidauthority.com/t-mobile-t-mix-t-life-warning-statement-3749745/",
+      "image": "/images/feed/feed-6076be0a9bfd.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-a2af8855d28f",
+      "title": "Tesla makes its first Cybercab delivery to an external customer",
+      "excerpt": "Tesla delivered its first Cybercab for personal use, a bit more than a month after it started taking orders.",
+      "body": "Tesla delivered its first Cybercab for personal use, a bit more than a month after it started taking orders.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Mariella Moon)",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://www.engadget.com/2356143/tesla-first-cybercab-delivery-external-customer/",
+      "image": "/images/feed/feed-a2af8855d28f.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-35dd9afa886d",
+      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+      "excerpt": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure.…",
+      "body": "Cybersecurity researchers have disclosed details of a coordinated campaign that's abusing Hugging Face repositories to devise various ways to target artificial intelligence (AI) model infrastructure. According to JFrog, the campaign involves more than 40 systematically named repositories featuring malicious pickle payloads, crafted model files, malformed SafeTensors objects, and probes for",
+      "author": "info@thehackernews.com (The Hacker News)",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+      "image": "/images/feed/feed-35dd9afa886d.jpg",
+      "source": "The Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-9175e6d99cc1",
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "excerpt": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are liste…",
+      "body": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information.",
+      "author": "info@thehackernews.com (The Hacker News)",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Exploit"
+      ],
+      "featured": false,
+      "xpReward": 45,
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "image": "/images/feed/feed-9175e6d99cc1.jpg",
+      "source": "The Hacker News",
       "isLive": true
     },
     {
@@ -147,7 +356,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 37,
       "url": "https://www.polygon.com/da-vinci-code-tom-hanks-leaving-netflix/",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/05/screenshot-2026-05-18-at-5-17-03-pm.png",
       "source": "Polygon",
@@ -166,7 +375,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 45,
       "url": "https://www.polygon.com/harry-potter-tv-show-boycotts/",
       "image": "/images/feed/feed-e5bf36aee5e7.jpg",
       "source": "Polygon",
@@ -185,7 +394,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 34,
       "url": "https://www.polygon.com/disco-elysium-final-cut-steam-winter-sale/",
       "image": "/images/feed/feed-438932ec98c4.jpg",
       "source": "Polygon",
@@ -204,7 +413,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 51,
       "url": "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use/",
       "image": "/images/feed/feed-a007fb74e056.jpg",
       "source": "Engadget",
@@ -223,7 +432,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 54,
       "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
       "image": "/images/feed/feed-41727338b679.jpg",
       "source": "The Hacker News",
@@ -244,7 +453,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 54,
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
       "image": "/images/feed/feed-2c33a5155588.jpg",
       "source": "The Hacker News",
@@ -263,7 +472,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 53,
       "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
@@ -282,7 +491,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 54,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
       "image": "/images/feed/feed-e1d79ac93eaa.jpg",
       "source": "NASA Breaking News",
@@ -301,7 +510,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 33,
       "url": "https://www.polygon.com/best-jumanji-movies-dwayne-johnson-the-rock-vs-robin-williams/",
       "image": "/images/feed/feed-0e1b79379bfa.jpg",
       "source": "Polygon",
@@ -320,7 +529,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 42,
       "url": "https://www.polygon.com/sonic-the-hedgehog-streaming-paramount-plus-december-2026/",
       "image": "/images/feed/feed-ad2682505539.jpg",
       "source": "Polygon",
@@ -339,7 +548,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 53,
       "url": "https://cleantechnica.com/2026/12/23/ukraine-spacex-statement-elon-musk-congress-investigation/",
       "image": "/images/feed/feed-0ce86dd86a27.jpg",
       "source": "CleanTechnica",
@@ -358,7 +567,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 36,
       "url": "https://cleantechnica.com/2026/12/23/us-solar-industry-cheers-passage-of-the-farm-bill/",
       "image": "/images/feed/feed-7797f7d6bbc2.jpg",
       "source": "CleanTechnica",
@@ -377,48 +586,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 45,
       "url": "https://cleantechnica.com/2026/12/23/american-solar-energy-society-opens-call-for-participation-for-solar-2027/",
       "image": "/images/feed/feed-98f7f21de315.jpg",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-e35ef99b692c",
-      "title": "27 Years Since its Launch, LEGO Racers Just Got New Tracks",
-      "excerpt": "Fan-made modern recreation of LEGO Racers partners with original developers, using source material from the original development.",
-      "body": "The team behind a fan-made recreation of 1999’s LEGO Racers released earlier this year has added new tracks to the game, working in conjunction with members of the original development team and using source material from LEGO Racers’ development back in the late ’90s. Project spokesperson NavigatorSharp has described the update via Reddit , noting it adds four new tracks, a new vehicle builder, eight-player multiplayer, and more. NavigatorSharp also notes that original LEGO Racers artist Pete McLennon was particularly generous with his time. The four new tracks, described as “lovingly textured and detailed by hand”, are called Monkey Head Mountain, High-Way Temple, Storm Surge Speedway and Temporal Trek.",
-      "author": "Luke Reilly",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://www.ign.com/articles/27-years-since-its-launch-lego-racers-just-got-new-tracks",
-      "image": "/images/feed/feed-e35ef99b692c.jpg",
-      "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-1a8b949c83a8",
-      "title": "GTA 6’s most unlikely rival didn’t even exist when it challenged Rockstar",
-      "excerpt": "Volvy's Adventure: Reslimed started as a Devolver Digital joke tweet that went head to head with Grand Theft Auto 6's historic release date.",
-      "body": "Let’s say, instead of being the “remaster of the original remake of the unreleased action-platformer starring the most famous video game mascot of all time,” that Volvy’s Adventure: Reslimed was a tremendous gag that also happened to be one of the year’s slickest retro platformers. Let’s just say that was the case.",
-      "author": "Matt Patches",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://www.polygon.com/volvys-adventure-reslimed-gta-6-gag-devolver-digital/",
-      "image": "/images/feed/feed-1a8b949c83a8.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -434,7 +605,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 30,
       "url": "https://electrek.co/2026/12/23/another-myth-busted-19-of-19-chinese-cars-scored-5-stars-on-euro-ncap/",
       "image": "/images/feed/feed-f1a8954ebc34.jpg",
       "source": "Electrek",
@@ -453,7 +624,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 40,
       "url": "https://insideevs.com/news/819973/tesla-cybercab-delivery-charging-supercharging/",
       "image": "/images/feed/feed-6aaa92a55e2e.jpg",
       "source": "InsideEVs",
@@ -472,7 +643,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 32,
       "url": "https://electrek.co/2026/12/23/sweden-has-a-clever-way-to-get-more-solar-power-when-the-sun-is-low/",
       "image": "/images/feed/feed-3dd0aeed45f1.jpg",
       "source": "Electrek",
@@ -491,7 +662,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 48,
       "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
       "image": "/images/feed/feed-dc3dd2e493e6.jpg",
       "source": "NASA Breaking News",
@@ -510,29 +681,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 33,
       "url": "https://www.androidauthority.com/aether-android-apps-macos-without-emulator-3749865/",
       "image": "/images/feed/feed-23cb59d4b60c.jpg",
       "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-1b55f2e4c020",
-      "title": "OpenAI is dropping Intel Mac support for ChatGPT and Codex next month",
-      "excerpt": "OpenAI has announced that its ChatGPT app and Codex tools will drop official support for Intel-based Macs next month. Here are the details. more…",
-      "body": "OpenAI has announced that its ChatGPT app and Codex tools will drop official support for Intel-based Macs next month. Here are the details. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Marcus Mendes",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 42,
-      "url": "https://9to5mac.com/2026/12/23/openai-is-dropping-intel-mac-support-for-chatgpt-and-codex-next-month/",
-      "image": "/images/feed/feed-1b55f2e4c020.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -548,7 +700,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 30,
       "url": "https://electrek.co/2026/12/23/americas-most-affordable-new-ev-is-finally-rolling-off-the-assembly-line-video/",
       "image": "/images/feed/feed-12a16b9e31e0.jpg",
       "source": "Electrek",
@@ -567,7 +719,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 36,
       "url": "https://electrek.co/2026/12/23/us-air-force-is-using-solar-panels-that-can-outsmart-shade/",
       "image": "/images/feed/feed-7ad978d6128b.jpg",
       "source": "Electrek",
@@ -586,86 +738,10 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 40,
       "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
       "image": "/images/feed/feed-629c553256e7.jpg",
       "source": "The Verge",
-      "isLive": true
-    },
-    {
-      "id": "feed-e89d8b68a1a0",
-      "title": "Here’s every Emmy, Grammy, Oscar, and Tony Apple TV won in 2026",
-      "excerpt": "Apple TV had a stellar 2026, with its series and movies winning nearly 300 awards. That included the Broadway adaptation of Schmigadoon! winning a Tony in June, finally landing Apple TV an EGOT status…",
-      "body": "Apple TV had a stellar 2026, with its series and movies winning nearly 300 awards. That included the Broadway adaptation of Schmigadoon! winning a Tony in June, finally landing Apple TV an EGOT status. Here’s every Emmy, Grammy, Oscar, and Tony the platform took home this year. more…",
-      "author": "Marcus Mendes",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://9to5mac.com/2026/12/23/heres-every-emmy-grammy-oscar-and-tony-apple-tv-won-in-2026/",
-      "image": "/images/feed/feed-e89d8b68a1a0.jpg",
-      "source": "9to5Mac",
-      "isLive": true
-    },
-    {
-      "id": "feed-b0bfaa08ad63",
-      "title": "Apple details age assurance requirements for California, Alabama rollout paused",
-      "excerpt": "Apple has shared an update on compliance with new age assurance laws taking effect in 2027. The company is introducing changes for Apple Accounts in California on January 1, while noting a pause on pl…",
-      "body": "Apple has shared an update on compliance with new age assurance laws taking effect in 2027. The company is introducing changes for Apple Accounts in California on January 1, while noting a pause on pl — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Zac Hall",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://9to5mac.com/2026/12/23/apple-details-age-assurance-requirements-for-california-alabama-rollout-paused/",
-      "image": "/images/feed/feed-b0bfaa08ad63.jpg",
-      "source": "9to5Mac",
-      "isLive": true
-    },
-    {
-      "id": "feed-8c5c902336da",
-      "title": "Roku is pushing Fox streaming apps hard on home screen after $22 billion acquistion",
-      "excerpt": "It hasn’t taken long for Roku’s new owner to make its presence felt.",
-      "body": "✦ TL;DR Some Roku users now see free-trial promotions for Fox Nation and Fox One in the Top Picks for You row. The placement comes soon after Fox completed its $22 billion purchase of Roku. Hiding recommendation rows in Settings may remove them, though some users say the option is missing. Credit: Roku When Fox announced its $22 billion acquisition of Roku back in June, we speculated that you might start seeing more of the broadcaster’s content on your home screen. Just over a month after the deal went through, some Roku users are finding Fox’s streaming services among their top recommendations. According to Cord Cutters News , promotions for free trials of Fox Nation and Fox One are appearing directly in the Top Picks for You section of the Roku home screen.",
-      "author": "Matt Horne",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 54,
-      "url": "https://www.androidauthority.com/roku-home-screen-promoting-fox-3749859/",
-      "image": "/images/feed/feed-8c5c902336da.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-b821d5ee2a03",
-      "title": "Ways you can improve your Google search results",
-      "excerpt": "Finding what you're looking for on Google doesn't have to be a pain. Just implement a few of these tricks, and you'll get a more refined pull of search results.",
-      "body": "Finding what you're looking for on Google doesn't have to be a pain. Just implement a few of these tricks, and you'll get a more refined pull of search results.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Gabriela Vătu)",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://www.engadget.com/2349483/google-search-tricks-to-improve-results/",
-      "image": "/images/feed/feed-b821d5ee2a03.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -681,7 +757,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 53,
       "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
       "image": "/images/feed/feed-b7f835a33bb9.jpg",
       "source": "BleepingComputer",
@@ -700,29 +776,10 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 44,
       "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
       "image": "/images/feed/feed-5cce2f81bf86.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-e13062b5efe5",
-      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
-      "excerpt": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was laun…",
-      "body": "Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was launched in October 2026. In total, OSS Scanner is estimated to have sent 85,077 vulnerability reports as of December 15, 2026. Across all patches, the median time to fix was 6.6 days across all",
-      "author": "info@thehackernews.com (The Hacker News)",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-      "image": "/images/feed/feed-e13062b5efe5.jpg",
-      "source": "The Hacker News",
       "isLive": true
     },
     {
@@ -738,7 +795,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 30,
       "url": "https://www.space.com/entertainment/space-movies-shows/avengers-doomsday-mid-credits-and-post-credits-scenes-explained",
       "image": "/images/feed/feed-a1feb150a4c7.jpg",
       "source": "Space.com",
@@ -757,30 +814,10 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 42,
       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "image": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-91447f062442",
-      "title": "W3C resets all account passwords after hackers breach its systems",
-      "excerpt": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
-      "body": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Hacker, Breach. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Bill Toulas",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Hacker",
-        "Breach"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-      "image": "/images/feed/feed-91447f062442.jpg",
-      "source": "BleepingComputer",
       "isLive": true
     },
     {
@@ -805,25 +842,6 @@
       "isLive": true
     },
     {
-      "id": "feed-800bb5dd8a5e",
-      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
-      "excerpt": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
-      "body": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Security. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Zack Whittaker",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Security"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "image": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800",
-      "source": "TechCrunch",
-      "isLive": true
-    },
-    {
       "id": "feed-76ce812b1a08",
       "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
       "excerpt": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward…",
@@ -836,30 +854,10 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 37,
       "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
       "image": "/images/feed/feed-76ce812b1a08.jpg",
       "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-51f2bd22d2a7",
-      "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
-      "excerpt": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
-      "body": "On Dec. 15, 2026 at NASA’s Armstrong Flight Research Center in southern California, the agency's X-59 quiet supersonic research aircraft took off on its 50th flight test. (Image credit: NASA/Jim Ross) The future of quiet but quick air flight in the United States reached a milestone, setting the stage for a new year of tests. What is it? On Dec. 15, 2026 at NASA’s Armstrong Flight Research Center in southern California, the agency's X-59 quiet supersonic research aircraft took off on its 50th test flight.",
-      "author": " Robert Z. Pearlman ",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa",
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
-      "image": "/images/feed/feed-51f2bd22d2a7.jpg",
-      "source": "Space.com",
       "isLive": true
     },
     {
@@ -875,7 +873,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 44,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
       "image": "/images/feed/feed-99ae54d610cd.jpg",
       "source": "The Verge",
@@ -894,7 +892,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 43,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "image": "/images/feed/feed-0934072a876a.jpg",
       "source": "The Verge",
@@ -913,7 +911,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 42,
       "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
       "image": "/images/feed/feed-08c83fbb6053.jpg",
       "source": "Wired",
@@ -932,7 +930,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 47,
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "image": "/images/feed/feed-77d701e99377.png",
       "source": "OpenAI Blog",
@@ -940,16 +938,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: A small data-validation pattern for invoice allocations before they reach Excel",
-    "DEV.TO: Margin vs markup: the pricing mistake that quietly eats a small store's profit",
-    "DEV.TO: Docker Is Eating Your Disk. Here's What's Safe to Delete",
-    "DEV.TO: The tenant came from the request body (take it from the session)",
-    "DEV.TO: Understanding Docker Image Layers and Build Cache: What's Happening Behind a Docker Build?",
-    "DEV.TO: WireGuard split routes that cover your own endpoint: handshake OK, tunnel dead",
-    "DEV.TO: PDF to Markdown: Convert Documents Without Losing Headings and Tables",
-    "POLYGON: The Da Vinci Code was ahead of its time in one brilliant way",
-    "POLYGON: HBO's Harry Potter Series Quietly Faces a New Kind of Pushback",
-    "POLYGON: Steam Officially Makes 10/10 RPG 90% Off For A Limited Time"
+    "DEV.TO: From 50k to 15 Messages/Minute",
+    "DEV.TO: 三丰云免费云服务器实测：新增负载观察与故障自救，回应常见疑问",
+    "DEV.TO: I broke 82 things in a demo shop and ran three link checkers on it",
+    "DEV.TO: Self-Host Actual Budget in Docker and Sync It With Android",
+    "DEV.TO: Same purchase, different request: why duplicate prevention in agent payments must be about purchases",
+    "DEV.TO: Our site has no error.tsx and no global-error.tsx, so a React render error is something Sentry's own SDK says it will not hear about",
+    "DEV.TO: Why we removed our vector database: one store for AI agent records, and the benchmark behind it",
+    "ANDROID AUTHORITY: Survey says Google Messages’ potential inbox fix might not go far enough for your needs",
+    "ANDROID AUTHORITY: I tried the new Android Auto redesign, and you should too. Here’s how to get it",
+    "WIRED: A Mysterious Radio Burst From Deep Space Traveled 11 Billion Years to Reach Earth"
   ],
   "sectionVideos": {}
 }
