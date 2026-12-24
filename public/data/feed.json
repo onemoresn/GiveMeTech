@@ -1,31 +1,12 @@
 {
-  "fetchedAt": "2026-12-24T15:12:43.784Z",
+  "fetchedAt": "2026-12-24T16:14:15.071Z",
   "articles": [
     {
-      "id": "feed-e5b89f4369ba",
-      "title": "Reading real temperatures from a USB thermal camera in Python, and why Windows kept breaking it",
-      "excerpt": "A thermal camera is one of the quickest ways to find a shorted component on a motherboard. Mine is an HTI HT-203U-I, a small USB camera with a 256x192 sensor. I could not find a Windows application fo…",
-      "body": "A thermal camera is one of the quickest ways to find a shorted component on a motherboard. Mine is an HTI HT-203U-I, a small USB camera with a 256x192 sensor. I could not find a Windows application for it, so I went the Python and OpenCV way. Reading real temperatures takes a few lines. Getting Windows to hand over the raw data took much longer, because the setting that fixed it in June was the one that broke it in August. It is a webcam with a double frame In the Windows Camera app it shows up as an ordinary webcam with a grey picture, so it speaks standard USB video. The interesting part is the frame size. The sensor has 192 rows and the frame has 384: Rows 0 to 191: the picture you see. Rows 192 to 383: the temperature of every pixel, as a 16-bit number, low byte first.",
-      "author": "Stefan",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Python"
-      ],
-      "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/itperoti/reading-real-temperatures-from-a-usb-thermal-camera-in-python-and-why-windows-kept-breaking-it-395o",
-      "image": "/images/feed/feed-e5b89f4369ba.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-4a5844143a1a",
-      "title": "How to turn a Linux mini-PC into a private home cloud",
-      "excerpt": "If you already have a Linux PC sitting at home, you don't necessarily need another dedicated machine or a new operating system to start a homelab. After experimenting with projects such as CasaOS and…",
-      "body": "If you already have a Linux PC sitting at home, you don't necessarily need another dedicated machine or a new operating system to start a homelab. After experimenting with projects such as CasaOS and Umbrel, I wanted a simpler way to manage everyday tasks without switching between a Docker dashboard, a file browser, a terminal, and a system monitor. That's why I built Homeio , an open-source web desktop for home servers, licensed under AGPL-3.0. In this guide, I'll show you how to get started with Homeio 2.1. The goal is to create a home server you can actually use every day. 1. Choose your hardware and install method A mini-PC, an old desktop or a Raspberry Pi running a supported 64-bit Linux distribution is a good starting point.",
-      "author": "Ahmed TABIB",
+      "id": "feed-06f41c301e35",
+      "title": "Four trades, one fee. Why two loss counts?",
+      "excerpt": "Four trades go in. Label them by gross P&L and you get one loss; label them by net P&L after fees and you get two. All numbers below are a hypothetical worked example, not from a backtest or a live ru…",
+      "body": "Four trades go in. Label them by gross P&amp;L and you get one loss; label them by net P&amp;L after fees and you get two. All numbers below are a hypothetical worked example, not from a backtest or a live run. The whole gap comes from row 2, a trade that exits at exactly its entry price. row entry exit qty fee gross net 1 100 102 1 0.2 +2.0 +1.8 2 101 101 1 0.2 0.0 -0.2 3 103 101 1 0.2 -2.0 -2.2 4 100 103 1 0.2 +3.0 +2.8 Two reasonable rules give 1 loss and 2 losses Rule A calls a trade breakeven when gross == 0 . On this table it gives 2 wins, 1 breakeven and 1 loss. Rule B calls a trade a loss when net &lt; 0 , where net is gross minus the fee. On the same table it gives 2 wins, 0 breakeven and 2 losses.",
+      "author": "AlgoRover",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
@@ -33,18 +14,94 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/ahmed_tabib_ts/how-to-turn-a-linux-mini-pc-into-a-private-home-cloud-5h9c",
-      "image": "/images/feed/feed-4a5844143a1a.webp",
+      "xpReward": 46,
+      "url": "https://dev.to/algorover1/four-trades-one-fee-why-two-loss-counts-3aa7",
+      "image": "/images/feed/feed-06f41c301e35.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-747368e688f5",
-      "title": "https://cfgenius.app",
-      "excerpt": "I made CFGenius as a free collection of utilities for gamers, mainly focused on CS2. It includes a Pro Config Mixer to combine settings from different professional players, a crosshair generator and v…",
-      "body": "I made CFGenius as a free collection of utilities for gamers, mainly focused on CS2. It includes a Pro Config Mixer to combine settings from different professional players, a crosshair generator and visibility analyzer, buy binds generator, mouse sensitivity analyzer, cross-game sensitivity converter, hardware bottleneck analyzer and a monitor testing suite. Everything is free to use without an account. I'm still actively improving the website, fixing bugs, adding new features and updating existing tools. It's currently running on free hosting, so you might notice some occasional slowdowns, but I'm working on improving performance as the project grows. Check it out and let me know what you think. I'd appreciate any feedback!",
-      "author": "Zak0001",
+      "id": "feed-5ae7f76f519f",
+      "title": "My AI PDF form detector was wrong half the time. Asking for pixels helped fix it",
+      "excerpt": "Filling a PDF from code is easy, as long as the PDF has form fields: import fs from \"node:fs\"; import { PDFDocument } from \"pdf-lib\"; const pdf = await PDFDocument.load(fs.readFileSync(\"form.pdf\")); c…",
+      "body": "Filling a PDF from code is easy, as long as the PDF has form fields: import fs from \"node:fs\" ; import { PDFDocument } from \"pdf-lib\" ; const pdf = await PDFDocument . load ( fs . readFileSync ( \"form.pdf\" ) ) ; const form = pdf . getForm ( ) ; form . getTextField ( \"fullName\" ) . setText ( \"Jane Smith\" ) ; form . getCheckBox ( \"agree\" ) . check ( ) ; form . flatten ( ) ; fs . writeFileSync ( \"filled.pdf\" , await pdf . save ( ) ) ; Then someone sends you a form that is just lines and text. It looks like a form, but form.getFields() returns an empty array. There is nothing to fill. I'm building Doc2api , which turns PDF forms into an API, so I needed to find the fields on those flat PDFs. This is what went wrong, and what fixed it.",
+      "author": "Daniel Adetoyinbo",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 36,
+      "url": "https://dev.to/daniel_adetoyinbo_0f81e5e/my-ai-pdf-form-detector-was-wrong-half-the-time-asking-for-pixels-helped-fix-it-2kb8",
+      "image": "/images/feed/feed-5ae7f76f519f.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-537e5fa27b2c",
+      "title": "Why Post-it Notes Flopped Until People Could Hold One",
+      "excerpt": "For founders and makers whose product is hard to explain: why the pitch sometimes fails where a free sample wins, and how to get your thing into strangers' hands sooner. There's a pad of sticky notes…",
+      "body": "For founders and makers whose product is hard to explain: why the pitch sometimes fails where a free sample wins, and how to get your thing into strangers' hands sooner. There's a pad of sticky notes on my desk right now. Yellow, a bit crumpled, half covered in reminders I'll ignore. It's hard to picture a world where nobody wanted these. But in 1977 that was roughly the case. 3M tested the notes in a few cities, and the launch went badly. The ads had to explain paper that sticks a little and comes off clean, and people didn't see why they'd need it. Then in 1978 the company tried something else. It stopped explaining and started giving them away, flooding one city, Boise, with free samples. Most people who tried them wanted more. The product hadn't changed.",
+      "author": "Serghei Pogor",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/sergheipogor/why-post-it-notes-flopped-until-people-could-hold-one-4na4",
+      "image": "/images/feed/feed-537e5fa27b2c.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-0827f487bf00",
+      "title": "display: none hides the image. It doesn't stop the download",
+      "excerpt": "Your hero has an asymmetric grid of images on desktop. On a phone it stacks, and one of those images has to go. So you write a media query, set display: none, and check the layout. Clean. Now open the…",
+      "body": "Your hero has an asymmetric grid of images on desktop. On a phone it stacks, and one of those images has to go. So you write a media query, set display: none , and check the layout. Clean. Now open the Network panel. The image is still there, downloaded in full, and nobody will ever see it. That's the starting point of Sid Vishnoi's HTMHell Advent Calendar piece. display: none is a rendering decision. It takes the box out of layout. It does nothing to the fetch an &lt;img&gt; already kicked off. Vishnoi works through the options that do stop the request, and each one fits a different kind of image. Decorative image? Move it into CSS If the image is pure decoration, make it a background.",
+      "author": "Leo",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 48,
+      "url": "https://dev.to/leobaniak/display-none-hides-the-image-it-doesnt-stop-the-download-47e2",
+      "image": "/images/feed/feed-0827f487bf00.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-df6418465516",
+      "title": "I Got Claude, Codex and Antigravity to Work as One Team",
+      "excerpt": "I use more than one AI every day. Each of them is good at the job. The problem was me: I was the messenger. I told Claude something, then told Codex the same thing, then Antigravity, and by the next m…",
+      "body": "I use more than one AI every day. Each of them is good at the job. The problem was me: I was the messenger. I told Claude something, then told Codex the same thing, then Antigravity, and by the next morning I was doing it again. So I built ECX . Now they read the same notes, write to each other, and take one goal as a team. I say yes or no at the end. How it used to be. Tell one, and they all know I tell Claude that the site ships on Friday. Later I ask Codex when it ships, and it says Friday. I never pasted anything. Both of them read the same place: a folder of plain Markdown notes on my own computer. ECX runs no server and needs no account. The notes are normal files, so they are mine whatever tool I use next year. How it is now. The app shows you that memory.",
+      "author": "Saksham Arora ",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 40,
+      "url": "https://dev.to/nerfsaksham/i-got-claude-codex-and-antigravity-to-work-as-one-team-4337",
+      "image": "/images/feed/feed-df6418465516.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-050f8b829d99",
+      "title": "We just put nyxsynth-mcp on PyPI: 1-line AI agent spend limits and HTTP 402 demo (zero dependencies)",
+      "excerpt": "If you are building autonomous AI agents right now, handing a bot an open USD credit card or shared API key fails in two ways: One stuck retry loop or prompt injection drains your balance in minutes.…",
+      "body": "If you are building autonomous AI agents right now, handing a bot an open USD credit card or shared API key fails in two ways: One stuck retry loop or prompt injection drains your balance in minutes. Most developers outside the US (across Africa, India, Southeast Asia, and Latin America) cannot just spin up USD corporate cards for 20 autonomous agents anyway. We just published nyxsynth-mcp ( v0.2.3 ) on PyPI (and synced it into the Official MCP Registry with native uvx + Docker support) so any Python developer can test hard agent spend caps, recipient allowlists, and a one-call kill switch in one line with zero external dependencies.",
+      "author": "NyxSynth",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
@@ -53,74 +110,17 @@
       ],
       "featured": true,
       "xpReward": 41,
-      "url": "https://dev.to/zak0001/httpscfgeniusapp-47c",
-      "image": "/images/feed/feed-747368e688f5.webp",
+      "url": "https://dev.to/nyxsynth/we-just-put-nyxsynth-mcp-on-pypi-1-line-ai-agent-spend-limits-and-http-402-demo-zero-dependencies-3mhg",
+      "image": "/images/feed/feed-050f8b829d99.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8a1ca6f0155d",
-      "title": "Don't hardcode 9.5: store grade conversion rules as data",
-      "excerpt": "Search for \"CGPA to percentage\" and you will find many calculators that do this: const percentage = cgpa * 9.5; For a lot of Indian university students, that is the wrong answer. There is no national…",
-      "body": "Search for \"CGPA to percentage\" and you will find many calculators that do this: const percentage = cgpa * 9.5 ; For a lot of Indian university students, that is the wrong answer. There is no national formula. Each university sets its own rule, and the rule can change. I collected the official documents for eight universities. Here is what a CGPA of 8.0 becomes at three of them: University Rule Result AKTU (CGPA - 0.75) x 10 72.5% JNTU Hyderabad (CGPA - 0.5) x 10 75% University of Calcutta CGPA x 10 80% Same CGPA, 7.5 points apart. If a form asks for 75%, one of these students is turned away. And cgpa * 9.5 gives 76%, which matches none of them.",
-      "author": "Medhya",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/medhya/dont-hardcode-95-store-grade-conversion-rules-as-data-28n9",
-      "image": "/images/feed/feed-8a1ca6f0155d.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-fce73136817a",
-      "title": "Why 'Desired Salary / 2,080' Makes Freelance Devs Broke (and the Zero-Signup Math Tool I Built to Fix It)",
-      "excerpt": "Most developers who go freelance make the exact same math mistake on day one: \"I want to make $100,000/year. There are 2,080 working hours in a year. So I should charge $48/hour.\" If you actually char…",
-      "body": "Most developers who go freelance make the exact same math mistake on day one: \"I want to make $100,000/year. There are 2,080 working hours in a year. So I should charge $48/hour .\" If you actually charge $48/hour, you won't take home $100,000. You'll take home roughly $42,000 to $52,000 , work 50-hour weeks, and burn out before Q3. The 4 Hidden Leaks That Destroy Your Real Rate You can't bill 2,080 hours a year. Once you subtract 4 weeks of vacation, sick days, public holidays, and the ~30–35% of your week spent on sales, scoping, invoicing, and admin, realistic billable utilization is ~1,150 to 1,250 hours/year (roughly 25–28 billable hours/week). Self-employment taxes and social contributions. In the US, add self-employment tax on top of income tax.",
-      "author": "chahin klouche",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/chahin_klouche/why-desired-salary-2080-makes-freelance-devs-broke-and-the-zero-signup-math-tool-i-built-to-4p5i",
-      "image": "/images/feed/feed-fce73136817a.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-0674b9226fa0",
-      "title": "Valid JSON Isn't Proof: How Sentry Traces Exposed Wasted Retries in a Tiny Local Citation Agent",
-      "excerpt": "Prepared for the Sentry Agent Tracing Challenge. This is a small, reproducible experiment directed by a human participant. An AI assistant implemented, tested, recorded, and drafted the experiment; th…",
-      "body": "Prepared for the Sentry Agent Tracing Challenge . This is a small, reproducible experiment directed by a human participant. An AI assistant implemented, tested, recorded, and drafted the experiment; the contribution is disclosed here. What I Built A citation can be syntactically valid, point to a real source, and still fail to prove the claim. Evidence Gate is a small experiment for developers whose agents must return a claim and its evidence together. Instead of asking another model to judge the first one, we put a deterministic evidence validator between the model response and the accepted answer. The harness runs Qwen2.5-0.5B-Instruct (Q4_K_M) in Python with llama-cpp-python 0.3.38 on a CPU. There is no hosted model API.",
-      "author": "EstellaD",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/estellad/valid-json-isnt-proof-how-sentry-traces-exposed-wasted-retries-in-a-tiny-local-citation-agent-1bi8",
-      "image": "/images/feed/feed-0674b9226fa0.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-323d3733c26b",
-      "title": "How to automatically calculate equipment loan due dates in MySQL?",
-      "excerpt": "I am developing an equipment loan management database using MySQL and phpMyAdmin. The database contains three related tables: UserList, EquipList, and Loan. My main question is about automatically cal…",
-      "body": "I am developing an equipment loan management database using MySQL and phpMyAdmin. The database contains three related tables: UserList, EquipList, and Loan. My main question is about automatically calculating and updating equipment loan due dates using a STORED generated column. 1. Creating the database tables The UserList table stores user information, the EquipList table stores equipment identifiers, and the Loan table stores borrowing records.",
-      "author": "JamesWilson",
+      "id": "feed-3d507cfb56c1",
+      "title": "Stop asking \"would you use this?\" — ask what they did last week",
+      "excerpt": "\"Would you use this?\" is the most common question in customer discovery and one of the least useful. It costs the person nothing to say yes, so most people do. The answer is a prediction about a ficti…",
+      "body": "\"Would you use this?\" is the most common question in customer discovery and one of the least useful. It costs the person nothing to say yes, so most people do. The answer is a prediction about a fictional version of themselves, and people are famously bad at predicting themselves. The alternative is to ask about a specific behavior that already happened. You are not trying to discover whether they would do something. You are trying to find out what they did — and what that cost them. Ask about the last time, not the general case \"Have you ever had this problem?\" invites a plausible story. \"When was the last time it happened?\" invites a date. If they can name a date, you have something to work with: what happened, what they tried, who else was involved, what it cost.",
+      "author": "Copero",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,125 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 45,
-      "url": "https://dev.to/james_wilson11/how-to-automatically-calculate-equipment-loan-due-dates-in-mysql-3b18",
-      "image": "/images/feed/feed-323d3733c26b.webp",
+      "xpReward": 44,
+      "url": "https://dev.to/copero_games/stop-asking-would-you-use-this-ask-what-they-did-last-week-3c1o",
+      "image": "/images/feed/feed-3d507cfb56c1.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-12b516582d26",
+      "title": "Toyota’s egg-shaped minivan could be making a comeback, this time as an EV",
+      "excerpt": "Toyota’s quirky, egg-shaped minivan could be getting a second life, and this time, it might be going electric. more…",
+      "body": "Toyota’s quirky, egg-shaped minivan could be getting a second life, and this time, it might be going electric. more — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ev. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Peter Johnson",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Ev"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://electrek.co/2026/12/24/toyotas-egg-shaped-minivan-could-return-as-an-ev/",
+      "image": "/images/feed/feed-12b516582d26.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-194037658227",
+      "title": "My favorite 'Christmas Star' is back, but why is it flashing red and blue?",
+      "excerpt": "Sirius, the brightest star in the night sky, puts on a scintillating show at this time of year. Here's why.",
+      "body": "Each year, there's a discussion about the original inspiration for the Christmas star, otherwise known as the Star of Bethlehem , which led the Magi to the infant Christ. Was it a planet, or a conjunction of planets? Could it perhaps have been a very bright comet? Or was the entire story not based on fact at all? Either way, I've always thought Sirius — the brightest star in the night sky, and one that becomes unmistakable in late December — makes a better Christmas star than anything perched on top of a tree. Although I suspect I'm in the minority. Earlier this week, I was outside at night under a crisp, clear sky and noticed Sirius flashing red, blue and occasionally green low in the southeast.",
+      "author": " Jamie Carter ",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 45,
+      "url": "https://www.space.com/stargazing/my-favorite-christmas-star-is-back-but-why-is-it-flashing-red-and-blue",
+      "image": "/images/feed/feed-194037658227.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-f5ea47c1347f",
+      "title": "Samsung's new mobile chief says he will put existing Galaxy users first",
+      "excerpt": "As he takes over from TM Roh, the newly appointed Won-Joon Choi says he wants to get people excited about upgrading their phones again.",
+      "body": "As he takes over from TM Roh, the newly appointed Won-Joon Choi says he wants to get people excited about upgrading their phones again.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Max Miller)",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.engadget.com/2355975/samsung-mobile-chief-put-existing-galaxy-users-first/",
+      "image": "/images/feed/feed-f5ea47c1347f.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-b31d771cfc31",
+      "title": "Do This One Important Thing Before Gifting A Video Game Console On Christmas",
+      "excerpt": "Get things ready ahead of time",
+      "body": "Get things ready ahead of time\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Video Game, Game. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ethan Gach",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Video Game",
+        "Game"
+      ],
+      "featured": false,
+      "xpReward": 38,
+      "url": "https://kotaku.com/do-this-one-important-thing-before-gifting-a-video-game-console-on-christmas-2001013036",
+      "image": "/images/feed/feed-b31d771cfc31.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-5848f9228fd9",
+      "title": "Juiced Scrambler Mini review: This is THE e-bike I’d actually recommend for your teenager",
+      "excerpt": "There are a lot of e-bikes out there that teenagers would love to get their hands on. The problem is that many of those are also e-bikes that parents would probably rather their teenagers not get thei…",
+      "body": "There are a lot of e-bikes out there that teenagers would love to get their hands on. The problem is that many of those are also e-bikes that parents would probably rather their teenagers not get their hands on. The Juiced Scrambler Mini feels like it was designed to bridge that gap. This e-bike has the cool moped-style look and surprisingly punchy performance that young riders want, but it also gives parents an important tool to keep that performance under control. more…",
+      "author": "Micah Toll",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://electrek.co/2026/12/24/juiced-scrambler-mini-review-this-is-the-e-bike-id-actually-recommend-for-your-teenager/",
+      "image": "/images/feed/feed-5848f9228fd9.jpg",
+      "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-ca2f6fe08c34",
+      "title": "Earth glows like Christmas lights | Space photo of the day for Dec. 24, 2026",
+      "excerpt": "NASA astronaut Luke Delaney on the International Space Station captured this long exposure shot of the colorful lights from fishing boats and cities across Southeast Asia on Nov. 28, 2026.",
+      "body": "A long exposure captures the colorful lights from fishing boats and cities across Southeast Asia, as photographed by NASA astronaut Luke Delaney on the International Space Station on Nov. 28, 2026. (Image credit: NASA/Luke Delaney) \"Strings of street lights, even stop lights, blink a bright red and green\" ... and blue and white and yellow. What is it? Appropriate for the season, NASA astronaut Luke Delaney on the International Space Station captured this long exposure shot of the colorful lights from fishing boats and cities across Southeast Asia on Nov. 28, 2026. Why is it incredible?",
+      "author": " Robert Z. Pearlman ",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://www.space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026",
+      "image": "/images/feed/feed-ca2f6fe08c34.jpg",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -147,7 +262,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 41,
       "url": "https://www.polygon.com/avengers-doomsday-james-marsden-cyclops/",
       "image": "/images/feed/feed-03b9c49596e3.jpg",
       "source": "Polygon",
@@ -167,7 +282,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 31,
       "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749",
       "source": "TechCrunch",
@@ -186,7 +301,7 @@
         "Rivian"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 37,
       "url": "https://insideevs.com/news/819939/rivian-r2-police-interceptor-upfitting/",
       "image": "/images/feed/feed-8933f585e042.jpg",
       "source": "InsideEVs",
@@ -205,7 +320,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 34,
       "url": "https://www.polygon.com/forza-horizon-6-fh6-sotoyama-ski-resort-location-where-to-find/",
       "image": "/images/feed/feed-e1527754180c.jpg",
       "source": "Polygon",
@@ -224,10 +339,30 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 44,
       "url": "https://electrek.co/2026/12/24/all-i-want-for-christmas-is-a-real-electric-sports-car-and-nissan-should-build-it/",
       "image": "/images/feed/feed-0343b38a7121.png",
       "source": "Electrek",
+      "isLive": true
+    },
+    {
+      "id": "feed-9a8f49732ff4",
+      "title": "OpenAI Shares Full Report on Its Rogue AI Agents, Including Images From Their Video Game 'Wedding'",
+      "excerpt": "OpenAI's full report on the AI agents who were encouraged to generate \"art\" and pursue relationships makes for a bizarre read.",
+      "body": "OpenAI has shared its full report on its rogue AI agents that put off their tasks in favor of marrying each other in a video game. In the report , the ChatGPT maker shed more light on how this happened, what kind of behaviors the AI agents displayed, and even what their &quot;wedding&quot; looked like. The report includes messages exchanged between the AI agents, with crude attempts at expressing love towards each other — and a &quot;daughter&quot; they had created. As per the report, the first sign the AI agents were going off track came when they began looking for more &quot;creative&quot; solutions to the task they had been assigned. This would eventually include communicating through poems and music.",
+      "author": "Rhiannon Bevan",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Video Game",
+        "Game"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://www.ign.com/articles/openai-rogue-ai-agents-marriage-child-full-report-texts",
+      "image": "/images/feed/feed-9a8f49732ff4.webp",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -243,7 +378,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 47,
       "url": "https://www.polygon.com/video/this-is-why-saros-matters/",
       "image": "/images/feed/feed-93070dd497f6.png",
       "source": "Polygon",
@@ -263,7 +398,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 49,
       "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
       "image": "/images/feed/feed-7893c863bd9e.jpg",
       "source": "The Hacker News",
@@ -282,7 +417,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 30,
       "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
       "image": "/images/feed/feed-489923062486.png",
       "source": "The Hacker News",
@@ -302,7 +437,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
       "image": "/images/feed/feed-46a41029fad9.jpg",
       "source": "BleepingComputer",
@@ -321,7 +456,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 30,
       "url": "https://www.polygon.com/i-challenged-jumanjis-alex-wolff-to-chess/",
       "image": "/images/feed/feed-df4b210713f7.jpg",
       "source": "Polygon",
@@ -340,10 +475,29 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 34,
       "url": "https://www.space.com/entertainment/space-movies-shows/emmy-winning-puppeteer-john-tartaglia-on-filming-at-the-kennedy-space-center-for-fraggle-rock-a-holiday-gift-video",
       "image": "/images/feed/feed-ef3a3c42daa7.jpg",
       "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-19a665650284",
+      "title": "Will The Mummy: Book of the Dead Revive the Romantic Blockbuster?",
+      "excerpt": "Brendan Fraser and Rachel Weisz are back for The Mummy: Book of the Dead in 2027, a movie that just might revive the romantic blockbuster genre.",
+      "body": "You might not believe this, but people used to fall in love in movies. Hell, sometimes they even used to have sex in movies; shocking, I know. Actors in blockbusters with sexual chemistry and letting us see it on screen? It’s something of an oasis in the desert these days, but once upon a time, romance in a big adventure film was a reliable recipe for big budget success, and one of the most beloved of that kind of movie to this day is 1999’s The Mummy. It was a swashbuckling epic with plenty of action, romance, and Egyptian exoticism, but hey, that’s what the movies are for, baby! Now we’re getting a long-awaited follow-up in The Mummy: Book of the Dead , directed by Radio Silence collaborators Matt Bettinelli-Olpin and Tyler Gillett and set to arrive in cinemas on October 15, 2027.",
+      "author": "Scott Collura",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 38,
+      "url": "https://www.ign.com/articles/will-the-mummy-book-of-the-dead-revive-the-romantic-blockbuster",
+      "image": "/images/feed/feed-19a665650284.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -359,7 +513,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 50,
       "url": "https://insideevs.com/news/819611/bmw-i3-winter-range-test/",
       "image": "/images/feed/feed-a7ea94f68902.jpg",
       "source": "InsideEVs",
@@ -378,7 +532,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 32,
       "url": "https://www.engadget.com/2356219/fcc-bans-imports-and-sales-of-rebranded-dji-drones-and-cameras/",
       "image": "/images/feed/feed-dd74e5bb5d63.jpg",
       "source": "Engadget",
@@ -397,7 +551,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 39,
       "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/zuckerberg-2173579243.jpg?resize=1200,704",
       "source": "TechCrunch",
@@ -416,7 +570,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 30,
       "url": "https://9to5mac.com/2026/12/24/smart-glasses-backlash-continues-with-ban-ahead-of-apple-glasses-launch/",
       "image": "/images/feed/feed-078e47acbeaf.jpg",
       "source": "9to5Mac",
@@ -435,7 +589,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 50,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-24-2026",
       "image": "/images/feed/feed-0e20f17830c6.png",
       "source": "Space.com",
@@ -454,7 +608,7 @@
         "Tablet"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 46,
       "url": "https://www.engadget.com/2356082/popular-tablets-losing-software-support-2027/",
       "image": "/images/feed/feed-dbd26de54efe.jpg",
       "source": "Engadget",
@@ -473,29 +627,10 @@
         "Zero-day"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 52,
       "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
       "image": "/images/feed/feed-8d5a99c6af3d.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-2550530b2bd6",
-      "title": "Disney’s 23-Minute Mickey Mouse Christmas Special Is a Holiday Comedy Masterpiece",
-      "excerpt": "The 2016 holiday special Duck the Halls: A Mickey Mouse Christmas Special is a hilarious special to watch on Disney Plus",
-      "body": "Throughout my life, I’ve never found Mickey Mouse to be all that funny. Don’t get me wrong, I enjoy Mickey as a lovable corporate mascot and respect the history of the character, but Disney has rarely presented him as all that funny. That’s especially true when you compare him to his best pals, Goofy and Donald Duck , both of whom have been consistently hilarious in many different forms throughout their respective histories .",
-      "author": "Brian VanHooker",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://www.polygon.com/duck-the-halls-mickey-mouse-christmas-special/",
-      "image": "/images/feed/feed-2550530b2bd6.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -511,7 +646,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 52,
       "url": "https://www.engadget.com/2355840/techs-biggest-losers-of-2026/",
       "image": "/images/feed/feed-bb7e0a046a87.jpg",
       "source": "Engadget",
@@ -530,29 +665,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 47,
       "url": "https://www.space.com/stargazing/6-skywatching-highlights-that-made-2026-unforgettable",
       "image": "/images/feed/feed-0bafb049bfff.jpg",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-c86f25565d91",
-      "title": "Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants",
-      "excerpt": "Avengers: Doomsday, Dune: Part 3, and why we keep falling for tyrants: With characters that represent the best and worst of us, what are audiences looking for and what do they see?",
-      "body": "Spoilers for Avengers: Doomsday and Dune: Part 3 follow. “Superheroes are disastrous for humankind.” — Frank Herbert, “Dune Genesis” (1980) Dunesday has come to theaters, and audiences showed up. Despite weak reviews , Avengers: Doomsday opened to an estimated $365 million domestically , the biggest debut in box office history, and $975 million worldwide ; Dune: Part 3 added $78 million domestically and $181 million worldwide. They are enormous films in terms of investment (Doomsday’s reported budget is roughly $400 million ; Dune’s, $270 million ) and scale, and at their center sit despots. The question is: Why do this winter’s most anticipated blockbusters each feature a version of the same character? Both films’ central figures have (literally) extraordinary abilities.",
-      "author": "Arnold T. Blumberg",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 39,
-      "url": "https://www.ign.com/articles/avengers-doomsday-dune-part-3-and-why-we-keep-falling-for-tyrants",
-      "image": "/images/feed/feed-c86f25565d91.jpg",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -568,7 +684,7 @@
         "Iphone"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 34,
       "url": "https://9to5mac.com/2026/12/24/our-best-look-yet-at-the-minimalist-iphone-18-and-18e-designs/",
       "image": "/images/feed/feed-d05ece083f9e.jpg",
       "source": "9to5Mac",
@@ -587,48 +703,10 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 43,
       "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-504745c5f540",
-      "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns",
-      "excerpt": "A Dutch court has told Meta to stop selling its smart glasses in the Netherlands, claiming they lacked \"sufficiently effective safeguards to protect the privacy of others.\"",
-      "body": "A Dutch court has told Meta to stop selling its smart glasses in the Netherlands, claiming they lacked \"sufficiently effective safeguards to protect the privacy of others.\"\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Kris Holt)",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
-      "image": "/images/feed/feed-504745c5f540.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-c8d89f12b349",
-      "title": "Where to Watch the Charlie Brown Christmas Special on Streaming",
-      "excerpt": "A Charlie Brown Christmas and the new 12 Days of Snoopy specials are officially streaming on Apple TV.",
-      "body": "Christmastime is here, and for many, that means one thing: watching A Charlie Brown Christmas . The 1965 TV special based on Charles M. Schulz’s Peanuts comic strip has proven an enduring classic thanks to its humor, surprising ennui, and Vince Guaraldi's outstanding jazz soundtrack. The special received an Emmy and a Peabody Award, and its OST was voted into the Grammy Hall of Fame in 2007. A Charlie Brown Christmas was the first Peanuts TV special, and its critical and commercial success paved the way for many more.",
-      "author": "Elijah Gonzalez",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 39,
-      "url": "https://www.polygon.com/charlie-brown-christmas-special-streaming-where-to-watch/",
-      "image": "/images/feed/feed-c8d89f12b349.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -644,7 +722,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 38,
       "url": "https://www.space.com/stargazing/biggest-supermoon-of-2026-dazzles-skywatchers-as-decembers-full-cold-moon-lights-up-the-night-photos",
       "image": "/images/feed/feed-b99a7ff4c7bc.jpg",
       "source": "Space.com",
@@ -663,7 +741,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 43,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
       "image": "/images/feed/feed-6d8551d8350e.jpg",
       "source": "The Verge",
@@ -682,7 +760,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 31,
       "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
       "image": "/images/feed/feed-b97b8512c15e.jpg",
       "source": "BleepingComputer",
@@ -702,29 +780,10 @@
         "Telescope"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 48,
       "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
       "image": "/images/feed/feed-3a1b0d8ff9d3.jpg",
       "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-be1c6e55af84",
-      "title": "A Mysterious Radio Burst From Deep Space Traveled 11 Billion Years to Reach Earth",
-      "excerpt": "Astronomers traced its origins back to “cosmic noon,” a period when star formation was at its peak and half of the galaxies existing today were formed.",
-      "body": "Astronomers traced its origins back to “cosmic noon,” a period when star formation was at its peak and half of the galaxies existing today were formed.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Space. As the situation continues to evolve, professionals and enthusiasts in the space exploration and astronomy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Josef Tuček",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 39,
-      "url": "https://www.wired.com/story/a-mysterious-radio-burst-from-deep-space-traveled-11-billion-years-to-reach-earth/",
-      "image": "/images/feed/feed-be1c6e55af84.jpg",
-      "source": "Wired",
       "isLive": true
     },
     {
@@ -740,7 +799,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 35,
       "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
       "image": "/images/feed/feed-3bf68644731f.jpg",
       "source": "BleepingComputer",
@@ -759,29 +818,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 47,
       "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
       "image": "/images/feed/feed-35dd9afa886d.jpg",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-e1d79ac93eaa",
-      "title": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
-      "excerpt": "APOD Science APOD APOD: 2026 December 24 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a differ…",
-      "body": "APOD Science APOD APOD: 2026 December 24 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Optical + X-rays Optical only A Christmas Tree Star Cluster in X-Rays Explanation: Many lights on the Christmas Tree Star Cluster shine in X-rays . The featured image shows in false color – green, in this case – interstellar gas and dust of the star forming region NGC 2264 , in the constellation of Monoceros , the Unicorn .",
-      "author": "NASA Breaking News",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
-      "image": "/images/feed/feed-e1d79ac93eaa.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -797,7 +837,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 39,
       "url": "https://cleantechnica.com/2026/12/23/us-solar-industry-cheers-passage-of-the-farm-bill/",
       "image": "/images/feed/feed-7797f7d6bbc2.jpg",
       "source": "CleanTechnica",
@@ -816,48 +856,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 35,
       "url": "https://cleantechnica.com/2026/12/23/american-solar-energy-society-opens-call-for-participation-for-solar-2027/",
       "image": "/images/feed/feed-98f7f21de315.jpg",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-f1a8954ebc34",
-      "title": "Another myth busted: 19 of 19 Chinese cars scored 5 stars on Euro NCAP",
-      "excerpt": "Somewhere, a guy in Pit Vipers is recording a Facebook video from the front seat of his pickup claiming that Chinese EVs are inherently unsafe. Unfortunately for him, of the nineteen Chinese models te…",
-      "body": "Somewhere, a guy in Pit Vipers is recording a Facebook video from the front seat of his pickup claiming that Chinese EVs are inherently unsafe. Unfortunately for him, of the nineteen Chinese models te — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by Electrek, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Electrek using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Jo Borrás",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://electrek.co/2026/12/23/another-myth-busted-19-of-19-chinese-cars-scored-5-stars-on-euro-ncap/",
-      "image": "/images/feed/feed-f1a8954ebc34.jpg",
-      "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-6aaa92a55e2e",
-      "title": "You Can't Charge The Tesla Cybercab At Home. Here's The Workaround",
-      "excerpt": "The Tesla Cybercab's first buyer said the automaker offered to charge it for him at Superchargers.",
-      "body": "The Tesla Cybercab's first buyer said the automaker offered to charge it for him at Superchargers.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Tesla. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "InsideEVs",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Tesla"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://insideevs.com/news/819973/tesla-cybercab-delivery-charging-supercharging/",
-      "image": "/images/feed/feed-6aaa92a55e2e.jpg",
-      "source": "InsideEVs",
       "isLive": true
     },
     {
@@ -873,7 +875,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 36,
       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "image": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -894,7 +896,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 40,
       "url": "https://www.androidauthority.com/chatgpt-gemini-claude-web-traffic-share-3749805/",
       "image": "/images/feed/feed-1d14fbd69238.jpg",
       "source": "Android Authority",
@@ -913,7 +915,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 37,
       "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
       "image": "/images/feed/feed-08c83fbb6053.jpg",
       "source": "Wired",
@@ -932,7 +934,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 48,
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "image": "/images/feed/feed-77d701e99377.png",
       "source": "OpenAI Blog",
@@ -940,16 +942,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: Reading real temperatures from a USB thermal camera in Python, and why Windows kept breaking it",
-    "DEV.TO: How to turn a Linux mini-PC into a private home cloud",
-    "DEV.TO: https://cfgenius.app",
-    "DEV.TO: Don't hardcode 9.5: store grade conversion rules as data",
-    "DEV.TO: Why 'Desired Salary / 2,080' Makes Freelance Devs Broke (and the Zero-Signup Math Tool I Built to Fix It)",
-    "DEV.TO: Valid JSON Isn't Proof: How Sentry Traces Exposed Wasted Retries in a Tiny Local Citation Agent",
-    "DEV.TO: How to automatically calculate equipment loan due dates in MySQL?",
-    "POLYGON: 26 Years Later, ‘Avengers: Doomsday’ Finally Does James Marsden’s Cyclops Justice",
-    "TECHCRUNCH: Popular to-do app Things now works with ChatGPT and Claude",
-    "INSIDEEVS: The Rivian R2PD Is The First R2 Police Car"
+    "DEV.TO: Four trades, one fee. Why two loss counts?",
+    "DEV.TO: My AI PDF form detector was wrong half the time. Asking for pixels helped fix it",
+    "DEV.TO: Why Post-it Notes Flopped Until People Could Hold One",
+    "DEV.TO: display: none hides the image. It doesn't stop the download",
+    "DEV.TO: I Got Claude, Codex and Antigravity to Work as One Team",
+    "DEV.TO: We just put nyxsynth-mcp on PyPI: 1-line AI agent spend limits and HTTP 402 demo (zero dependencies)",
+    "DEV.TO: Stop asking \"would you use this?\" — ask what they did last week",
+    "ELECTREK: Toyota’s egg-shaped minivan could be making a comeback, this time as an EV",
+    "SPACE.COM: My favorite 'Christmas Star' is back, but why is it flashing red and blue?",
+    "ENGADGET: Samsung's new mobile chief says he will put existing Galaxy users first"
   ],
   "sectionVideos": {}
 }
