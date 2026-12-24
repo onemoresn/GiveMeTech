@@ -1,69 +1,12 @@
 {
-  "fetchedAt": "2026-12-24T10:12:41.852Z",
+  "fetchedAt": "2026-12-24T11:12:28.898Z",
   "articles": [
     {
-      "id": "feed-d3b636d47a15",
-      "title": "From 50k to 15 Messages/Minute",
-      "excerpt": "How Slack choked unlisted AI apps without shutting down a single endpoint. Most small software founders worry about a platform copying their app. A slower, quieter move can hurt just as much. The host…",
-      "body": "How Slack choked unlisted AI apps without shutting down a single endpoint. Most small software founders worry about a platform copying their app. A slower, quieter move can hurt just as much. The host just turns down the tap on your API. That is what Slack did on May 29, 2025. For years, plenty of small teams built paid search and AI tools on top of Slack. The idea was simple. Pull in a company's Slack messages, mix them with Notion or Google Drive, and charge a monthly fee to search everything in one place. To make that work, those apps needed to read a lot of chat history fast. Under Slack's Tier 3 API limits, an app could make 50 or more calls a minute and grab up to 1,000 messages per call. That gave you over 50,000 messages a minute.",
-      "author": "Host Risk",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/hostrisk/from-50k-to-15-messagesminute-3c3i",
-      "image": "/images/feed/feed-d3b636d47a15.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-6c75d7a619e9",
-      "title": "三丰云免费云服务器实测：新增负载观察与故障自救，回应常见疑问",
-      "excerpt": "之前那篇提到“每7天手动续期”的文章发出来不少，后台私信和评论区都在问同一个核心问题：机器到底稳不稳？有没有偷偷限速？遇到小毛病怎么搞？这篇补上最近两个月的实测细节，顺便把大家关心的“负载”和“故障”摊开讲讲。 最近我在上面跑的不是之前的Web服务，而是换成了数据分析场景：JupyterHub + Python notebook + 一个定时拉取公开数据集的脚本。这个组合对内存压力比纯Web服务大…",
-      "body": "之前那篇提到“每7天手动续期”的文章发出来不少，后台私信和评论区都在问同一个核心问题：机器到底稳不稳？有没有偷偷限速？遇到小毛病怎么搞？这篇补上最近两个月的实测细节，顺便把大家关心的“负载”和“故障”摊开讲讲。 负载观察：内存是主要瓶颈 最近我在上面跑的不是之前的Web服务，而是换成了数据分析场景：JupyterHub + Python notebook + 一个定时拉取公开数据集的脚本。这个组合对内存压力比纯Web服务大不少。 日常挂着小任务时，内存占用稳定在400MB到500MB之间，CPU基本在5%以下，非常安逸。但一旦notebook里跑起大规模数据清洗或机器学习训练，内存瞬间飙升。1G的物理内存明显吃紧，系统开始频繁使用swap。我特意加了一块2G的swap文件，这才让任务能跑完，虽然速度慢了30%左右，但没崩。这说明它适合轻量实验和日常脚本，不适合重负载计算。5M带宽拉数据绰绰有余，瓶颈全在内存。 一次小故障自救记录 上周凌晨，SSH突然连不上。控制台看机器状态是“运行中”，但端口不通。我怀疑是防火墙规则被误改，或者是IP临时变更。 我先在控制台重置了密码，没用。然后进VNC登录，发现系统其实活着，只是SSH服务挂了。重启SSH服务后，端口立刻通了。整个过程花了15分钟，没有数据丢失。这次经历让我确认：遇到连接问题，优先查VNC和系统日志，别盲目重启机器。客服响应依然在线，我提了工单询问是否有后台维护，两小时内得到回复：无计划内维护，故障是进程级问题。这种透明的反馈机制，比盲目猜测靠谱。 为什么还愿意继续用？ 零成本门槛：免费云服务器和免费虚拟主机都无需绑卡，心理负担极低 续期机制简单：每7天手动点击一次，操作耗时30秒内，有日历提醒就不会忘 资源分配稳定：没有暗扣流量，监控面板与nginx日志数据对得上 故障可自救：VNC入口保留，遇到SSH挂掉能进系统救急，…",
-      "author": "杨树",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/yangshu114514/san-feng-yun-mian-fei-yun-fu-wu-qi-shi-ce-xin-zeng-fu-zai-guan-cha-yu-gu-zhang-zi-jiu-hui-ying-chang-jian-yi-wen-437h",
-      "image": "/images/feed/feed-6c75d7a619e9.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-1519624a7470",
-      "title": "I broke 82 things in a demo shop and ran three link checkers on it",
-      "excerpt": "Originally published on pinloud.com. I build Broken Link Checker at Pinloud. It is one of the tools compared below, and the demo shop is ours too, so read the numbers with that in mind. The commands w…",
-      "body": "Originally published on pinloud.com . I build Broken Link Checker at Pinloud. It is one of the tools compared below, and the demo shop is ours too, so read the numbers with that in mind. The commands work without it. To check a whole website for broken links, you need a tool that opens the home page, follows every link it finds there and repeats this on each new page. Clicking through the site yourself works for five pages. On a shop with a thousand of them you will miss most of the damage. There are four good ways to do it, and you can start with any of them for free: A browser extension suits most site owners. You open the site, press one button and see the page where each bad link sits. wget is a small command line program. It gives you a plain list of missing addresses.",
-      "author": "Maksym Kozlov",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/maksym_kozlov/i-broke-82-things-in-a-demo-shop-and-ran-three-link-checkers-on-it-414e",
-      "image": "/images/feed/feed-1519624a7470.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-89a3e737629b",
-      "title": "Self-Host Actual Budget in Docker and Sync It With Android",
-      "excerpt": "I wanted our family budget to live on hardware I control, not on a vendor's server. Actual Budget fits that approach: the program is local-first, so the budget file stays on my own machine, and the An…",
-      "body": "I wanted our family budget to live on hardware I control, not on a vendor's server. Actual Budget fits that approach: the program is local-first, so the budget file stays on my own machine, and the Android app only needs a sync server I run. Here is how I set it up with Docker on a home server, NAS, or old PC, connected an Android phone, and checked that changes sync both ways. What you need first A machine that stays on most of the time: home server, NAS, mini-PC, or old laptop. During first setup it should be on the same LAN as your phone. Docker and the Docker Compose plugin installed on that machine. A free TCP port, usually 5006 . The server's local IP address, for example 192.168.1.50 . You will type this into the phone.",
-      "author": "AI Release",
+      "id": "feed-496159e35826",
+      "title": "Your retry guard asks the agent that forgot",
+      "excerpt": "Every retry guard I have seen in an agent system has the same two moving parts. There is a key that says \"this is the same operation as before\", and there is a lookup that answers \"have I seen this ke…",
+      "body": "Every retry guard I have seen in an agent system has the same two moving parts. There is a key that says \"this is the same operation as before\", and there is a lookup that answers \"have I seen this key?\" If the key matches and the lookup finds it, the guard stops a duplicate. Everything else falls through to \"first attempt\". That fall-through is the part worth staring at. A guard that misses produces exactly the same output as a guard that correctly sees a new operation. Nothing errors. The record afterwards does not show one chain with a hole in it. It shows two chains, and each one looks complete. The uncomfortable bit is who produces the key and who runs the lookup.",
+      "author": "ANP2 Network",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
@@ -72,35 +15,16 @@
       ],
       "featured": true,
       "xpReward": 40,
-      "url": "https://dev.to/qunirice_verase_1ab0caeba/self-host-actual-budget-in-docker-and-sync-it-with-android-122n",
-      "image": "/images/feed/feed-89a3e737629b.webp",
+      "url": "https://dev.to/anp2network/your-retry-guard-asks-the-agent-that-forgot-5b0b",
+      "image": "/images/feed/feed-496159e35826.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-222c1e1006ed",
-      "title": "Same purchase, different request: why duplicate prevention in agent payments must be about purchases",
-      "excerpt": "LinkedIn series: behavioral correctness of x402 payments Five standalone adapted from the manuscript of 9 December 2026, meant to go out roughly one-two per week in this order. Vendors are not named;…",
-      "body": "LinkedIn series: behavioral correctness of x402 payments Five standalone adapted from the manuscript of 9 December 2026, meant to go out roughly one-two per week in this order. Vendors are not named; each article links to the public registry for detail. Post 2 of 5 Two HTTP requests can have different IDs, signatures and timestamps and still represent one single purchase. If your duplicate protection only looks at the request or the transaction, it will not notice. That was one of the clearest results of our concurrency testing of x402 clients and servers. We call the underlying idea purchase identity: what the buyer intends to buy once, as opposed to any single message that carries it.",
-      "author": "Igor",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 45,
-      "url": "https://dev.to/igorvii/same-purchase-different-request-why-duplicate-prevention-in-agent-payments-must-be-about-purchases-eb4",
-      "image": "/images/feed/feed-222c1e1006ed.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-968021ed3fb1",
-      "title": "Our site has no error.tsx and no global-error.tsx, so a React render error is something Sentry's own SDK says it will not hear about",
-      "excerpt": "Notifio's website is a Next.js 16 App Router site with Sentry on it. If a page threw while rendering in a visitor's browser, I could not have told you what they would see or whether I would hear about…",
-      "body": "Notifio's website is a Next.js 16 App Router site with Sentry on it. If a page threw while rendering in a visitor's browser, I could not have told you what they would see or whether I would hear about it. So I read the code and the SDK instead of guessing. I did not trigger an error on production, and I did not want to. Everything here is a read of the repository and of the installed packages ( next 16.4.6, @sentry/nextjs 11.20.0). What the repository has $ find server/src/app -name \"error*\" -o -name \"global-error*\" -o -name \"not-found*\" (nothing) $ grep -rn \"ErrorBoundary|componentDidCatch|getDerivedStateFromError\" server/src (nothing) No error.tsx , no global-error.tsx , no not-found.tsx (the last one is the subject of an earlier post on our 404 ), and no hand-written boundary.",
+      "id": "feed-6fb3a344a6b2",
+      "title": "Two rules that both say 'take turns': a rotation helper, a run limit, and 7 of 9 histories where the gate allows the other one",
+      "excerpt": "Nakodo is an app that finds creators for a brand and writes to them on its behalf. I also make a short video for it most days, in one of two styles: a meme short (a hook, a second clip that answers it…",
+      "body": "Nakodo is an app that finds creators for a brand and writes to them on its behalf. I also make a short video for it most days, in one of two styles: a meme short (a hook, a second clip that answers it, then the app) or a demo short (a hook, then the app being used). I want to compare the two after a fortnight, so they have to take turns. \"Take turns\" ended up as two pieces of code, written in the same change, and this post is about checking whether they say the same thing. (What the shorts are advertising is on the public pages: how it works and features .) The two rules /** Shorts logged before styles existed were all memes. */ export const styleOf = ( e ) =&gt; e . style ?? \"meme\" ; /** The styles take turns, so after a fortnight their numbers can be compared.",
       "author": "Daniel Pertu",
       "date": "2026-12-24",
       "readTime": "2 min",
@@ -109,29 +33,200 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 53,
-      "url": "https://dev.to/daniel_pertu/our-site-has-no-errortsx-and-no-global-errortsx-so-a-react-render-error-is-something-sentrys-508l",
-      "image": "/images/feed/feed-968021ed3fb1.webp",
+      "xpReward": 48,
+      "url": "https://dev.to/daniel_pertu/two-rules-that-both-say-take-turns-a-rotation-helper-a-run-limit-and-7-of-9-histories-where-34a6",
+      "image": "/images/feed/feed-6fb3a344a6b2.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-a845ed5075ac",
-      "title": "Why we removed our vector database: one store for AI agent records, and the benchmark behind it",
-      "excerpt": "We took Qdrant out of ZizkaDB and moved vector search into Postgres with pgvector. The reason is evidence, not speed. Here is the decision, the numbers, and what it means for teams that have to prove…",
-      "body": "We took Qdrant out of ZizkaDB and moved vector search into Postgres with pgvector. The reason is evidence, not speed. Here is the decision, the numbers, and what it means for teams that have to prove what their AI agents did. We removed a whole database from our product. ZizkaDB records what AI agents do, why they did it, and proves nobody changed the record afterwards. Until now, every agent event lived in two places: PostgreSQL held the event, its causal links and its hash chain, and Qdrant held a copy of its vector for semantic search. Today there is one place. Vectors are stored and searched in Postgres with pgvector, in the same row as the event they describe. Every edition runs this way now: the open-source release, ZizkaDB Cloud, and ZizkaDB Enterprise in customers' own clouds.",
-      "author": "Mir Arshad Ali Talpur",
+      "id": "feed-39bbfdeaf409",
+      "title": "Parsing TikTok Links in JavaScript: Usernames, Video IDs and Photo Posts",
+      "excerpt": "People paste links in every form imaginable: with tracking parameters, without https, from the mobile site, or as a short link that hides everything. If your form accepts TikTok URLs, a small parser g…",
+      "body": "People paste links in every form imaginable: with tracking parameters, without https , from the mobile site, or as a short link that hides everything. If your form accepts TikTok URLs, a small parser gives clear errors and saves pointless requests. The forms you will meet https://www.tiktok.com/@name for a profile https://www.tiktok.com/@name/video/123... for a video https://www.tiktok.com/@name/photo/123... for a slideshow post https://vm.tiktok.com/abc/ for a short link ## The parser function parseTikTokLink ( input ) { let text = input . trim ( ) ; if ( /^ @ [ \\ w . ] + $ / . test ( text ) ) return { type : \"profile\" , user : text .",
+      "author": "Tiktkviewer",
       "date": "2026-12-24",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Database"
+        "Javascript"
+      ],
+      "featured": true,
+      "xpReward": 38,
+      "url": "https://dev.to/tiktokviewer/parsing-tiktok-links-in-javascript-usernames-video-ids-and-photo-posts-h0b",
+      "image": "/images/feed/feed-39bbfdeaf409.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-2bf3961daf71",
+      "title": "Fixing the white halo around cut-out images with canvas",
+      "excerpt": "You remove a white background from an image, drop the PNG on a dark page, and there it is: a pale outline around everything. The mask is fine. The problem is the colour of the edge pixels, and you can…",
+      "body": "You remove a white background from an image, drop the PNG on a dark page, and there it is: a pale outline around everything. The mask is fine. The problem is the colour of the edge pixels, and you can fix most of it with one line of maths. Where the halo comes from Edges in a photo or an antialiased logo aren't sharp. A pixel on the border is a mix of the subject and the background: C = a * F + (1 - a) * B C is the colour you see, F is the real subject colour, B is the background and a is how much of the pixel the subject covers. A background remover works out a and writes it to the alpha channel. If it leaves the RGB values alone, the pixel still holds C , which has white mixed into it. On a white page you can't tell. On a dark page you see a light fringe.",
+      "author": "QuickLance Studio",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 36,
+      "url": "https://dev.to/quicklancestudio/fixing-the-white-halo-around-cut-out-images-with-canvas-28jd",
+      "image": "/images/feed/feed-2bf3961daf71.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-4874182f9ad1",
+      "title": "A Guard and a Promise: How Rattle Contracts Work",
+      "excerpt": "Most functions carry their rules in comments, tickets and memory. The code itself stays silent about what must hold. Rattle puts those rules inside the function. Think of it as a guard and a promise.…",
+      "body": "Most functions carry their rules in comments, tickets and memory. The code itself stays silent about what must hold. Rattle puts those rules inside the function. Think of it as a guard and a promise. requires: from.balance &gt;= amount That is the guard at the door. Before a transfer runs, the sender balance must cover the amount. No cover, no entry. ensures: to.balance increased That is the promise after the work. When the function finishes, the receiver balance must be higher than it started. Then AnTT, the proof assistant inside Rattle, checks whether the code can actually keep both. It reasons about the function instead of running a few sample inputs through it. That is the real shift. A test confirms the cases you remembered to write.",
+      "author": "Umer Amin Durrani",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 43,
+      "url": "https://dev.to/umeramindurrani/a-guard-and-a-promise-how-rattle-contracts-work-kee",
+      "image": "/images/feed/feed-4874182f9ad1.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-2c1a29b1bed5",
+      "title": "Why Opening an EPG Guide Causes Black Screens on Apple TV 4K — And a 2026 Benchmark of Native tvOS & iOS M3U Players",
+      "excerpt": "Anyone who has moved from an NVIDIA Shield running TiviMate to an Apple TV 4K notices the same jarring annoyance within five minutes: you press Back on the Siri Remote to check what else is on, the sc…",
+      "body": "Anyone who has moved from an NVIDIA Shield running TiviMate to an Apple TV 4K notices the same jarring annoyance within five minutes: you press Back on the Siri Remote to check what else is on, the screen cuts to black, your TV flashes an HDMI HDR handshake banner, audio drops for a second, and scrolling a 50,000-channel XMLTV guide stutters while the playlist refreshes. Why does a $149 box powered by an Apple A15 Bionic chip struggle with a TV guide that a 2019 Android box renders at 60fps? It isn't hardware—it's how most tvOS media apps wire SwiftUI navigation to AVPlayer and parse multi-hundred-megabyte M3U/XMLTV files.",
+      "author": "FreeLeo",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/freeleo/why-opening-an-epg-guide-causes-black-screens-on-apple-tv-4k-and-a-2026-benchmark-of-native-tvos-4c23",
+      "image": "/images/feed/feed-2c1a29b1bed5.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-9c2353e050a5",
+      "title": "A bait filter for short videos: 43 captions, one regex, and a curly apostrophe that walks straight past it",
+      "excerpt": "Nakodo is an app that finds creators for a brand and writes to them. I also make it a short video most days, and I don't trust myself to write them to a standard at 6 pm. So the repo has a script that…",
+      "body": "Nakodo is an app that finds creators for a brand and writes to them. I also make it a short video most days, and I don't trust myself to write them to a standard at 6 pm. So the repo has a script that checks each video's spec before anything renders. One of the newer checks is a \"no bait\" rule: no captions that beg the viewer to stay. The rule is one regular expression. This post is about what I found when I stopped assuming it worked and fed it text. (The product itself is on the public pages: start at how it works , and the TikTok and Instagram guides cover the platforms the videos live on.) The rule /** * A hook leaves a real question open and the short answers it. Begging the * viewer to stay is not a hook, and it promises more than a ten second short holds.",
+      "author": "Daniel Pertu",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
       ],
       "featured": false,
-      "xpReward": 36,
-      "url": "https://dev.to/mir_arshadalitalpur_1b3/why-we-removed-our-vector-databaseone-store-for-ai-agent-records-and-thebenchmark-behind-it-34na",
-      "image": "/images/feed/feed-a845ed5075ac.webp",
+      "xpReward": 45,
+      "url": "https://dev.to/daniel_pertu/a-bait-filter-for-short-videos-43-captions-one-regex-and-a-curly-apostrophe-that-walks-straight-4dia",
+      "image": "/images/feed/feed-9c2353e050a5.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-87ed787e4326",
+      "title": "5 Perfect ‘Peanuts’ Comics That Capture the Excitement of Christmas Eve",
+      "excerpt": "Christmas is a big deal for Charles Schulz’s Peanuts charcters, and that’s also true for Chistmas Eve. Here are 5 comics that capture that excitment.",
+      "body": "There’s no feeling quite like being a kid on Christmas Eve . The excitement is nearly impossible to control and so intense that it’s hard to sleep, even though everybody knows you have to get some shut-eye in time for Santa Claus’ big arrival. It’s an important night for a kid, and that’s also true for the kids in Charles Schulz’s Peanuts gang.",
+      "author": "Brian VanHooker",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://www.polygon.com/best-peanuts-christmas-eve-comics/",
+      "image": "/images/feed/feed-87ed787e4326.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-7a9fcf3753f7",
+      "title": "How to check if a photo is AI-generated using Google’s free tools",
+      "excerpt": "Identifying AI-generated photos is getting easier, but it's still far from foolproof.",
+      "body": "✦ TL;DR Google&#039;s SynthID Detector, on synthid.com or through Gemini, checks photos for invisible AI watermarks and Content Credentials within seconds. It reliably caught Gemini and ChatGPT images, even after screenshots, cropping or WhatsApp sharing, though Content Credentials were lost in those cases. A clean result doesn&#039;t prove a photo is real, since iPhone 16 Pro Max and Pixel 9 or older shots carry no credentials. There was a time when AI-generated photos and videos were easy to recognize. You could spot them by garbled text, extra fingers, and weird movement physics. These were telltale signs that a piece of media was created by AI.",
+      "author": "Karandeep Singh",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.androidauthority.com/how-to-check-ai-generated-photos-3747604/",
+      "image": "/images/feed/feed-7a9fcf3753f7.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-fd14fc0dc725",
+      "title": "Every Harry Potter Movie, Ranked",
+      "excerpt": "Eight movies, 25 years of arguments and one clear winner. Here's every Harry Potter movie ranked, from Sorcerer's Stone to Deathly Hallows",
+      "body": "On Christmas Day, HBO starts the story over. Harry Potter and the Philosopher's Stone kicks off a new, book-by-book TV series with a fresh cast, which means a whole new generation is about to experience these adventures with a brand-new Harry, Ron, and Hermione. Before they do, however, we have an older debate to settle.",
+      "author": "Rebecca Corgan",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://www.polygon.com/harry-potter-movies-ranked/",
+      "image": "/images/feed/feed-fd14fc0dc725.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-6d8551d8350e",
+      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "excerpt": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they were…",
+      "body": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed marriage, and even named a \"daughter.\" OpenAI now blames some of that behavior on unapproved modifications to the testing environment made by an employee. \"While the employee had legitimate access to the research environment,\" OpenAI said in an update to the initial alignment report , \"they deliberately modified the software used to run the experiment to remove security and safety monitor … Read the full story at The Verge.",
+      "author": "Dominic Preston",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Openai"
+      ],
+      "featured": false,
+      "xpReward": 38,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "image": "/images/feed/feed-6d8551d8350e.jpg",
+      "source": "The Verge",
+      "isLive": true
+    },
+    {
+      "id": "feed-b97b8512c15e",
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "excerpt": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. […",
+      "body": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [ — a development drawing significant attention in the cybersecurity and digital privacy space.\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Sergiu Gatlan",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "image": "/images/feed/feed-b97b8512c15e.jpg",
+      "source": "BleepingComputer",
       "isLive": true
     },
     {
@@ -147,7 +242,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 43,
       "url": "https://www.androidauthority.com/google-messages-inbox-categories-poll-results-3749108/",
       "image": "/images/feed/feed-0ae943495a1b.jpg",
       "source": "Android Authority",
@@ -166,10 +261,49 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 45,
       "url": "https://www.androidauthority.com/i-tested-new-android-auto-beta-redesign-3748738/",
       "image": "/images/feed/feed-eeb11fb4acd1.jpg",
       "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-3a1b0d8ff9d3",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "excerpt": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+      "body": "Explore Hubble Science Hubble Space Telescope NASA’s Hubble Telescope… Hubble Home Overview About Hubble The History of Hubble Hubble Timeline Why Have a Telescope in Space? Hubble by the Numbers At the Museum FAQs Impact &#038; Benefits Hubble’s Impact &#038; Benefits Science Impacts Cultural Impact Technology Benefits Impact on Human Spaceflight Astro Community Impacts Science Hubble Science Science Themes Science Highlights Science Behind Discoveries Universe Uncovered Hubble’s Partners in Science Hubble &#038; Citizen Science SI &#038; Hubble Science Explore the Night Sky Observatory Hubble Observatory Hubble Design Mission Operations Science Operations Astronaut Missions to Hubble Hubble vs. Webb Hubble vs.",
+      "author": "NASA Breaking News",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Nasa",
+        "Telescope"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+      "image": "/images/feed/feed-3a1b0d8ff9d3.jpg",
+      "source": "NASA Breaking News",
+      "isLive": true
+    },
+    {
+      "id": "feed-19ac35e29fff",
+      "title": "How to watch the 2026 NFL Christmas games without cable",
+      "excerpt": "You don't have to pay for cable just to watch this year's Christmas Day NFL games. Multiple streaming services are showing them, and some have free trials.",
+      "body": "You don't have to pay for cable just to watch this year's Christmas Day NFL games. Multiple streaming services are showing them, and some have free trials.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Yoni Yardeni)",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://www.engadget.com/2353155/how-to-watch-2026-nfl-christmas-day-games/",
+      "image": "/images/feed/feed-19ac35e29fff.jpg",
+      "source": "Engadget",
       "isLive": true
     },
     {
@@ -185,7 +319,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 50,
       "url": "https://www.wired.com/story/a-mysterious-radio-burst-from-deep-space-traveled-11-billion-years-to-reach-earth/",
       "image": "/images/feed/feed-be1c6e55af84.jpg",
       "source": "Wired",
@@ -204,7 +338,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 30,
       "url": "https://www.polygon.com/john-wick-leaving-tubi-december-2026/",
       "image": "/images/feed/feed-317d9cb9e743.jpg",
       "source": "Polygon",
@@ -223,7 +357,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 47,
       "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
       "image": "/images/feed/feed-3bf68644731f.jpg",
       "source": "BleepingComputer",
@@ -242,7 +376,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 46,
       "url": "https://www.androidauthority.com/t-mobile-t-life-app-t-mix-plan-warning-3749529/",
       "image": "/images/feed/feed-90e38c21dc46.jpg",
       "source": "Android Authority",
@@ -261,7 +395,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 38,
       "url": "https://www.polygon.com/the-legend-of-vox-machina-final-season-5-release-date/",
       "image": "/images/feed/feed-c2b756ff215b.jpg",
       "source": "Polygon",
@@ -280,7 +414,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 31,
       "url": "https://www.androidauthority.com/t-mobile-t-mix-t-life-warning-statement-3749745/",
       "image": "/images/feed/feed-6076be0a9bfd.jpg",
       "source": "Android Authority",
@@ -299,7 +433,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 30,
       "url": "https://www.engadget.com/2356143/tesla-first-cybercab-delivery-external-customer/",
       "image": "/images/feed/feed-a2af8855d28f.jpg",
       "source": "Engadget",
@@ -318,7 +452,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 43,
       "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
       "image": "/images/feed/feed-35dd9afa886d.jpg",
       "source": "The Hacker News",
@@ -337,7 +471,7 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 32,
       "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
       "image": "/images/feed/feed-9175e6d99cc1.jpg",
       "source": "The Hacker News",
@@ -356,7 +490,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 31,
       "url": "https://www.polygon.com/da-vinci-code-tom-hanks-leaving-netflix/",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/05/screenshot-2026-05-18-at-5-17-03-pm.png",
       "source": "Polygon",
@@ -375,7 +509,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 34,
       "url": "https://www.polygon.com/harry-potter-tv-show-boycotts/",
       "image": "/images/feed/feed-e5bf36aee5e7.jpg",
       "source": "Polygon",
@@ -394,29 +528,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 33,
       "url": "https://www.polygon.com/disco-elysium-final-cut-steam-winter-sale/",
       "image": "/images/feed/feed-438932ec98c4.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-a007fb74e056",
-      "title": "SpaceX says it throttled Ukraine's Starlink connection due to unauthorized drone use",
-      "excerpt": "SpaceX has issued a lengthy explanation on why it slowed down Ukraine's Starlink internet connection.",
-      "body": "SpaceX has issued a lengthy explanation on why it slowed down Ukraine's Starlink internet connection.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Mariella Moon)",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use/",
-      "image": "/images/feed/feed-a007fb74e056.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -432,7 +547,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 47,
       "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
       "image": "/images/feed/feed-41727338b679.jpg",
       "source": "The Hacker News",
@@ -453,7 +568,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 31,
       "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
       "image": "/images/feed/feed-2c33a5155588.jpg",
       "source": "The Hacker News",
@@ -472,7 +587,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 51,
       "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
@@ -491,48 +606,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 30,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
       "image": "/images/feed/feed-e1d79ac93eaa.jpg",
       "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-0e1b79379bfa",
-      "title": "Dwayne Johnson’s Jumanji Movies Are Better Than Robin Williams’ — and It’s Not Even Close",
-      "excerpt": "The reboot of Jumanji starring Dwayne Johnson, Kevin Hart, Karen Gillan, and Jack Black are way better than the Robin Williams original",
-      "body": "Back in 2017, when Jumanji: Welcome to the Jungle came out, I assumed it would be yet another pale imitation of a movie I loved from my youth. The idea of Jumanji being a video game instead of a board game just seemed wrong. How could a video game ever give off the ancient, haunted vibes the original board game had? Plus, I’m not really a huge fan of either Dwayne Johnson or Kevin Hart . They’re fine, but they’ve got nothing on Robin Williams , the biggest comedic voice of my childhood and someone whose movies still make me laugh today.",
-      "author": "Brian VanHooker",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://www.polygon.com/best-jumanji-movies-dwayne-johnson-the-rock-vs-robin-williams/",
-      "image": "/images/feed/feed-0e1b79379bfa.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-ad2682505539",
-      "title": "Sonic the Hedgehog Is Officially Being Cut from Streaming in December",
-      "excerpt": "Sonic the Hedgehog is leaving Paramount Plus in December. Catch the original before Sonic the Hedgehog 4 arrives in theaters in March 2027.",
-      "body": "Sonic the Hedgehog has been a video game staple for 35 years, but his road hasn't always been smooth. Sonic creative officer Takashi Iizuka recently revealed that Sega higher-ups once suggested canceling the entire franchise . The 2020 live-action movie helped turn things around, and Iizuka says it \"changed the course of this franchise.\" Now the hedgehog is nearly four movies deep. Sonic the Hedgehog 4 hits theaters on March 19, 2027, with a time-travel twist and Metal Sonic in the mix.",
-      "author": "Sam Hill",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 42,
-      "url": "https://www.polygon.com/sonic-the-hedgehog-streaming-paramount-plus-december-2026/",
-      "image": "/images/feed/feed-ad2682505539.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -548,7 +625,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 40,
       "url": "https://cleantechnica.com/2026/12/23/ukraine-spacex-statement-elon-musk-congress-investigation/",
       "image": "/images/feed/feed-0ce86dd86a27.jpg",
       "source": "CleanTechnica",
@@ -567,7 +644,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 46,
       "url": "https://cleantechnica.com/2026/12/23/us-solar-industry-cheers-passage-of-the-farm-bill/",
       "image": "/images/feed/feed-7797f7d6bbc2.jpg",
       "source": "CleanTechnica",
@@ -586,7 +663,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 30,
       "url": "https://cleantechnica.com/2026/12/23/american-solar-energy-society-opens-call-for-participation-for-solar-2027/",
       "image": "/images/feed/feed-98f7f21de315.jpg",
       "source": "CleanTechnica",
@@ -605,7 +682,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 31,
       "url": "https://electrek.co/2026/12/23/another-myth-busted-19-of-19-chinese-cars-scored-5-stars-on-euro-ncap/",
       "image": "/images/feed/feed-f1a8954ebc34.jpg",
       "source": "Electrek",
@@ -624,7 +701,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 51,
       "url": "https://insideevs.com/news/819973/tesla-cybercab-delivery-charging-supercharging/",
       "image": "/images/feed/feed-6aaa92a55e2e.jpg",
       "source": "InsideEVs",
@@ -643,7 +720,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 43,
       "url": "https://electrek.co/2026/12/23/sweden-has-a-clever-way-to-get-more-solar-power-when-the-sun-is-low/",
       "image": "/images/feed/feed-3dd0aeed45f1.jpg",
       "source": "Electrek",
@@ -662,29 +739,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 44,
       "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
       "image": "/images/feed/feed-dc3dd2e493e6.jpg",
       "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-23cb59d4b60c",
-      "title": "Aether wants to bring Android apps to Macs without relying on emulators",
-      "excerpt": "The experimental project starts with basic apps, but aims to support more complex ones.",
-      "body": "✦ TL;DR Aether is a new open-source compatibility layer that runs Android apps on Apple silicon Macs without an emulator or virtual machine. Its first public beta supports 14 tested Android apps, each with its own macOS launcher and resizable window. The developer plans to support more complex Android apps, with Google Play services, Play Store integration, and multimedia support on the roadmap. Running Android apps on macOS is a relatively simple process thanks to emulators, but a new open-source project wants you to be able to install and run Android APKs directly on your Mac without the need for one. Called Aether , the project has just rolled out its first public beta, and it can already run 14 Android apps on Apple silicon without needing a virtual machine.",
-      "author": "Karandeep Singh Oberoi",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://www.androidauthority.com/aether-android-apps-macos-without-emulator-3749865/",
-      "image": "/images/feed/feed-23cb59d4b60c.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -700,7 +758,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 44,
       "url": "https://electrek.co/2026/12/23/americas-most-affordable-new-ev-is-finally-rolling-off-the-assembly-line-video/",
       "image": "/images/feed/feed-12a16b9e31e0.jpg",
       "source": "Electrek",
@@ -719,7 +777,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 47,
       "url": "https://electrek.co/2026/12/23/us-air-force-is-using-solar-panels-that-can-outsmart-shade/",
       "image": "/images/feed/feed-7ad978d6128b.jpg",
       "source": "Electrek",
@@ -738,7 +796,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 49,
       "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
       "image": "/images/feed/feed-629c553256e7.jpg",
       "source": "The Verge",
@@ -757,28 +815,9 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 35,
       "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
       "image": "/images/feed/feed-b7f835a33bb9.jpg",
-      "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-5cce2f81bf86",
-      "title": "Australian agencies pause online services over holidays to thwart hackers",
-      "excerpt": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]",
-      "body": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Hacker. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Bill Toulas",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Hacker"
-      ],
-      "featured": false,
-      "xpReward": 44,
-      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "image": "/images/feed/feed-5cce2f81bf86.jpg",
       "source": "BleepingComputer",
       "isLive": true
     },
@@ -795,7 +834,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 46,
       "url": "https://www.space.com/entertainment/space-movies-shows/avengers-doomsday-mid-credits-and-post-credits-scenes-explained",
       "image": "/images/feed/feed-a1feb150a4c7.jpg",
       "source": "Space.com",
@@ -814,7 +853,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 32,
       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "image": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -835,29 +874,10 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 30,
       "url": "https://www.androidauthority.com/chatgpt-gemini-claude-web-traffic-share-3749805/",
       "image": "/images/feed/feed-1d14fbd69238.jpg",
       "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-76ce812b1a08",
-      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-      "excerpt": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward…",
-      "body": "5 min read Preparations for Next Moonwalk Simulations Underway (and Underwater) The three propulsive drones that make up NASA’s MoonFall mission scout the lunar surface in this artist’s concept. One drone is depicted in the foreground with the other two in the distance. During operations, only one drone will fly at a time. Credit: NASA/JPL-Caltech Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s first lunar outpost.",
-      "author": "Jet Propulsion Laboratory",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
-      "image": "/images/feed/feed-76ce812b1a08.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -873,7 +893,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 51,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
       "image": "/images/feed/feed-99ae54d610cd.jpg",
       "source": "The Verge",
@@ -892,7 +912,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 52,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "image": "/images/feed/feed-0934072a876a.jpg",
       "source": "The Verge",
@@ -911,43 +931,24 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 35,
       "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
       "image": "/images/feed/feed-08c83fbb6053.jpg",
       "source": "Wired",
       "isLive": true
-    },
-    {
-      "id": "feed-77d701e99377",
-      "title": "A Sonnet for Another Machine",
-      "excerpt": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
-      "body": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.\n\nThis report, published by OpenAI Blog, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to OpenAI Blog using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "OpenAI Blog",
-      "date": "2026-12-23",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Ai"
-      ],
-      "featured": false,
-      "xpReward": 47,
-      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-      "image": "/images/feed/feed-77d701e99377.png",
-      "source": "OpenAI Blog",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: From 50k to 15 Messages/Minute",
-    "DEV.TO: 三丰云免费云服务器实测：新增负载观察与故障自救，回应常见疑问",
-    "DEV.TO: I broke 82 things in a demo shop and ran three link checkers on it",
-    "DEV.TO: Self-Host Actual Budget in Docker and Sync It With Android",
-    "DEV.TO: Same purchase, different request: why duplicate prevention in agent payments must be about purchases",
-    "DEV.TO: Our site has no error.tsx and no global-error.tsx, so a React render error is something Sentry's own SDK says it will not hear about",
-    "DEV.TO: Why we removed our vector database: one store for AI agent records, and the benchmark behind it",
-    "ANDROID AUTHORITY: Survey says Google Messages’ potential inbox fix might not go far enough for your needs",
-    "ANDROID AUTHORITY: I tried the new Android Auto redesign, and you should too. Here’s how to get it",
-    "WIRED: A Mysterious Radio Burst From Deep Space Traveled 11 Billion Years to Reach Earth"
+    "DEV.TO: Your retry guard asks the agent that forgot",
+    "DEV.TO: Two rules that both say 'take turns': a rotation helper, a run limit, and 7 of 9 histories where the gate allows the other one",
+    "DEV.TO: Parsing TikTok Links in JavaScript: Usernames, Video IDs and Photo Posts",
+    "DEV.TO: Fixing the white halo around cut-out images with canvas",
+    "DEV.TO: A Guard and a Promise: How Rattle Contracts Work",
+    "DEV.TO: Why Opening an EPG Guide Causes Black Screens on Apple TV 4K — And a 2026 Benchmark of Native tvOS & iOS M3U Players",
+    "DEV.TO: A bait filter for short videos: 43 captions, one regex, and a curly apostrophe that walks straight past it",
+    "POLYGON: 5 Perfect ‘Peanuts’ Comics That Capture the Excitement of Christmas Eve",
+    "ANDROID AUTHORITY: How to check if a photo is AI-generated using Google’s free tools",
+    "POLYGON: Every Harry Potter Movie, Ranked"
   ],
   "sectionVideos": {}
 }
