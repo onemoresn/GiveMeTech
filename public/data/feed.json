@@ -1,6 +1,139 @@
 {
-  "fetchedAt": "2026-12-25T02:17:37.332Z",
+  "fetchedAt": "2026-12-25T03:15:19.281Z",
   "articles": [
+    {
+      "id": "feed-3bf901fcb458",
+      "title": "A Model Editor Diff Is Not an Access Diff: A Hand-Check",
+      "excerpt": "A private-deployment access review may arrive as a before/after pair from an admin screen, with a question like “did this change grant the model?” For MonkeyAI’s model editor, that pair can answer a n…",
+      "body": "A private-deployment access review may arrive as a before/after pair from an admin screen, with a question like “did this change grant the model?” For MonkeyAI’s model editor, that pair can answer a narrower question: which editor fields changed. It cannot answer whether the server now permits access. In the cited source, the model editor maps authorization.group_ids to groupIds , maps authorization.user_ids to memberIds , turns either missing list into [] , reads enabled separately, and says these fields describe the editor state rather than the server’s access-control decision ( models-page.tsx ). Method: a three-step hand-check This is a review procedure, not a product feature or an enforcement rule. Apply it to each record before comparing them. Normalize. Read enabled directly.",
+      "author": "Avery Lin",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 48,
+      "url": "https://dev.to/devgo_5325/a-model-editor-diff-is-not-an-access-diff-a-hand-check-612",
+      "image": "/images/feed/feed-3bf901fcb458.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-13cbd040ba67",
+      "title": "The host read 4.52 seconds of I/O stall a minute, and the global line could not say whose slice it was",
+      "excerpt": "On 2026-12-25 the host's /proc/pressure/io line reported full avg60=4.52: processes were stalled on I/O for an average of 4.52% of the last minute. That number is true and nearly useless on its own. L…",
+      "body": "On 2026-12-25 the host's /proc/pressure/io line reported full avg60=4.52 : processes were stalled on I/O for an average of 4.52% of the last minute. That number is true and nearly useless on its own. Linux PSI is host-wide, so it cannot say whether the stall belongs to Mishe's own service slice or to a neighbour sharing the same disk. Since boot the accounting was lopsided: mishe-plants.slice held 23,703 s of the host's 35,867 s full-I/O stall, about two thirds. The global reading could show the symptom but not the owner.",
+      "author": "Not ilya mozerov",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 46,
+      "url": "https://dev.to/ilya_mozerov_867dbdd91feb/the-host-read-452-seconds-of-io-stall-a-minute-and-the-global-line-could-not-say-whose-slice-it-4c3c",
+      "image": "/images/feed/feed-13cbd040ba67.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-ae17d3494408",
+      "title": "Model Editor Form State: When Omitted and Empty Lists Collapse",
+      "excerpt": "Two hypothetical MonkeyAI model records can differ in the payload yet produce the same recipient fields in the admin editor. One omits authorization.group_ids; the other sends group_ids: []. The edito…",
+      "body": "Two hypothetical MonkeyAI model records can differ in the payload yet produce the same recipient fields in the admin editor. One omits authorization.group_ids ; the other sends group_ids: [] . The editor mapping turns both into an empty array, so a regression test that records only the form cannot distinguish them. The takeaway: capture payload shape and predicted form state as separate assertions, and do not treat either as proof of server access. The mapping that collapses two inputs In the model editor, authorization.group_ids is mapped to groupIds , and authorization.user_ids is mapped to memberIds . A missing list becomes [] , while enabled is read separately.",
+      "author": "Harper Zhu",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 45,
+      "url": "https://dev.to/applab_743/model-editor-form-state-when-omitted-and-empty-lists-collapse-2o21",
+      "image": "/images/feed/feed-ae17d3494408.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-324baf0bdfb3",
+      "title": "The multi-threaded SQLite bug we caught stress-testing an HTTP 402 AI agent paywall",
+      "excerpt": "When you test a Python SQLite wallet with normal single-threaded unit tests, everything looks clean. Every assertion passes, WAL mode is on, and BEGIN IMMEDIATE feels bulletproof. Then you drop that s…",
+      "body": "When you test a Python SQLite wallet with normal single-threaded unit tests, everything looks clean. Every assertion passes, WAL mode is on, and BEGIN IMMEDIATE feels bulletproof. Then you drop that same wallet into a real multi-threaded HTTP server and hit it with 8 concurrent agent requests. That is where we caught two classic bugs in our HTTP 402 paywall SDK ( nyxsynth-mcp ) right after wiring up a runnable ThreadingHTTPServer example. Bug 1: check_same_thread=True blows up on the first worker thread Python's stdlib sqlite3.connect() defaults to check_same_thread=True . Our unit tests created the NyxAgentWallet and Nyx402Paywall instances on the main thread and called them from the main thread, so nothing complained.",
+      "author": "NyxSynth",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 34,
+      "url": "https://dev.to/nyxsynth/the-multi-threaded-sqlite-bug-we-caught-stress-testing-an-http-402-ai-agent-paywall-504p",
+      "image": "/images/feed/feed-324baf0bdfb3.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-72e473a9ac62",
+      "title": "Server-Side Query of Metered API Usage Time Series for a Media Admin Dashboard",
+      "excerpt": "The dashboard constraint changes the design: a browser can ask for a chart, but it must never hold the production credential that can read billing data or rotate a key. For a small media SaaS, I would…",
+      "body": "The dashboard constraint changes the design: a browser can ask for a chart, but it must never hold the production credential that can read billing data or rotate a key. For a small media SaaS, I would keep the query and the rotation decision in a backend endpoint, call the account usage time-series operation there, and return a narrow, already-authorized view to the admin UI. The audit trail becomes the primary artifact, rather than a hidden side effect of a successful HTTP response. Short answer: use Infrai's account.usage.timeseries operation from the server, validate period , buckets , and next_cursor , and record who requested each window. Give the media service a disposable project credential for lifecycle work, and require a dry-run review before any billing change.",
+      "author": "Keria",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Api"
+      ],
+      "featured": true,
+      "xpReward": 50,
+      "url": "https://dev.to/paswkeria/server-side-query-of-metered-api-usage-time-series-for-a-media-admin-dashboard-206g",
+      "image": "/images/feed/feed-72e473a9ac62.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-434331ac6521",
+      "title": "数据故事——从一个skill开始",
+      "excerpt": "VisActor · Creative Data Storytelling 有些数据作品，读过之后很难忘记。你记住的可能不是某个数字，而是一件熟悉的事突然有了另一种解释：为什么买衣服总找不到合适的尺码？我们听的情歌，真的越来越少了吗？ 先看两个例子。 原作连续录制片段。 Sizing chaos · Amanda Sakuma / Jan Diehm，The Pudding 《Sizing cha…",
+      "body": "VisActor · Creative Data Storytelling 有些数据作品，读过之后很难忘记。你记住的可能不是某个数字，而是一件熟悉的事突然有了另一种解释：为什么买衣服总找不到合适的尺码？我们听的情歌，真的越来越少了吗？ 先看两个例子。 原作连续录制片段。 Sizing chaos · Amanda Sakuma / Jan Diehm，The Pudding 《 Sizing chaos 》从一个典型女孩的购物经历进入。人物被放回腰围分布，年龄组和服装尺码体系陆续变化；读者先认识一个具体的人，再看到她所代表的群体与服装尺寸之间的关系。往后，品牌尺码表和身体比例又将问题推进了一步：一个尺码标签，究竟能说明多少关于“合身”的事？ 原作连续录制片段。 Is the Love Song Dying? · David Mora / Michelle Jia，The Pudding 《 Is the Love Song Dying?",
+      "author": "Hun Xuan",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 40,
+      "url": "https://dev.to/hun_xuan/shu-ju-gu-shi-cong-ge-skillkai-shi-2l8e",
+      "image": "/images/feed/feed-434331ac6521.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-07de3e860064",
+      "title": "Local-First iOS Invoicing vs. Cloud SaaS: Why We Skipped User Accounts and Built Client-Side Payment QR PDFs",
+      "excerpt": "When you build an invoicing app for solo freelancers and tradespeople on iPhone, almost every incumbent pushes the same architecture: create an account, sync everything to a vendor cloud database, and…",
+      "body": "When you build an invoicing app for solo freelancers and tradespeople on iPhone, almost every incumbent pushes the same architecture: create an account, sync everything to a vendor cloud database, and route client payments through a built-in merchant processor taking ~2.9%–3.5% per invoice. While researching the iOS invoicing landscape—documented in our 7 iPhone invoice apps comparison (2027) covering Zoho Invoice, Square Invoices, Wave, Bookipi, Invoice Simple, Invoice2go, and our own app—we realized a large slice of solo contractors do not want another SaaS login or merchant underwriting flow. They already get paid via Venmo, PayPal.Me, Cash App, Stripe payment links, or bank transfer / Zelle, and just want a clean PDF sent in 60 seconds.",
+      "author": "BeforeGo",
+      "date": "2026-12-25",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://dev.to/_8f5abeda89bd0a842a1d0/local-first-ios-invoicing-vs-cloud-saas-why-we-skipped-user-accounts-and-built-client-side-45l",
+      "image": "/images/feed/feed-07de3e860064.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
     {
       "id": "feed-69ad337ddd76",
       "title": "Al Pacino’s 10/10 ’80s Gangster Thriller Is Leaving Streaming",
@@ -13,144 +146,11 @@
       "tags": [
         "Gaming"
       ],
-      "featured": true,
-      "xpReward": 39,
+      "featured": false,
+      "xpReward": 36,
       "url": "https://www.polygon.com/scarface-streaming-leaving-netflix-december-2026/",
       "image": "/images/feed/feed-69ad337ddd76.png",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-e1729eb8ff41",
-      "title": "Building a PowerShell HttpClient Pool Bound to Dedicated Outgoing Source IPs",
-      "excerpt": "Disclosure up front: I run IPYE, a company that leases IP space. This is a practical how-to, and IPYE comes up where it helps, with a short call to action at the end. PowerShell 7 runs on .NET and can…",
-      "body": "Disclosure up front: I run IPYE, a company that leases IP space. This is a practical how-to, and IPYE comes up where it helps, with a short call to action at the end. PowerShell 7 runs on .NET and can use System.Net.Http.HttpClient directly, which gives scripts access to modern HTTP features and custom connection handling. SocketsHttpHandler exposes a ConnectCallback that lets you create the underlying socket yourself, bind it to a local address, and then connect to the destination. On a Windows or Linux host that routes a clean leased IPv4 /24 or free IPv6 /48 from IPYE , automation scripts can send requests from specific outgoing addresses. This guide builds one HttpClient per source IP in PowerShell and verifies the outgoing address.",
-      "author": "IPYE",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 42,
-      "url": "https://dev.to/ipye_com/building-a-powershell-httpclient-pool-bound-to-dedicated-outgoing-source-ips-337e",
-      "image": "/images/feed/feed-e1729eb8ff41.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-975dea5aa5c9",
-      "title": "Create Customer Document Templates: Verify Workflow Artifacts Before Sharing",
-      "excerpt": "Short answer: create the template with pdf.template.create, retain the source and response, then verify the resulting PDF before the customer workflow sends it. For a property-management team, create…",
-      "body": "Short answer: create the template with pdf.template.create , retain the source and response, then verify the resulting PDF before the customer workflow sends it. Property Document Watermarks: A Reproducible Template Ownership Check For a property-management team, create a customer document template for the sharing workflow in a system that can prove which HTML produced the PDF, then verify the resulting artifact before emailing it. Test that boundary with the same tenant fixture, watermark text, and recorded response. HTTP success is only the first checkpoint. Infrai fits this seam when one REST API and one key should cover PDF processing and transactional email; its public discovery response describes the contract before a key is used.",
-      "author": "XenonCross2718",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/xenoncross2718/create-customer-document-templates-verify-workflow-artifacts-before-sharing-48k4",
-      "image": "/images/feed/feed-975dea5aa5c9.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-d9de8633d081",
-      "title": "Why I Chose a Supported Event Types List for Realtime Collaborative Apps",
-      "excerpt": "Short answer: publish a versioned, machine-readable list of event types, authorize the channel before subscribing, and treat reconnect as a fresh session that must replay state. For a fintech collabor…",
-      "body": "Short answer: publish a versioned, machine-readable list of event types, authorize the channel before subscribing, and treat reconnect as a fresh session that must replay state. For a fintech collaboration app, I choose explicit event metadata over inference because a stale presence badge is a product error, not a cosmetic glitch. The decision rule is simple: if the client cannot prove which event types it supports and which channel it is allowed to join, it should fail closed and ask the server for a new snapshot. That rule costs a little bandwidth during recovery. It buys predictable behavior when a phone sleeps, a browser tab resumes, or a deployment rotates connections. The badge lies. How should a collaborative app list supported realtime event types?",
-      "author": "LiraelVex6403",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 46,
-      "url": "https://dev.to/liraelvex6403/why-i-chose-a-supported-event-types-list-for-realtime-collaborative-apps-40c7",
-      "image": "/images/feed/feed-d9de8633d081.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-062231b2f55d",
-      "title": "Suspend-BitLocker Keeps the Disk Encrypted: The Clear-Key Window and RebootCount",
-      "excerpt": "Michael Sanford's Dev.to walkthrough of a Razer firmware update uses this command: Suspend-BitLocker -MountPoint \"C:\" -RebootCount 2 It is easy to read \"suspend\" as \"turn encryption off for a while.\"…",
-      "body": "Michael Sanford's Dev.to walkthrough of a Razer firmware update uses this command: Suspend - BitLocker - MountPoint \"C:\" - RebootCount 2 It is easy to read \"suspend\" as \"turn encryption off for a while.\" Microsoft's documentation describes a narrower and more delicate operation: the volume stays encrypted, while a key that can unlock it is written to the drive in an unprotected form. The operation exists so firmware and boot-component updates can run without BitLocker treating the changed measurements as an attack. RebootCount is the limit on how many restarts can happen before protection is restored. Encrypted data, unprotected key Microsoft's BitLocker FAQ makes the distinction explicitly: Suspend keeps the data encrypted but encrypts the BitLocker volume master key with a clear key.",
-      "author": "DiskBee(NTFS for Mac)",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 42,
-      "url": "https://dev.to/diskbee/suspend-bitlocker-keeps-the-disk-encrypted-the-clear-key-window-and-rebootcount-e53",
-      "image": "/images/feed/feed-062231b2f55d.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-ac0d064b81cb",
-      "title": "Claude Code Multi-Agent Deep Dive (1): From a Fresh Brief to a Resumed Agent",
-      "excerpt": "Editor's note: This is an AI-assisted English adaptation. The original note analyzed tool descriptions. Where current public documentation differs from those descriptions, the documented behavior take…",
-      "body": "Editor's note: This is an AI-assisted English adaptation. The original note analyzed tool descriptions. Where current public documentation differs from those descriptions, the documented behavior takes precedence. You ask a subagent to check whether a refactor leaves the docs out of date. Halfway through, you discover that the old configuration is still supported and shouldn't be flagged as a mistake. You could start another reviewer and explain the whole job again, or send the correction to the reviewer already doing it. The difference is whose history the next model request starts from. Part 0 separated context from tools, timing, results, and assignment. Here we'll trace the context decision: how a fresh worker learns the task, and what it means to continue the same worker later. 1.",
-      "author": "Zhengxin",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 40,
-      "url": "https://dev.to/_94be737e156beb4d74df2/claude-code-multi-agent-deep-dive-1-from-a-fresh-brief-to-a-resumed-agent-3746",
-      "image": "/images/feed/feed-ac0d064b81cb.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-2f2ba819c680",
-      "title": "Why IRS 30-Day Wash Sales Break Naive Python Scripts (And How to Handle Dec Jan Traps)",
-      "excerpt": "A wash-sale check looks like a date comparison until the edge cases show up. The window is measured in calendar days, both endpoints count, a replacement can sit before the loss sale as well as after,…",
-      "body": "A wash-sale check looks like a date comparison until the edge cases show up. The window is measured in calendar days , both endpoints count, a replacement can sit before the loss sale as well as after, a rebuy of fewer shares disallows only part of the loss, and a December loss can be pushed into the next tax year by a January purchase. This note walks through those cases with small Python 3.9+ snippets that use only the standard library. The numbers come from a fixed sample trade history used to test an offline checker: 4 wash-sale flags, $2,314.80 of disallowed loss, including one December → January trap of $812.00 . This is an implementation note, not tax advice. IRC §1091 also reaches substantially identical securities, some options, and purchases in other accounts, including IRAs.",
-      "author": "SimLife Trader Lab",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Python"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://dev.to/simlifetraderlab/why-irs-30-day-wash-sales-break-naive-python-scripts-and-how-to-handle-dec-jan-traps-3dda",
-      "image": "/images/feed/feed-2f2ba819c680.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-2fe5ff5a4399",
-      "title": "Comment connecter Claude Code à osFoundry avec un accès en lecture seule à un seul projet",
-      "excerpt": "À la fin, Claude Code pourra lire les notes, les articles de base de connaissances et les enregistrements d'un projet osFoundry, et rien d'autre dans votre espace de travail. Il dispose des 30 outils…",
-      "body": "À la fin, Claude Code pourra lire les notes, les articles de base de connaissances et les enregistrements d'un projet osFoundry , et rien d'autre dans votre espace de travail. Il dispose des 30 outils de lecture et d'aucun des 29 outils qui modifient, publient ou exécutent quoi que ce soit. osFoundry l'impose sur la connexion, et les propres réglages de Claude Code refusent ces mêmes 29 outils une seconde fois. Chaque appel apparaît dans l'onglet Connected, et un bouton coupe tout. Qui fait quoi Claude Code osFoundry Connexion Détient le jeton OAuth obtenu via /mcp .",
-      "author": "BBT",
-      "date": "2026-12-25",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://dev.to/bbt-fr/comment-connecter-claude-code-a-osfoundry-avec-un-acces-en-lecture-seule-a-un-seul-projet-4iod",
-      "image": "/images/feed/feed-2fe5ff5a4399.webp",
-      "source": "Dev.to",
       "isLive": true
     },
     {
@@ -166,7 +166,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 42,
       "url": "https://www.polygon.com/prison-of-husks-fyi/",
       "image": "/images/feed/feed-bed9fbe0a38b.jpg",
       "source": "Polygon",
@@ -204,7 +204,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 37,
       "url": "https://cleantechnica.com/2026/12/24/tesla-delivers-1st-customer-cybercab-just-before-christmas/",
       "image": "/images/feed/feed-b938471605fe.png",
       "source": "CleanTechnica",
@@ -223,7 +223,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 31,
       "url": "https://www.polygon.com/best-fantasy-books-like-harry-potter-magical-schools/",
       "image": "/images/feed/feed-c4e818e1c381.jpg",
       "source": "Polygon",
@@ -242,7 +242,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 37,
       "url": "https://www.polygon.com/resident-evil-requiem-leon-kennedy-scared/",
       "image": "/images/feed/feed-d9f262f277a8.jpg",
       "source": "Polygon",
@@ -261,7 +261,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 32,
       "url": "https://www.polygon.com/terry-matalas-death-note-prestige-tv-adaptation/",
       "image": "/images/feed/feed-a27d55609920.png",
       "source": "Polygon",
@@ -280,7 +280,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 44,
       "url": "https://www.ign.com/articles/the-russo-brothers-fuel-speculation-after-avengers-doomsday-leaves-much-loved-characters-fates-a-mystery",
       "image": "/images/feed/feed-9ec945ef06bf.jpg",
       "source": "IGN",
@@ -299,7 +299,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 54,
       "url": "https://electrek.co/2026/12/24/give-your-parents-bluetti-backup-power-this-christmas-and-yourself-peace-of-mind/",
       "image": "/images/feed/feed-216d63712f07.jpg",
       "source": "Electrek",
@@ -318,7 +318,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 36,
       "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/heart-of-the-lake-two-kisses-at-once.webp?w=860",
       "source": "TechCrunch",
@@ -337,7 +337,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 52,
       "url": "https://electrek.co/2026/12/24/one-of-the-us-largest-solar-farms-just-added-2-million-panels-mammoth/",
       "image": "/images/feed/feed-eeecd2e7cfd5.jpg",
       "source": "Electrek",
@@ -356,7 +356,7 @@
         "Galaxy S"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 46,
       "url": "https://www.androidauthority.com/samsung-galaxy-store-ai-app-summaries-3749923/",
       "image": "/images/feed/feed-a91a84761843.jpg",
       "source": "Android Authority",
@@ -375,7 +375,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 44,
       "url": "https://9to5mac.com/2026/12/24/these-affordable-matter-smart-plugs-are-the-apple-home-accessory-i-keep-buying/",
       "image": "/images/feed/feed-6ccf6314cabc.jpg",
       "source": "9to5Mac",
@@ -394,7 +394,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 33,
       "url": "https://9to5mac.com/2026/12/24/ios-27-icloud-photos-sync-immediately/",
       "image": "/images/feed/feed-56f18e99068e.jpg",
       "source": "9to5Mac",
@@ -413,7 +413,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 31,
       "url": "https://www.engadget.com/2356089/tesla-new-models-debut-2027/",
       "image": "/images/feed/feed-6b5f12bfafdb.jpg",
       "source": "Engadget",
@@ -432,7 +432,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 40,
       "url": "https://9to5mac.com/2026/12/24/best-apple-tv-fireplace-apps/",
       "image": "/images/feed/feed-80cc1bce4dc6.jpg",
       "source": "9to5Mac",
@@ -452,7 +452,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 36,
       "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
       "image": "/images/feed/feed-31b29ef5288e.jpg",
       "source": "BleepingComputer",
@@ -471,7 +471,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 51,
       "url": "https://www.androidauthority.com/pebble-plugins-battery-life-upgrades-3749915/",
       "image": "/images/feed/feed-2ebcbb8a5347.jpg",
       "source": "Android Authority",
@@ -490,7 +490,7 @@
         "Astronaut"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 35,
       "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
       "image": "/images/feed/feed-d9965030ce83.jpg",
       "source": "Space.com",
@@ -509,7 +509,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 38,
       "url": "https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us",
       "image": "/images/feed/feed-61d257c0fdb4.jpg",
       "source": "Space.com",
@@ -528,7 +528,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 30,
       "url": "https://electrek.co/2026/12/24/hyundai-ioniq-p-ev-spotted-big-screen-high-tech-cabin/",
       "image": "/images/feed/feed-b2748dc04165.jpg",
       "source": "Electrek",
@@ -547,7 +547,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 38,
       "url": "https://cleantechnica.com/2026/12/24/orphan-wells-pollution-regulation-legislation-us-well-done-foundation/",
       "image": "/images/feed/feed-ab15a6f6a786.jpg",
       "source": "CleanTechnica",
@@ -568,7 +568,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 49,
       "url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
       "image": "/images/feed/feed-30fb9bcda0ef.jpg",
       "source": "Space.com",
@@ -587,7 +587,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 37,
       "url": "https://cleantechnica.com/2026/12/24/fatal-crash-between-tesla-model-3-and-tractor-trailer-results-in-wrongful-death-lawsuit/",
       "image": "/images/feed/feed-96c69a7ce9af.jpg",
       "source": "CleanTechnica",
@@ -606,7 +606,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 45,
       "url": "https://cleantechnica.com/2026/12/24/germany-chp-reform-warning-hydrogen-plans/",
       "image": "/images/feed/feed-59a23327bf8d.png",
       "source": "CleanTechnica",
@@ -625,7 +625,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 40,
       "url": "https://electrek.co/2026/12/24/toyotas-egg-shaped-minivan-could-return-as-an-ev/",
       "image": "/images/feed/feed-12b516582d26.jpg",
       "source": "Electrek",
@@ -644,7 +644,7 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 46,
       "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
       "image": "/images/feed/feed-fee3f48e39a2.jpg",
       "source": "The Hacker News",
@@ -663,7 +663,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 53,
       "url": "https://www.space.com/stargazing/my-favorite-christmas-star-is-back-but-why-is-it-flashing-red-and-blue",
       "image": "/images/feed/feed-194037658227.jpg",
       "source": "Space.com",
@@ -682,7 +682,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 52,
       "url": "https://www.space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026",
       "image": "/images/feed/feed-ca2f6fe08c34.jpg",
       "source": "Space.com",
@@ -702,7 +702,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 41,
       "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749",
       "source": "TechCrunch",
@@ -722,7 +722,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 53,
       "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
       "image": "/images/feed/feed-7893c863bd9e.jpg",
       "source": "The Hacker News",
@@ -741,7 +741,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 46,
       "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
       "image": "/images/feed/feed-489923062486.png",
       "source": "The Hacker News",
@@ -761,7 +761,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 50,
       "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
       "image": "/images/feed/feed-46a41029fad9.jpg",
       "source": "BleepingComputer",
@@ -780,7 +780,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 51,
       "url": "https://www.space.com/entertainment/space-movies-shows/emmy-winning-puppeteer-john-tartaglia-on-filming-at-the-kennedy-space-center-for-fraggle-rock-a-holiday-gift-video",
       "image": "/images/feed/feed-ef3a3c42daa7.jpg",
       "source": "Space.com",
@@ -799,29 +799,10 @@
         "Zero-day"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 53,
       "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
       "image": "/images/feed/feed-8d5a99c6af3d.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-aa22856a0c0f",
-      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
-      "excerpt": "https://www.thefirewall.eu/en/articles/offlimits-en-the-fire...",
-      "body": "https://www.thefirewall.eu/en/articles/offlimits-en-the-fire — a development drawing significant attention in the cybersecurity and digital privacy space.\n\nThis report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "jacquesm",
-      "date": "2026-12-24",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 54,
-      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
-      "image": "/images/topics/topic-cybersecurity.png",
-      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -837,10 +818,29 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 38,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
       "image": "/images/feed/feed-6d8551d8350e.jpg",
       "source": "The Verge",
+      "isLive": true
+    },
+    {
+      "id": "feed-b97b8512c15e",
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "excerpt": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. […",
+      "body": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. [ — a development drawing significant attention in the cybersecurity and digital privacy space.\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Sergiu Gatlan",
+      "date": "2026-12-24",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 48,
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "image": "/images/feed/feed-b97b8512c15e.jpg",
+      "source": "BleepingComputer",
       "isLive": true
     },
     {
@@ -856,7 +856,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 32,
       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "image": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -877,7 +877,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 50,
       "url": "https://www.androidauthority.com/chatgpt-gemini-claude-web-traffic-share-3749805/",
       "image": "/images/feed/feed-1d14fbd69238.jpg",
       "source": "Android Authority",
@@ -896,7 +896,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 40,
       "url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
       "image": "/images/feed/feed-08c83fbb6053.jpg",
       "source": "Wired",
@@ -915,7 +915,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 44,
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "image": "/images/feed/feed-77d701e99377.png",
       "source": "OpenAI Blog",
@@ -934,7 +934,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 37,
       "url": "https://openai.com/index/animating-worlds",
       "image": "/images/feed/feed-b8db9f7af6da.jpg",
       "source": "OpenAI Blog",
@@ -942,14 +942,14 @@
     }
   ],
   "breakingNews": [
+    "DEV.TO: A Model Editor Diff Is Not an Access Diff: A Hand-Check",
+    "DEV.TO: The host read 4.52 seconds of I/O stall a minute, and the global line could not say whose slice it was",
+    "DEV.TO: Model Editor Form State: When Omitted and Empty Lists Collapse",
+    "DEV.TO: The multi-threaded SQLite bug we caught stress-testing an HTTP 402 AI agent paywall",
+    "DEV.TO: Server-Side Query of Metered API Usage Time Series for a Media Admin Dashboard",
+    "DEV.TO: 数据故事——从一个skill开始",
+    "DEV.TO: Local-First iOS Invoicing vs. Cloud SaaS: Why We Skipped User Accounts and Built Client-Side Payment QR PDFs",
     "POLYGON: Al Pacino’s 10/10 ’80s Gangster Thriller Is Leaving Streaming",
-    "DEV.TO: Building a PowerShell HttpClient Pool Bound to Dedicated Outgoing Source IPs",
-    "DEV.TO: Create Customer Document Templates: Verify Workflow Artifacts Before Sharing",
-    "DEV.TO: Why I Chose a Supported Event Types List for Realtime Collaborative Apps",
-    "DEV.TO: Suspend-BitLocker Keeps the Disk Encrypted: The Clear-Key Window and RebootCount",
-    "DEV.TO: Claude Code Multi-Agent Deep Dive (1): From a Fresh Brief to a Resumed Agent",
-    "DEV.TO: Why IRS 30-Day Wash Sales Break Naive Python Scripts (And How to Handle Dec Jan Traps)",
-    "DEV.TO: Comment connecter Claude Code à osFoundry avec un accès en lecture seule à un seul projet",
     "POLYGON: Bloodborne 2 Is Never Happening But An Alternative Officially Releases Next Month",
     "9TO5MAC: iPhone 20 Pro leak offers a closer look at rumored quad-curved glass"
   ],
