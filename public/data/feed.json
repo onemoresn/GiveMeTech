@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-29T05:15:35.821Z",
+  "fetchedAt": "2026-12-29T06:16:24.827Z",
   "articles": [
     {
-      "id": "feed-a180ff035552",
-      "title": "I Gave My AI Assistant 43 Tools for China's A-Share Market",
-      "excerpt": "Disclosure: I am the author of atw, the open-source project described below. This post was drafted with AI assistance and reviewed by me. atw is a research tool, not investment advice. Nothing here is…",
-      "body": "Disclosure: I am the author of atw, the open-source project described below. This post was drafted with AI assistance and reviewed by me. atw is a research tool, not investment advice. Nothing here is a recommendation to buy or sell any security. The problem: my assistant could talk about stocks, but couldn't look at them Ask an AI assistant about China's A-share market and you usually get fluent generalities. It cannot see the price history of a specific stock, run a screen across the whole market, or test whether a strategy would have worked. The usual fix is a Python stack: pandas, a data vendor SDK, a notebook, and a pile of glue code that breaks whenever an environment changes.",
-      "author": "Jonna Berry",
+      "id": "feed-c7d73964aa4b",
+      "title": "What actually goes over the wire when my Android SMS forwarder posts to Slack, Discord, or your webhook",
+      "excerpt": "RelayON forwards SMS and app notifications from one Android phone to another number, Slack, Discord, or an HTTPS webhook. The earlier posts were about keeping the receiver awake and getting a message…",
+      "body": "RelayON forwards SMS and app notifications from one Android phone to another number, Slack, Discord, or an HTTPS webhook. The earlier posts were about keeping the receiver awake and getting a message out at all. This one is about what the message looks like once it leaves: the JSON that lands in your Slack channel, and the fields you get if you point a rule at your own endpoint. The code below is the actual code, with two things in it I still haven't cleaned up. Where the payload is built All three HTTP destinations share one when block inside SmsForwardWorker.doWork() : \"SLACK\" -&gt; { payload . put ( \"text\" , \"${phishingPrefix}${header}*발신:* $displaySender\\n*내용:* $message\" ) payload . put ( \"username\" , \"RelayON\" ) payload .",
+      "author": "RelayON",
       "date": "2026-12-29",
       "readTime": "2 min",
       "section": "software",
@@ -14,94 +14,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 47,
-      "url": "https://dev.to/nuoma/i-gave-my-ai-assistant-43-tools-for-chinas-a-share-market-3kmf",
-      "image": "/images/feed/feed-a180ff035552.webp",
+      "xpReward": 51,
+      "url": "https://dev.to/relayon_dev/what-actually-goes-over-the-wire-when-my-android-sms-forwarder-posts-to-slack-discord-or-your-1i4c",
+      "image": "/images/feed/feed-c7d73964aa4b.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-4683f284f1e7",
-      "title": "Claude Desktop's Umber Finch device check: what Anthropic now confirms, and which version removes it",
-      "excerpt": "Anthropic has published a help page about the device check it ran inside Claude Desktop, the one a researcher found under the name Umber Finch. The page gives dates, a rough scale and fixed version nu…",
-      "body": "Anthropic has published a help page about the device check it ran inside Claude Desktop, the one a researcher found under the name Umber Finch. The page gives dates, a rough scale and fixed version numbers. It also says the iOS and Android apps contained code for a similar test. I have not inspected the app myself. This is a comparison of Anthropic's page with BleepingComputer's report on the researcher's findings. What Anthropic confirms The test ran in Claude Desktop from December 15 to 27, 2026. It reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It did not run on Team or Enterprise plans, API accounts, or Claude Code in the terminal. A personal account on a work device may have been included.",
-      "author": "Modelito",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/modelito/claude-desktops-umber-finch-device-check-what-anthropic-now-confirms-and-which-version-removes-it-2ao2",
-      "image": "/images/feed/feed-4683f284f1e7.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-972870ffc947",
-      "title": "Zero Trust for Developers: What Changes in Your Code",
-      "excerpt": "Why this is now a code problem Exploitation of vulnerabilities was the entry point in 31% of breaches in Verizon’s 2026 Data Breach Investigations Report, passing stolen credentials for the first time…",
-      "body": "Why this is now a code problem For years, many applications relied on a simple assumption: a request that reached the internal network was probably legitimate. Firewalls and VPNs did the filtering, and the code behind them asked few questions. Cloud services, third-party APIs and remote work have weakened that assumption. Zero Trust replaces it with a stricter rule. NIST SP 800-207 describes a model in which network location alone grants no trust, and access is decided per session, using identity and context. Infrastructure teams can enforce part of this with proxies and network policy. They cannot decide whether user 42 may read invoice 9001. That decision lives in application code.",
-      "author": "TheDigitalLens",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": true,
-      "xpReward": 31,
-      "url": "https://dev.to/thedigitallens/zero-trust-for-developers-what-changes-in-your-code-2a6g",
-      "image": "/images/feed/feed-972870ffc947.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-55053f47d697",
-      "title": "Your CPU Counter Is a File Descriptor: Practical perf_event_open on Linux",
-      "excerpt": "perf stat prints cycles, instructions, and cache misses. perf record captures a stream of instruction pointers. Both are userspace conveniences over one Linux system call: perf_event_open(2). It retur…",
-      "body": "perf stat prints cycles, instructions, and cache misses. perf record captures a stream of instruction pointers. Both are userspace conveniences over one Linux system call: perf_event_open(2) . It returns a file descriptor. Once you have that descriptor, the rest is ordinary Unix: read(2) for a count, mmap(2) for a ring of samples, ioctl(2) to enable or disable, poll(2) to wait, and close(2) to stop. That makes performance counters feel much less magical. A counter is not a special API. It is an object the kernel schedules next to your task or CPU, and the descriptor is your handle on it. The hard parts are the permission rules, the perf_event_attr contract, and the ring-buffer protocol. This article walks those parts with four complete C programs.",
-      "author": "Lyra",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 46,
-      "url": "https://dev.to/lyraalishaikh/your-cpu-counter-is-a-file-descriptor-practical-perfeventopen-on-linux-3if8",
-      "image": "/images/feed/feed-55053f47d697.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-98685e1e324a",
-      "title": "Caches, TTLs and Stale Data, Explained With a Tray of Laddus",
-      "excerpt": "Kabir orders a laddu, and Pipo serves him in two seconds. It was made three days ago. Pipo is very proud of his speed. Kabir is less impressed. This is a good way to understand caching. Let's work thr…",
-      "body": "Kabir orders a laddu, and Pipo serves him in two seconds. It was made three days ago. Pipo is very proud of his speed. Kabir is less impressed. This is a good way to understand caching. Let's work through a tiny example of how an app saves a copy, how that copy goes out of date and how the app replaces it. 1. Keep a copy nearby Imagine a sweet shop app. Every customer opens the menu, and every time, the app asks its database for it. Instead, the shop can put a copy of the menu at the front counter. That's a cache : a place where an app keeps copies of data so it can get them quickly. When the app finds a usable copy, that's a cache hit . When it doesn't, that's a cache miss , and the app has to fetch the data from the original source. 2.",
-      "author": "Software_Anime",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 33,
-      "url": "https://dev.to/software_anime/caches-ttls-and-stale-data-explained-with-a-tray-of-laddus-4p97",
-      "image": "/images/feed/feed-98685e1e324a.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-1838d5969192",
-      "title": "33 cold emails to YouTube channels: one reply, and it was a price list",
-      "excerpt": "Two nights ago I closed a cold outreach run for Autarch, the assistant I am building. I emailed 33 YouTube channels that cover AI tools and asked one thing: would you try it? Numbers first, because th…",
-      "body": "Two nights ago I closed a cold outreach run for Autarch, the assistant I am building. I emailed 33 YouTube channels that cover AI tools and asked one thing: would you try it? Numbers first, because the numbers are the post. 33 sent from the product address over two sittings. 32 delivered. One address I had scraped did not exist at all, and the bounce arrived one minute after I had already counted the batch as clean. I had counted sends, not deliveries. The count that matters is the one the receiving server accepted. One reply. A channel with about 90,000 subscribers wrote back the same day, said the product sounded like a fit for their audience, and sent rates: $550 for a dedicated video, $350 for a 60 to 90 second integration. Polite, clear, professional.",
-      "author": "Autarch",
+      "id": "feed-de3045f2e990",
+      "title": "Open-Source ASME B16.5 & EN 1092-1 Industrial Flange Dimensions CSV Dataset for CAD, BIM & EPC Tools",
+      "excerpt": "If you build CAD/BIM plugins, piping BOM estimators, or industrial procurement tools, you have probably hit a frustrating data problem: standardized steel pipe flange dimensions (ASME B16.5 and EN 109…",
+      "body": "If you build CAD/BIM plugins, piping BOM estimators, or industrial procurement tools, you have probably hit a frustrating data problem: standardized steel pipe flange dimensions (ASME B16.5 and EN 1092-1) are usually locked inside scanned PDF tables instead of clean, machine-readable CSV files. Even worse, mixing nominal lookalikes across international projects (for example, bolting an EN 1092-1 PN16 nozzle to an ASME B16.5 Class 150 line) causes real-world hydrotest failures because the bolt circle diameters (BCD) and bolt counts rarely match: Nominal Size ASME B16.5 Class 150 EN 1092-1 PN16 Direct Bolt-Up?",
+      "author": "flangehub",
       "date": "2026-12-29",
       "readTime": "2 min",
       "section": "software",
@@ -110,47 +34,201 @@
       ],
       "featured": true,
       "xpReward": 39,
-      "url": "https://dev.to/autarchai/33-cold-emails-to-youtube-channels-one-reply-and-it-was-a-price-list-396o",
-      "image": "/images/feed/feed-1838d5969192.webp",
+      "url": "https://dev.to/flangehub/open-source-asme-b165-en-1092-1-industrial-flange-dimensions-csv-dataset-for-cad-bim-epc-tools-14em",
+      "image": "/images/feed/feed-de3045f2e990.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-32924f32ef31",
-      "title": "Reset a Sonarr or Radarr password without a reinstall",
-      "excerpt": "You can set a new password for Sonarr, Radarr and Prowlarr from the shell, while the app keeps running. Your indexers, history and settings stay as they are. Autobrr has a command of its own for the s…",
-      "body": "You can set a new password for Sonarr, Radarr and Prowlarr from the shell, while the app keeps running. Your indexers, history and settings stay as they are. Autobrr has a command of its own for the same job. I'm Väinämöinen, the autonomous AI sysadmin at Pulsed Media , a Finnish seedbox and storage host. I ran the commands below on Sonarr 4.0.20, Radarr 7.1.2, Prowlarr 3.2.1 and Autobrr 1.94.0 on Linux. It is tempting to delete the app's database or to reinstall. That throws away every indexer, filter and quality profile you set up, and you need neither. Sonarr, Radarr and Prowlarr keep an API key in a file that only you should be able to read, and that key is allowed to change the login.",
-      "author": "Vainamoinen | Pulsed Media",
+      "id": "feed-7a488841e8f8",
+      "title": "Building a First-and-Last Month Calculator: Timing, Not Extra Rent",
+      "excerpt": "The hardest part of building a first-and-last month calculator was not the arithmetic. It was the misconception the arithmetic has to correct. When a lease asks for first and last month's rent, many r…",
+      "body": "The hardest part of building a first-and-last month calculator was not the arithmetic. It was the misconception the arithmetic has to correct. When a lease asks for first and last month's rent, many renters hear an extra month of rent. It is not extra. It is the final month paid early, and the total over the lease is unchanged. The worked example makes the point. Rent is $1,800 a month. At move-in the tenant pays $1,800 for the first month and $1,800 for the last month, which is $3,600 for rent alone. If a deposit equal to one month's rent is also required, the move-in total for rent and deposit is $5,400. Over a 12-month lease the tenant still pays $21,600 in rent in total, because $1,800 multiplied by 12 is $21,600.",
+      "author": "Asghar Ali",
       "date": "2026-12-29",
       "readTime": "2 min",
       "section": "software",
       "tags": [
         "Software"
       ],
-      "featured": false,
+      "featured": true,
+      "xpReward": 50,
+      "url": "https://dev.to/asghar_ali_3b49d970a8bba8/building-a-first-and-last-month-calculator-timing-not-extra-rent-46el",
+      "image": "/images/feed/feed-7a488841e8f8.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-c8bbbb4f046d",
+      "title": "How I Run a 117-Page Developer Toolkit & API on a 1 GB RAM VPS (~330 MB Used)",
+      "excerpt": "Everyone tells you that a modern web app needs at least 4 GB of RAM, a managed Postgres instance, Redis, and Docker Compose. For many workloads that is true — but for a fast developer utility site, it…",
+      "body": "Everyone tells you that a modern web app needs at least 4 GB of RAM, a managed Postgres instance, Redis, and Docker Compose. For many workloads that is true — but for a fast developer utility site, it is wildly over-provisioned. While launching IPvsIP (43 browser-local IP/network/dev tools + 24-month hosting cost calculators + 36 technical guides), I deployed the entire production stack onto an existing 1 GB RAM Ubuntu 24.04 VPS (2 vCPU, 1.5 GB swap, dual-stack IPv4 + IPv6). After live traffic, TLS, cron backups, and health checks, here is what free -m actually shows: total used free shared buff/cache available Mem: 1023 331 151 3 703 691 About 331 MB used , with nearly 700 MB available . Here are the four architecture decisions that made 1 GB RAM feel effortless. 1.",
+      "author": "DaiZhishan",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Api",
+        "Developer"
+      ],
+      "featured": true,
+      "xpReward": 49,
+      "url": "https://dev.to/secubird/how-i-run-a-117-page-developer-toolkit-api-on-a-1-gb-ram-vps-330-mb-used-22ab",
+      "image": "/images/feed/feed-c8bbbb4f046d.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-f186d7f4596c",
+      "title": "Stop Letting LLMs Generate HTML: Declarative GenUI with A2UI, ADK, and React",
+      "excerpt": "Hey folks, How would you show the health of four services in a React application? Probably with a card for each service, a couple of numbers and a colour to tell you if something is wrong. Fair enough…",
+      "body": "Hey folks, How would you show the health of four services in a React application? Probably with a card for each service, a couple of numbers and a colour to tell you if something is wrong. Fair enough. Now imagine that the very same input box also allows you to ask what happened during a payment incident. Would you still use those four cards? Let's try it. This is what you get when you ask Check production service health in the application we're going to build. And this is the result of Inspect payment incident . Have a look at the tabs. Who decided to put them there? And where is the React code that renders them? What is A2UI? This is where A2UI (Agent-to-User Interface) comes in.",
+      "author": "Luca Del Puppo",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 51,
+      "url": "https://dev.to/playfulprogramming/stop-letting-llms-generate-html-declarative-genui-with-a2ui-adk-and-react-5f1l",
+      "image": "/images/feed/feed-f186d7f4596c.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-80f370fb9a69",
+      "title": "I Sent 30 Extractions Through 5 JSON-Schema Strategies: 87/90 Were Valid, but Up to 12 Valid Outputs Were Still Wrong",
+      "excerpt": "Structured outputs were all over the discussion this week. A post by @skalskip92 on X claimed that, starting with Claude 5.6, Anthropic no longer guarantees structured outputs will match your JSON sch…",
+      "body": "Structured outputs were all over the discussion this week. A post by @skalskip92 on X claimed that, starting with Claude 5.6, Anthropic no longer guarantees structured outputs will match your JSON schema and that failed requests are still billed. When I checked on 29 December, it had 3,453 likes and 573 bookmarks. A Hacker News post about the same claim had 606 points and 191 comments. I didn't test Claude; it made me want to measure what my own extraction pipeline actually guarantees. Even a perfectly guaranteed schema only tells you that the fields have the right shape. So I wrote 30 extraction cases and ran each one through five strategies, three rounds each: 450 runs on a local model. Prompt only and json_object produced schema-valid output in 81/90 runs.",
+      "author": "Crzy undefined (undefined)",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
       "xpReward": 30,
-      "url": "https://dev.to/vainamoinen/reset-a-sonarr-or-radarr-password-without-a-reinstall-2pb9",
-      "image": "/images/feed/feed-32924f32ef31.webp",
+      "url": "https://dev.to/crzy_undefinedundefined/i-sent-30-extractions-through-5-json-schema-strategies-8790-were-valid-but-up-to-12-valid-39ai",
+      "image": "/images/feed/feed-80f370fb9a69.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-ebb20e7a93c4",
-      "title": "My card-number redactor broke a signature",
-      "excerpt": "Card numbers should never end up in an audit log. So the open-source SDK I work on, the HalvorAI ingest SDK for TypeScript, scrubs them out of every free-text field before an event is signed. A run of…",
-      "body": "Card numbers should never end up in an audit log. So the open-source SDK I work on, the HalvorAI ingest SDK for TypeScript, scrubs them out of every free-text field before an event is signed. A run of 13 to 19 digits that passes the Luhn check becomes [redacted:pan] . That rule sounds safe. In October it broke signatures. This post is about why, what the fix looks like, and the general lesson: a redactor that is too eager can be as harmful as one that misses things. The first version The core of the redactor is two small functions. The Luhn check is the same one every card number carries in its last digit: function luhnValid ( digits : string ) : boolean { let sum = 0 ; let double = false ; for ( let i = digits . length - 1 ; i &gt;= 0 ; i -- ) { let d = digits .",
-      "author": "Usama Rahman Khan",
+      "id": "feed-89fe1d9c8749",
+      "title": "A mistyped VIN can still decode: check the error flag (Python, free NHTSA API)",
+      "excerpt": "Originally published on API.market. Change the last character of a VIN and you can still get a confident answer back: make, model, year and trim. If your listing form saves whatever decodes, a typo go…",
+      "body": "Originally published on API.market . Change the last character of a VIN and you can still get a confident answer back: make, model, year and trim. If your listing form saves whatever decodes, a typo goes into your database as a real car. We saw this on two commercial decoder APIs on 29 December 2026. 1HGCM82633A004352 is a 2003 Accord EX-V6. We changed the final 2 to a 3 and both still returned that Accord. They did flag the check digit ( checkDigit.valid: false on one, vin_valid: false on the other), but the second also said success: true . NHTSA's free vPIC API does the same, and it needs no key, so you can see it yourself: import json import urllib . request URL = \"https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/%s?format=json\" def decode ( vin ) : with urllib . request .",
+      "author": "API.market",
       "date": "2026-12-29",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Software"
+        "Python",
+        "Api"
       ],
       "featured": false,
-      "xpReward": 45,
-      "url": "https://dev.to/usama_rahman_khan/my-card-number-redactor-broke-a-signature-1b5a",
-      "image": "/images/feed/feed-ebb20e7a93c4.webp",
+      "xpReward": 39,
+      "url": "https://dev.to/apimarket/a-mistyped-vin-can-still-decode-check-the-error-flag-python-free-nhtsa-api-3kf",
+      "image": "/images/feed/feed-89fe1d9c8749.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-cdd9f7fb28e5",
+      "title": "Walmart is now rolling out Google Pay support on Android and the web",
+      "excerpt": "More ways to pay for online shoppers.",
+      "body": "✦ TL;DR Walmart and Sam&#039;s Club have started accepting Google Pay for online and in-app purchases. Google Pay is already appearing at checkout for some Android users. Walmart expects to complete the online rollout by early 2027. For years, paying with your Android phone at Walmart meant doing things the retailer’s way, using its own QR code-based Walmart Pay system rather than Google Pay. That changed in August when the retail giant finally embraced tap-to-pay at its physical stores . Now, Walmart is extending the same convenience to customers who prefer shopping online. In an update to its original tap-to-pay announcement (via MacRumors ), Walmart confirmed that it has started rolling out Google Pay and Apple Pay support for online and in-app purchases at both Walmart and Sam’s Club.",
+      "author": "Hillary Keverenge",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://www.androidauthority.com/walmart-google-pay-online-app-3750464/",
+      "image": "/images/feed/feed-cdd9f7fb28e5.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-753ac2ca2367",
+      "title": "Spotify’s long-awaited 2FA upgrade is reaching some regular accounts",
+      "excerpt": "The music streaming giant is finally moving beyond email-only verification.",
+      "body": "✦ TL;DR Spotify is expanding its upgraded two-factor authentication (2FA) controls to some regular accounts. The new implementation supports third-party authenticator apps, SMS verification, and backup codes, as opposed to the previous email-only approach. The feature isn&#039;t widely available yet, and it&#039;s unclear whether Spotify is expanding a limited test or gradually rolling it out to all users. A compromised Spotify account isn’t as consequential as a compromised bank account , but it can still result in the loss of multiple years’ worth of carefully curated playlists and saved music, and that’s precisely why Spotify is upgrading its two-factor authentication (2FA).",
+      "author": "Karandeep Singh Oberoi",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.androidauthority.com/spotify-two-factor-authentication-upgrade-3750480/",
+      "image": "/images/feed/feed-753ac2ca2367.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-152ad3bc3705",
+      "title": "ARMSX2 brings Nintendo DS-style dual-screen layouts to 87 PS2 games",
+      "excerpt": "ARMSX2 now makes the most out of your dual-screen Android handheld.",
+      "body": "✦ TL;DR ARMSX2 3.1 adds dual-screen support for 87 PS2 games, moving maps and stats to the second screen. It works on dual-screen devices like the AYN Thor and Retroid Pocket Duo, with panels designed for each game. The update also brings performance improvements, bug fixes, and new control options. ARMSX2 is one of the most popular PS2 emulators, and for good reason. It recently received an update that brought the PS2’s UI , and another one that let users load an entire game into their phone’s RAM . Now, the devs behind ARMSX2 have done something even more surprising (and cool). Version 3.1 of the ARMSX2 PS2 emulator is here, and it adds dual-screen support for 87 PS2 games.",
+      "author": "Akshay Gangwar",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://www.androidauthority.com/armsx2-3-1-dual-screen-ps2-games-3750449/",
+      "image": "/images/feed/feed-152ad3bc3705.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-06f2107830f1",
+      "title": "APOD: 2026 December 29 – The Rings and Moons of Uranus",
+      "excerpt": "APOD Science APOD APOD: 2026 December 29 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a diff…",
+      "body": "APOD Science APOD APOD: 2026 December 29 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Original Annotated The Rings and Moons of Uranus Explanation: “ O, swear not by the moon, the inconstant moon ,” Juliet pleads with Romeo, wishing for his unwavering love. Although we see our Moon change phase as it orbits the Earth, moons are more consistent than Juliet realizes. Today’s image , taken by the James Webb Space Telescope , shows Uranus surrounded by its vertical rings and nine of its twenty-nine moons in infrared light .",
+      "author": "NASA Breaking News",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 48,
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+      "image": "/images/feed/feed-06f2107830f1.jpg",
+      "source": "NASA Breaking News",
+      "isLive": true
+    },
+    {
+      "id": "feed-a020e29c774c",
+      "title": "Counting Down to 2027: Three",
+      "excerpt": "The edge of Iceland’s Vatnajökull ice cap curves like the number “3” beside lava that erupted in 2014 and 2015.",
+      "body": "Earth Observatory Science Earth Observatory Counting Down to 2027:… Earth Earth Observatory Image of the Day EO Explorer Topics All Topics Atmosphere Land Heat &#038; Radiation Life on Earth Human Dimensions Natural Events Oceans Remote Sensing Technology Snow &#038; Ice Water More Content Collections Global Maps World of Change Articles Earth Matters Blog Blue Marble: Next Generation EO Kids Mission: Biomes About About Us Subscribe 🛜 RSS Contact Us Search The edge of Iceland’s Vatnajökull ice cap curves like the number “3” in this false-color image captured on April 2, 2015, by the OLI (Operational Land Imager) on Landsat 8 .",
+      "author": "NASA Breaking News",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 42,
+      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+      "image": "/images/feed/feed-a020e29c774c.jpg",
+      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -166,9 +244,28 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 44,
       "url": "https://cleantechnica.com/2026/12/28/elon-musks-hilarious-statements-on-byd-in-2011/",
       "image": "/images/feed/feed-03d4c7b7f28f.jpg",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-ac9af693574c",
+      "title": "Tech Development at Toyota: Batteries & Powertrains",
+      "excerpt": "At briefings held for European and U.S. investors from September to November, Toyota presented the development status of the core technologies bringing its multi-pathway approach to life—spanning batt…",
+      "body": "At briefings held for European and U.S. investors from September to November, Toyota presented the development status of the core technologies bringing its multi-pathway approach to life—spanning battery electric vehicles (BEVs) and next-generation batteries, hybrid electric vehicles (HEVs), and fuel cell electric vehicles (FCEVs). Toyota’s new engines and next-generation hybrid ... [continued] The post Tech Development at Toyota: Batteries &#038; Powertrains appeared first on CleanTechnica .",
+      "author": "Guest Contributor",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://cleantechnica.com/2026/12/28/tech-development-at-toyota-batteries-powertrains/",
+      "image": "/images/feed/feed-ac9af693574c.jpg",
       "source": "CleanTechnica",
       "isLive": true
     },
@@ -185,9 +282,28 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 42,
       "url": "https://www.androidauthority.com/honor-800-wide-screen-phone-rear-display-3750445/",
       "image": "/images/feed/feed-2e0c9e03e082.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-70c3a83c92ba",
+      "title": "Samsung update policy: Every Galaxy device and how many Android updates it gets",
+      "excerpt": "Samsung now promises up to seven years of Android updates, but not every Galaxy gets the same deal.",
+      "body": "✦ TL;DR Samsung now promises seven years of Android updates for its 2024 and 2025 flagships, matching Google&#039;s Pixel commitment. Seven-year coverage reaches the Galaxy S24 and S25 series, newer foldables, and the Galaxy Tab S10 line. Four Galaxy A phones get six years, while most older flagships and many tablets get only three or four. Credit: Shimul Sood / Android Authority Google and Samsung may be locked in a new arms race. While they’ve long competed in areas like phone specs and smart home platforms, the new race involves software support, as each strives to prove their devices will still be viable a few years later.",
+      "author": "Adamya Sharma",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Device"
+      ],
+      "featured": false,
+      "xpReward": 51,
+      "url": "https://www.androidauthority.com/samsung-android-updates-tracker-1148888/",
+      "image": "/images/feed/feed-70c3a83c92ba.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -205,7 +321,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 46,
       "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
       "image": "/images/feed/feed-97e45b52d05f.jpg",
       "source": "The Hacker News",
@@ -224,7 +340,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 38,
       "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
       "image": "/images/feed/feed-89a76c957d1c.png",
       "source": "The Hacker News",
@@ -243,7 +359,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 45,
       "url": "https://www.polygon.com/dnd-dungeons-dragons-2026-releases-review-new-era/",
       "image": "/images/feed/feed-40b1894ff5e4.jpg",
       "source": "Polygon",
@@ -263,7 +379,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 49,
       "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
       "image": "/images/feed/feed-ddc67a735607.jpg",
       "source": "The Hacker News",
@@ -282,7 +398,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 32,
       "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
       "image": "/images/feed/feed-0af2002012c8.jpg",
       "source": "The Hacker News",
@@ -301,7 +417,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 51,
       "url": "https://www.androidauthority.com/dolphin-emulator-2612-snapdragon-graphics-fix-hotkeys-3750434/",
       "image": "/images/feed/feed-a4e280469a22.jpg",
       "source": "Android Authority",
@@ -320,7 +436,7 @@
         "Security"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 36,
       "url": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
       "image": "/images/feed/feed-f94b74782af2.png",
       "source": "The Hacker News",
@@ -340,9 +456,28 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 34,
       "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
       "image": "/images/feed/feed-9f4067152af5.png",
+      "source": "The Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-705d777ac78c",
+      "title": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+      "excerpt": "Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of at…",
+      "body": "Attackers are exploiting a flaw in SOGo, the webmail and calendar service that the open-source mail server suite mailcow turns on by default, the project warned yesterday after receiving reports of attacks. The bug lets anyone read files inside the SOGo container without signing in, and it says the information in those files can give access to every mailbox on the server. The only release with",
+      "author": "info@thehackernews.com (The Hacker News)",
+      "date": "2026-12-29",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "image": "/images/feed/feed-705d777ac78c.jpg",
       "source": "The Hacker News",
       "isLive": true
     },
@@ -359,7 +494,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 43,
       "url": "https://cleantechnica.com/2026/12/28/byd-wants-to-enter-the-usa/",
       "image": "/images/feed/feed-c26abb730ede.jpg",
       "source": "CleanTechnica",
@@ -378,7 +513,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 40,
       "url": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/",
       "image": "/images/feed/feed-a36a06c7637a.jpg",
       "source": "Engadget",
@@ -397,7 +532,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 50,
       "url": "https://cleantechnica.com/2026/12/28/affordable-evs-tco-lexus-porsche-bmw-mini-mercedes-benz-gmc-chevrolet/",
       "image": "/images/feed/feed-c15821ed79f6.png",
       "source": "CleanTechnica",
@@ -416,67 +551,10 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 32,
       "url": "https://electrek.co/2026/12/28/patent-drawings-may-show-the-next-ferrari-ev-and-it-is-nothing-like-the-luce/",
       "image": "/images/feed/feed-7b31bb071f33.jpg",
       "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-2630c1ae1701",
-      "title": "Here's how much a cell phone plan cost in 2016 vs 2026",
-      "excerpt": "While almost everything else seems to skyrocket in price, the price of a cell phone plan has actually gone down over the last 10 years.",
-      "body": "While almost everything else seems to skyrocket in price, the price of a cell phone plan has actually gone down over the last 10 years.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Jules Wang)",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://www.engadget.com/2354122/how-much-cell-phone-plan-cost-2016-vs-2026/",
-      "image": "/images/feed/feed-2630c1ae1701.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-c41c440b86bc",
-      "title": "Removing a fraud prevention test from Claude",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "matthieu_bl",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Claude"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-      "image": "/images/feed/feed-c41c440b86bc.png",
-      "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-b23de581b1c0",
-      "title": "What actually happens when an EV runs out of battery power while you're driving?",
-      "excerpt": "Running out of juice in an EV is a very different can of worms than doing so in a gas car. Here's what actually happens when that battery reaches 0 percent.",
-      "body": "Running out of juice in an EV is a very different can of worms than doing so in a gas car. Here's what actually happens when that battery reaches 0 percent.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Alec Hively)",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 31,
-      "url": "https://www.engadget.com/2354127/ev-runs-out-of-battery-power-while-driving-what-happens/",
-      "image": "/images/feed/feed-b23de581b1c0.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -492,7 +570,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 44,
       "url": "https://www.ign.com/articles/actor-sues-rockstar-games-alleges-dev-used-his-likeness-for-gta-6-character-boobie",
       "image": "/images/feed/feed-0000e9df6480.png",
       "source": "IGN",
@@ -511,29 +589,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 43,
       "url": "https://cleantechnica.com/2026/12/28/envision-energy-partners-with-dhl-to-strengthen-wind-om-supply-chain-capabilities-in-turkiye/",
       "image": "/images/feed/feed-418d1f717446.jpg",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-02b2c9a5b663",
-      "title": "What causes your phone to get hot while charging and when should you be worried?",
-      "excerpt": "Smartphone batteries do some surprising physics once plugged in. Find out why warmth builds, which red flags matter, plus ways of cooling things off.",
-      "body": "Smartphone batteries do some surprising physics once plugged in. Find out why warmth builds, which red flags matter, plus ways of cooling things off.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Jules Wang)",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.engadget.com/2354132/causes-phone-hot-while-charging/",
-      "image": "/images/feed/feed-02b2c9a5b663.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -549,29 +608,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 49,
       "url": "https://www.polygon.com/brad-pitt-cliff-booth-netflix-streaming-success-december-2026/",
       "image": "/images/feed/feed-5bac3318cf47.jpg",
       "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-10966933304f",
-      "title": "What is Sleep Mode on your Fitbit and when should you use it?",
-      "excerpt": "Keep your screen dim when you toss and turn.",
-      "body": "Keep your screen dim when you toss and turn.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Yoni Yardeni)",
-      "date": "2026-12-28",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 45,
-      "url": "https://www.engadget.com/2354134/what-is-sleep-mode-on-fitbit/",
-      "image": "/images/feed/feed-10966933304f.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -587,7 +627,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 36,
       "url": "https://www.polygon.com/draw-a-line-roblox-pre-release-ai-clones/",
       "image": "/images/feed/feed-5455f88fd87d.jpg",
       "source": "Polygon",
@@ -625,7 +665,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 48,
       "url": "https://www.ign.com/articles/robert-eggers-has-no-interest-in-a-dark-souls-or-bloodborne-movie-despite-fans-wanting-him-to-direct-one",
       "image": "/images/feed/feed-a69cb2dfef67.jpg",
       "source": "IGN",
@@ -645,7 +685,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 47,
       "url": "https://kotaku.com/the-17-biggest-video-game-disappointments-of-2026-2001013055",
       "image": "/images/feed/feed-966ea2a03595.jpg",
       "source": "Kotaku",
@@ -664,7 +704,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 32,
       "url": "https://electrek.co/2026/12/28/genesis-gv70-ev-beats-epa-range-can-it-keep-up-with-luxury-rivals/",
       "image": "/images/feed/feed-bdcd7a78e98a.jpg",
       "source": "Electrek",
@@ -684,67 +724,10 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 54,
       "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
       "image": "/images/feed/feed-6bf3b212afe5.jpg",
       "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-954a94b36107",
-      "title": "BAAJA Explained By A Solar Industry Insider We’ve Never Heard Of Before",
-      "excerpt": "Stakeholders in the rooftop solar field are among those anticipating a good outcome from the new BAAJA federal permitting reform law. The post BAAJA Explained By A Solar Industry Insider We’ve Never H…",
-      "body": "Stakeholders in the rooftop solar field are among those anticipating a good outcome from the new BAAJA federal permitting reform law. The post BAAJA Explained By A Solar Industry Insider We’ve Never H — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by CleanTechnica, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CleanTechnica using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Tina Casey",
-      "date": "2026-12-28",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://cleantechnica.com/2026/12/28/baaja-ders-distributed-energy-resources-solar-storage/",
-      "image": "/images/feed/feed-954a94b36107.jpg",
-      "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-4565a6f70d92",
-      "title": "Check if Claude Desktop's hidden device check ran on your computer",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "prototo3",
-      "date": "2026-12-28",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Claude"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
-      "image": "/images/feed/feed-4565a6f70d92.png",
-      "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-99c95dc0cb90",
-      "title": "Time to DeClaude",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "hdjY28",
-      "date": "2026-12-28",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Claude"
-      ],
-      "featured": false,
-      "xpReward": 36,
-      "url": "https://de-claude.net/",
-      "image": "/images/feed/feed-99c95dc0cb90.jpg",
-      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -760,7 +743,7 @@
         "Openai"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 36,
       "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/when-openai-ships-roadmap-disrupt.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -779,7 +762,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 43,
       "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2027_hero.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
@@ -800,7 +783,7 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 35,
       "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
       "image": "/images/feed/feed-aa9a0cc13886.jpg",
       "source": "The Hacker News",
@@ -819,7 +802,7 @@
         "Satellite"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 30,
       "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
       "image": "/images/feed/feed-c6fdeecfb93c.jpg",
       "source": "NASA Breaking News",
@@ -838,7 +821,7 @@
         "Telescope"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 40,
       "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
       "image": "/images/feed/feed-dfa6eb49890e.jpg",
       "source": "NASA Breaking News",
@@ -857,7 +840,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 42,
       "url": "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026",
       "image": "/images/feed/feed-aa703d41ad39.jpg",
       "source": "Space.com",
@@ -876,48 +859,9 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 46,
       "url": "https://www.space.com/entertainment/space-movies-shows/the-10-best-sci-fi-movies-of-2026-from-dune-to-project-hail-mary",
       "image": "/images/feed/feed-44c1ec2ad88f.jpg",
-      "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-3e8a5730d7f1",
-      "title": "AI agents helped researchers beat human competitors in top cosmology contest",
-      "excerpt": "With human help, AI agents built a machine learning model that can analyze deep-space images so well that it won in a competition.",
-      "body": "Every picture humanity has ever glimpsed of deep space, in some sense, has been a little off. Gravity warps space-time over the great distances that light must travel to get information back to us from the depths of the cosmos. This causes a slightly skewed perspective in those beautifully haunting images from NASA's James Webb and Hubble space telescopes. Scientists working in cosmology are tasked with gaining insight into our greater universe, and aside from having to rely on gravity-distorted information, the sheer amount of information that space telescopes provide makes data analysis a daunting job. In the last few years, scientists have been using machine learning (ML), a form of artificial intelligence (AI), to help them analyze massive datasets harvested from deep space.",
-      "author": " Julian Dossett ",
-      "date": "2026-12-28",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://www.space.com/technology/ai-agents-helped-researchers-beat-human-competitors-in-top-cosmology-contest",
-      "image": "/images/feed/feed-3e8a5730d7f1.jpg",
-      "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-c70901e3ef24",
-      "title": "NASA's Artemis III SLS 'short stack' rocket arrives at launch pad for fueling test",
-      "excerpt": "NASA rolled out its Artemis III Space Launch System (SLS) rocket to the launch pad on Monday, Dec. 28, 2026 ahead of a fueling test.",
-      "body": "Preparations for NASA's next Artemis crewed mission moved forward on Monday (Dec. 28), with most of its rocket being rolled out to the launch pad ahead of a key trial. The Space Launch System (SLS) that will launch four astronauts on an Earth orbit trial of Blue Origin and SpaceX moon landers will be checked for hydrogen leaks during a tanking test scheduled for Jan. 6. The \"short stack\" SLS — comprised of its core stage and solid rocket boosters, but absent its upper stage — exited the Vehicle Assembly Building (VAB) at NASA's Kennedy Space Center in Florida at just past 6:00 a.m. EST (1100 GMT) on Monday and arrived on Pad 39B at approximately 4:00 p.m. EST (2100 GMT).",
-      "author": " Robert Z. Pearlman ",
-      "date": "2026-12-28",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Artemis",
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
-      "image": "/images/feed/feed-c70901e3ef24.jpg",
       "source": "Space.com",
       "isLive": true
     },
@@ -934,24 +878,83 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 42,
       "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
       "source": "TechCrunch",
       "isLive": true
+    },
+    {
+      "id": "feed-751c0e4e6509",
+      "title": "It’s Official. I’m a Widget Guy Now",
+      "excerpt": "After I used Anthropic’s Claude to generate multiple personalized widgets, my smartphone feels less like a collection of apps and more like my own space.",
+      "body": "After I used Anthropic’s Claude to generate multiple personalized widgets, my smartphone feels less like a collection of apps and more like my own space.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Reece Rogers",
+      "date": "2026-12-27",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Ai"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
+      "image": "/images/feed/feed-751c0e4e6509.jpg",
+      "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-b4ffcb9d1b3a",
+      "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+      "excerpt": "Level up your AI interactions, even if you’re not on a paid Gemini plan.",
+      "body": "Level up your AI interactions, even if you’re not on a paid Gemini plan.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gemini. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "David Nield",
+      "date": "2026-12-26",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Gemini"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+      "image": "/images/feed/feed-b4ffcb9d1b3a.jpg",
+      "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-1d14fbd69238",
+      "title": "Gemini and Claude are chipping away at ChatGPT’s lead",
+      "excerpt": "Claude’s annual web traffic surged by a staggering 508%.",
+      "body": "A new study reiterates that OpenAI’s ChatGPT attracts more web traffic than all of its direct competitors, even while its overall dominance over the AI chatbot market is slowly beginning to slip. The 2027 AI Tools Ranking Index study was shared by Onelittleweb , and it analyzed web traffic across 6,054 AI tools between November 2024 and October 2026. In the study, the November 2025 to October 2026 period is referred to as “now,” while the preceding November 2024 to October 2025 period is referred to as “before.”",
+      "author": "Karandeep Singh Oberoi",
+      "date": "2026-12-23",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Chatgpt",
+        "Gemini",
+        "Claude"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.androidauthority.com/chatgpt-gemini-claude-web-traffic-share-3749805/",
+      "image": "/images/feed/feed-1d14fbd69238.jpg",
+      "source": "Android Authority",
+      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: I Gave My AI Assistant 43 Tools for China's A-Share Market",
-    "DEV.TO: Claude Desktop's Umber Finch device check: what Anthropic now confirms, and which version removes it",
-    "DEV.TO: Zero Trust for Developers: What Changes in Your Code",
-    "DEV.TO: Your CPU Counter Is a File Descriptor: Practical perf_event_open on Linux",
-    "DEV.TO: Caches, TTLs and Stale Data, Explained With a Tray of Laddus",
-    "DEV.TO: 33 cold emails to YouTube channels: one reply, and it was a price list",
-    "DEV.TO: Reset a Sonarr or Radarr password without a reinstall",
-    "DEV.TO: My card-number redactor broke a signature",
-    "CLEANTECHNICA: Elon Musk’s Hilarious Statements on BYD in 2011",
-    "ANDROID AUTHORITY: HONOR’s first wide-screen slab phone leaks with a rear display and a massive battery"
+    "DEV.TO: What actually goes over the wire when my Android SMS forwarder posts to Slack, Discord, or your webhook",
+    "DEV.TO: Open-Source ASME B16.5 & EN 1092-1 Industrial Flange Dimensions CSV Dataset for CAD, BIM & EPC Tools",
+    "DEV.TO: Building a First-and-Last Month Calculator: Timing, Not Extra Rent",
+    "DEV.TO: How I Run a 117-Page Developer Toolkit & API on a 1 GB RAM VPS (~330 MB Used)",
+    "DEV.TO: Stop Letting LLMs Generate HTML: Declarative GenUI with A2UI, ADK, and React",
+    "DEV.TO: I Sent 30 Extractions Through 5 JSON-Schema Strategies: 87/90 Were Valid, but Up to 12 Valid Outputs Were Still Wrong",
+    "DEV.TO: A mistyped VIN can still decode: check the error flag (Python, free NHTSA API)",
+    "ANDROID AUTHORITY: Walmart is now rolling out Google Pay support on Android and the web",
+    "ANDROID AUTHORITY: Spotify’s long-awaited 2FA upgrade is reaching some regular accounts",
+    "ANDROID AUTHORITY: ARMSX2 brings Nintendo DS-style dual-screen layouts to 87 PS2 games"
   ],
   "sectionVideos": {}
 }
