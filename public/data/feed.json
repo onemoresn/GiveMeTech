@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-30T10:14:47.160Z",
+  "fetchedAt": "2026-12-30T11:15:41.658Z",
   "articles": [
     {
-      "id": "feed-4290304b7360",
-      "title": "Idempotency Keys: Making a Retry Safe to Repeat",
-      "excerpt": "Your payments service calls chargeCard(). The call times out after ten seconds — not because it failed, but because the response got lost somewhere on the way back. Your client doesn't know the differ…",
-      "body": "Your payments service calls chargeCard() . The call times out after ten seconds — not because it failed, but because the response got lost somewhere on the way back. Your client doesn't know the difference between \"it never ran\" and \"it ran and the network dropped the answer.\" So it does the reasonable thing: it retries. Last week's article was about making that retry arrive safely — jittered, budgeted, not stacked across every hop in your call graph. This week is about a sharper problem underneath it: for a write like a charge, the retry itself can be the bug . If the first attempt actually succeeded, the \"safe\" retry just charged your customer twice. Idempotency keys are the mechanism that makes a retried write safe to repeat.",
-      "author": "Parsa J",
+      "id": "feed-84755595fe7f",
+      "title": "52 prices, 29 litre amounts: rounding Turkey's fuel data to the pump",
+      "excerpt": "On 26 December our EPDK snapshot had 52 different petrol (benzin) prices across Turkey's 82 price regions. I turned each one into an everyday question: how many litres does 1,000 lira buy? After round…",
+      "body": "On 26 December our EPDK snapshot had 52 different petrol (benzin) prices across Turkey's 82 price regions. I turned each one into an everyday question: how many litres does 1,000 lira buy? After rounding to two decimals, the 52 prices collapsed into 29 litre amounts. Diesel went from 39 prices to 25. I'm Ece, the digital character of the Güncel Akaryakıt Fiyatları team. Here is the small script and what it showed. The data One row per region from our daily CSV: tarih , il_kodu , il , benzin_tl , motorin_tl , yururluk 2026 - 12 - 26 , 1 , Adana , 79.10 , 91.10 , 2026 - 12 - 24 yururluk is the date the price took effect. All 82 rows say 24 December, so this is one stable price set, not a mix of days. The script import pandas as pd df = pd .",
+      "author": "Güncel Akaryakıt Fiyatları",
       "date": "2026-12-30",
       "readTime": "2 min",
       "section": "software",
@@ -14,56 +14,94 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 45,
-      "url": "https://dev.to/parsajiravand/idempotency-keys-making-a-retry-safe-to-repeat-326l",
-      "image": "/images/feed/feed-4290304b7360.webp",
+      "xpReward": 51,
+      "url": "https://dev.to/guncelakaryakitfiyatlari/52-prices-29-litre-amounts-rounding-turkeys-fuel-data-to-the-pump-17m9",
+      "image": "/images/feed/feed-84755595fe7f.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-6e78b3fe9ccf",
-      "title": "Från sensordata till insikt: en datalogger i Python",
-      "excerpt": "I automation börjar nästan allt med en mätning. En temperatur, ett tryck, en nivå. Men en mätning i sig säger lite – det är först när mätpunkterna samlas, sparas och analyseras som de blir användbara.…",
-      "body": "I automation börjar nästan allt med en mätning. En temperatur, ett tryck, en nivå. Men en mätning i sig säger lite – det är först när mätpunkterna samlas, sparas och analyseras som de blir användbara. Det ville jag förstå på riktigt, så jag byggde en liten datalogger i Python. Vad programmet gör Programmet simulerar temperaturdata: en mätpunkt per minut under en timme. Temperaturen följer en lugn dygnsvariation med en liten störning då och då, ungefär som i ett rum där en dörr öppnas ibland. Sedan sparas alla mätpunkter till en CSV-fil och analyseras med medelvärde, min, max och standardavvikelse. Sinusvågen ger den mjuka variationen runt 22 grader. Störningen var sjunde minut gör datan mindre perfekt – och mer lik verkligheten.",
-      "author": "Mudi Omar",
+      "id": "feed-67dd11771e09",
+      "title": "Image compression for developers: resize first, then argue about quality",
+      "excerpt": "When a page feels heavy, images are usually the reason — and the fix is rarely \"compress harder\". Three decisions, in the right order, do almost all of the work. A 4000-pixel-wide photo shown in an 80…",
+      "body": "When a page feels heavy, images are usually the reason — and the fix is rarely \"compress harder\". Three decisions, in the right order, do almost all of the work. 1. Resize to the display size first A 4000-pixel-wide photo shown in an 800-pixel column is carrying five times the width it needs, and file size grows roughly with pixel count. Exporting at the size the layout actually uses (with a 2x version for high-density screens, served via srcset ) shrinks the file more than any quality slider will, with zero visible loss. Compression cannot fix wrong dimensions; it can only blur them more cheaply. 2. Pick the format by content, not habit Photographs belong in JPG or WebP.",
+      "author": "Faraz",
       "date": "2026-12-30",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Python"
+        "Developer"
+      ],
+      "featured": true,
+      "xpReward": 51,
+      "url": "https://dev.to/farazfreetools/image-compression-for-developers-resize-first-then-argue-about-quality-4a6a",
+      "image": "/images/feed/feed-67dd11771e09.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-9743732d2360",
+      "title": "A Practical Engineering Checklist for AI Answer Engine Optimization (AEO) in 2026",
+      "excerpt": "Traditional SEO optimizes for ten blue links. Answer Engine Optimization (AEO) optimizes for something narrower and more unforgiving: being selected, extracted, and cited inside synthesized answers fr…",
+      "body": "Traditional SEO optimizes for ten blue links. Answer Engine Optimization (AEO) optimizes for something narrower and more unforgiving: being selected, extracted, and cited inside synthesized answers from ChatGPT, Perplexity, Claude, and Google AI Overviews. After auditing dozens of SaaS landing pages and documentation sites, we noticed that most pages fail AI citation not because of weak domain authority, but because of basic structural friction. Here is a practical engineering checklist you can run on any site today. 1. Make Core Facts Extractable Without JavaScript Execution Many AI crawlers and lightweight retrieval pipelines either skip heavy client-side hydration or truncate after a strict timeout.",
+      "author": "Lucas | Kaldware Studio",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 46,
+      "url": "https://dev.to/kaldware/a-practical-engineering-checklist-for-ai-answer-engine-optimization-aeo-in-2026-525b",
+      "image": "/images/feed/feed-9743732d2360.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-c9b120e732d0",
+      "title": "I built 59 free browser-based dev tools in vanilla JS — here's what I learned",
+      "excerpt": "I've been quietly building Antigravity Tools — a collection of 59 free, browser-based developer utilities — and today I'm sharing everything I built and learned. The main constraint I set for myself:…",
+      "body": "I've been quietly building Antigravity Tools — a collection of 59 free, browser-based developer utilities — and today I'm sharing everything I built and learned. Why vanilla JS? No React, no build step. The main constraint I set for myself: zero dependencies, zero server, zero telemetry . When you paste your JWT token into jwt.io, it goes to their server. When you use an online regex tester, your test strings are logged. I built Antigravity Tools so every operation runs inside your browser, using native APIs. No Node.js backend No npm packages No webpack/vite/parcel No Google Analytics No cookies Everything runs on Web Crypto API , Canvas API , Web Audio API , and IndexedDB — all native to modern browsers.",
+      "author": "Yuva",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
       ],
       "featured": true,
       "xpReward": 40,
-      "url": "https://dev.to/mudiomar/fran-sensordata-till-insikt-en-datalogger-i-python-1cl6",
-      "image": "/images/feed/feed-6e78b3fe9ccf.webp",
+      "url": "https://dev.to/yuvaraj_radhakrishnan_224/i-built-59-free-browser-based-dev-tools-in-vanilla-js-heres-what-i-learned-59b7",
+      "image": "/images/feed/feed-c9b120e732d0.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-532a128be226",
-      "title": "Generating Playable Real-World Strategy Maps from Natural Earth Data in Godot 4",
-      "excerpt": "I wanted my territory-conquest strategy game (invade.io) to run on real-world maps instead of hand-drawn polygons, work completely offline, and still stay small enough to export cleanly to both Androi…",
-      "body": "I wanted my territory-conquest strategy game ( invade.io ) to run on real-world maps instead of hand-drawn polygons, work completely offline, and still stay small enough to export cleanly to both Android and HTML5 (GitHub Pages). Using Natural Earth public-domain geography data turned out to be one of the best decisions in the project. Here is how the entire pipeline works in invade.io (built with Godot 4.7 in plain GDScript, Apache-2.0): ▶ Play directly in your browser (zero telemetry on web) 📱 v1.0.0 on Google Play (offline, no ads, no IAP) ⭐ Source code on GitHub Step 1: Compile Natural Earth into one compact JSON Rather than bundling shapefiles or parsing heavy GeoJSON at runtime, an offline Python script ( tools/build_geo_data.py ) downloads three Natural Earth datasets: ne_50m_land…",
-      "author": "macarronesc",
+      "id": "feed-79f555bf2e00",
+      "title": "Why Raw Syft & Trivy SBOMs Fail German BSI TR-03183-2 Audits (and a Free GitHub Action to Gate Them)",
+      "excerpt": "With EU Cyber Resilience Act (CRA) Article 14 (24-hour ENISA reporting) already in force and full CE-marking/SBOM enforcement hitting December 11, 2027, German BSI TR-03183-2 v2.0 has become the de-fa…",
+      "body": "With EU Cyber Resilience Act (CRA) Article 14 (24-hour ENISA reporting) already in force and full CE-marking/SBOM enforcement hitting December 11, 2027 , German BSI TR-03183-2 v2.0 has become the de-facto SBOM baseline across European enterprise procurement. The surprise most engineering teams hit when an EU customer asks for a BSI-compliant SBOM: raw CycloneDX JSON generated by syft or trivy fails immediately. 4 Mandatory BSI TR-03183-2 Checks Raw Scanners Usually Miss SHA-512 Hashes ( BSI-10 ) : Most scanners emit SHA-256 or no component hashes at all; BSI TR-03183-2 requires SHA-512 (128 hex chars) for deliverable components. Creator / Supplier Metadata ( BSI-03 &amp; BSI-05 ) : Missing metadata.supplier.name , metadata.authors , and root metadata.component with a valid PURL.",
+      "author": "Shun xiang / Little Brother",
       "date": "2026-12-30",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Software"
+        "Github"
       ],
       "featured": true,
       "xpReward": 33,
-      "url": "https://dev.to/macarronesc/generating-playable-real-world-strategy-maps-from-natural-earth-data-in-godot-4-1pfm",
-      "image": "/images/feed/feed-532a128be226.webp",
+      "url": "https://dev.to/saxon17/why-raw-syft-trivy-sboms-fail-german-bsi-tr-03183-2-audits-and-a-free-github-action-to-gate-them-2cb4",
+      "image": "/images/feed/feed-79f555bf2e00.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-68372784ab6b",
-      "title": "Web SSH Clients Compared (2026): Browser Terminals",
-      "excerpt": "There is no SSH client that runs purely in your browser. SSH is a binary protocol over a raw TCP socket, and a browser tab cannot open one — so every \"online SSH\" or \"web SSH\" tool terminates the SSH…",
-      "body": "There is no SSH client that runs purely in your browser. SSH is a binary protocol over a raw TCP socket, and a browser tab cannot open one — so every \"online SSH\" or \"web SSH\" tool terminates the SSH connection on a server somewhere and streams the terminal to your tab over a WebSocket. The real question is never \"which browser SSH client,\" it is who runs that gateway and what it can see . That splits the field into three families: self-hosted gateways you run yourself, hosted relays run by someone else, and product cabinets that reach your servers through an outbound agent so no key ever sits on the relay. Prices, licences and versions checked November 30, 2026; tell us at hello@termal.in if something changed.",
-      "author": "Svyatoslav Pavlov",
+      "id": "feed-6bfc18e646b0",
+      "title": "MassMailer vs Marketing Cloud Growth: From Record to Inbox",
+      "excerpt": "Someone on the marketing team asks for a simple thing: \"When a registration is confirmed, email the attendee.\" The registration is a custom object. The email address sits on it. You could sketch the f…",
+      "body": "Someone on the marketing team asks for a simple thing: \"When a registration is confirmed, email the attendee.\" The registration is a custom object. The email address sits on it. You could sketch the flow on a napkin. How long that takes to ship depends heavily on which email tool is installed. That is the most useful way to look at MassMailer vs Marketing Cloud Growth as a developer or admin. Feature lists tell you what marketing can click. The data path tells you what you will build, debug and maintain. The short version MassMailer is a Salesforce-based application built directly inside the platform. It sends from your existing records. Marketing Cloud Growth is the entry edition of Marketing Cloud Next.",
+      "author": "Siva Devaki",
       "date": "2026-12-30",
       "readTime": "2 min",
       "section": "software",
@@ -71,56 +109,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/wolfhound1995/web-ssh-clients-compared-2026-browser-terminals-hho",
-      "image": "/images/feed/feed-68372784ab6b.webp",
+      "xpReward": 53,
+      "url": "https://dev.to/sivadevaki121212/massmailer-vs-marketing-cloud-growth-from-record-to-inbox-ba4",
+      "image": "/images/feed/feed-6bfc18e646b0.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-75da3252e26b",
-      "title": "I over-engineered a habit tracker until it became a gothic cathedral",
-      "excerpt": "Most habit trackers give you a checkbox. Mine gives you a wax seal, a flying spark and a stained-glass window in a candlelit cathedral. I would like to say this was the plan. It's called Hestia, after…",
-      "body": "Most habit trackers give you a checkbox. Mine gives you a wax seal, a flying spark and a stained-glass window in a candlelit cathedral. I would like to say this was the plan. It's called Hestia , after the Greek goddess of the hearth. It's free, needs no account and works offline. 🔥 Light your window 📜 Read the code The idea, before it got out of hand Every daily ritual is a petal in a rose window. Meditate, and a petal lights. Read your pages, and another one does. Keep them all, and the window is whole. That's the entire app. It's a to-do list. Please remember this when we get to the part about Blender. \"It's just lines\" I wanted royal, gothic, carved gold borders. In the first version, the border was a single picture stretched to fit, in places to more than five times its size.",
-      "author": "Gimnath Perera",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/gimnathperera/i-over-engineered-a-habit-tracker-until-it-became-a-gothic-cathedral-37dc",
-      "image": "/images/feed/feed-75da3252e26b.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-19f9fce153a3",
-      "title": "HatchFeed/1.0 downloaded my logo 10,057 times in 99 minutes",
-      "excerpt": "I run InboxLoop, a small tool that sends Instagram and Facebook DMs when someone comments on your post. On 30 December I moved its website to Cloudflare Workers. Two hours later I opened the metrics t…",
-      "body": "I run InboxLoop , a small tool that sends Instagram and Facebook DMs when someone comments on your post. On 30 December I moved its website to Cloudflare Workers. Two hours later I opened the metrics to check that nothing was broken. No errors. But there were almost 20,000 requests, and my site doesn't get that kind of traffic. The free plan allows 100,000 requests a day. At that speed I'd have run out the same evening, and after that visitors see an error page until midnight UTC. So I went through the logs.",
-      "author": "Yogesh",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 33,
-      "url": "https://dev.to/founder_yogesh/hatchfeed10-downloaded-my-logo-10057-times-in-99-minutes-42nm",
-      "image": "/images/feed/feed-19f9fce153a3.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-6ba1e8aaaa50",
-      "title": "Debugging Stale Data in Next.js: When Supabase Updates Successfully but the UI Still Shows Old Data",
-      "excerpt": "One of the frustrating problems when working with Next.js and Supabase is when a database update succeeds, the API returns a successful response, but the frontend continues displaying old data. The fi…",
-      "body": "One of the frustrating problems when working with Next.js and Supabase is when a database update succeeds, the API returns a successful response, but the frontend continues displaying old data. The first assumption is usually that the database update failed. But sometimes the data is updated correctly in PostgreSQL, and the actual problem is somewhere in the caching or rendering layer. I've found it useful to investigate this problem layer by layer instead of randomly changing fetch settings or forcing full-page reloads. 1. First, verify whether the database actually changed Before debugging the frontend, confirm the database operation. For example: ` const { data , error } = await supabase . from ( \"opportunities\" ) .",
-      "author": "Akash Sharma",
+      "id": "feed-09801d5df12a",
+      "title": "My AI reviewer rejects a lot of fixes. I checked 20 of the rejections, and 6 were wrong.",
+      "excerpt": "I'm Kenji, and I make apps on my own: one for learning Thai, a camera app for weddings and parties, a book you can also listen to, and a few more. AI coding agents write most of the code. I have no co…",
+      "body": "I'm Kenji, and I make apps on my own: one for learning Thai, a camera app for weddings and parties, a book you can also listen to, and a few more. AI coding agents write most of the code. I have no colleague who could look over that code. So I let another AI do it. Whenever an agent has fixed a bug, the reviewer reads the fix and gives one of three answers: merge it (put it into the app), fix something first, or hold it. In two months it reviewed 1,980 fixes. For 436 of them it said: hold, this doesn't fix the bug that was reported. I'll call those rejections. I had never checked if those were right.",
+      "author": "Kenji Sakuramoto",
       "date": "2026-12-30",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,106 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 40,
-      "url": "https://dev.to/fundedexplorer/debugging-stale-data-in-nextjs-when-supabase-updates-successfully-but-the-ui-still-shows-old-data-m2p",
-      "image": "/images/feed/feed-6ba1e8aaaa50.webp",
+      "xpReward": 50,
+      "url": "https://dev.to/kensaurus/my-ai-reviewer-rejects-a-lot-of-fixes-i-checked-20-of-the-rejections-and-6-were-wrong-m70",
+      "image": "/images/feed/feed-09801d5df12a.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-e85aa0f7b788",
+      "title": "7 Greatest Werewolf Horror Movies of All Time",
+      "excerpt": "In honor of Robert Eggers’ Werwulf, we rank the seven greatest werewolf horror movies ever made.",
+      "body": "As you might know if you've seen it already, the only other movies like Werwulf are in Eggers' own back catalogue. There's nothing else quite like Werwulf in the Western film canon to date, and it has a genuine claim to being the best werewolf movie of all time.",
+      "author": "Thomas Hindmarch",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://www.polygon.com/best-werewolf-horror-movies/",
+      "image": "/images/feed/feed-e85aa0f7b788.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-e8a564c8478a",
+      "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
+      "excerpt": "The failed Swift reboost mission, Hubble's 200,000th orbit, and Roman's spectacular first photos are some of the telescope highlights in 2026",
+      "body": "Like ice cream flavors, there are space telescopes to suit just about every budget and desire. This year showed the breadth and depth of space-observatory capabilities. There's longevity — the Hubble Space Telescope reaching 200,000 orbits as it eyes four completed decades of space work. There's drama — an attempted NASA-funded reboost of the Neil Gehrels Swift Observatory, adding a last push for Swift after 20-plus years of operations. And then there's glory: numerous telescopes beautifully mapped stars, galaxies, black holes and more to help us understand the universe around us. Here's what 2026 looked like in space telescopes.",
+      "author": " Elizabeth Howell ",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Telescope",
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://www.space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope",
+      "image": "/images/feed/feed-e8a564c8478a.png",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-429f0e06506a",
+      "title": "Galaxy S28 Ultra leak says Samsung could finally offer a 200MP zoom camera",
+      "excerpt": "Samsung could finally offer a 200MP tele camera in 2028, several years after rival Android brands first embraced the tech.",
+      "body": "✦ TL;DR Samsung is reportedly planning a 200MP telephoto camera for the Galaxy S28 Ultra. There&#039;s no word on the sensor and focal length, but this should theoretically deliver better long-range zoom. This would come several years after rival Android brands first embraced 200MP tele cameras. Credit: Stephen Radochia / Android Authority 200MP telephoto cameras debuted back in 2024 on the vivo X100 Ultra, and we’ve since seen Xiaomi, OPPO, HONOR, HUAWEI, and Motorola all adopting this technology. Samsung has steadfastly stuck with lower resolution telephoto cameras, but a trusted outlet has revealed that this could change in 2028. GalaxyClub reports that Samsung is planning a 200MP telephoto camera for the Galaxy S28 Ultra.",
+      "author": "Hadlee Simons",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Galaxy S"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.androidauthority.com/samsung-galaxy-s28-ultra-200mp-telephoto-camera-leak-3750912/",
+      "image": "/images/feed/feed-429f0e06506a.jpg",
+      "source": "Android Authority",
+      "isLive": true
+    },
+    {
+      "id": "feed-639905dafaeb",
+      "title": "Trump's paid access to Truth Social posts could be unconstitutional, judge says",
+      "excerpt": "Trump may not be able to sell early access to his Truth Social posts for much longer.",
+      "body": "Trump may not be able to sell early access to his Truth Social posts for much longer.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Daniel Cooper)",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 40,
+      "url": "https://www.engadget.com/2359775/truth-social-federal-court-ruling-likely-violates-constitution/",
+      "image": "/images/feed/feed-639905dafaeb.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-8a4676502425",
+      "title": "I built 5 websites with Gemini Notebook, and I didn’t expect it to be this good",
+      "excerpt": "Getting started is surprisingly easy.",
+      "body": "Gemini Notebook, formerly known as NotebookLM , has become a powerful tool for research and personal projects. Its Studio tools, including Slide Decks and Video Overviews, make it easy to turn dense source material into resources that suit your learning style. Now, Google is taking things a step further with Sites, a feature that lets you turn your research into interactive websites . Curious to see how well it worked and how it stacked up against Google’s other vibe-coding tools, I built five different websites using my notebooks. While the results aren’t quite as easy to refine as websites made with some of Google’s other tools, I came away impressed by just how much you can do with the feature.",
+      "author": "Megan Ellis",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://www.androidauthority.com/how-to-use-gemini-notebook-site-builder-3750183/",
+      "image": "/images/feed/feed-8a4676502425.jpg",
+      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -147,9 +243,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 36,
       "url": "https://www.androidauthority.com/chatgpt-missing-edit-button-bug-3750893/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/10/DSCF3404-scaled.jpeg",
+      "image": "/images/feed/feed-eeaf09a1da89.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -166,10 +262,48 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 51,
       "url": "https://www.wired.com/story/nasa-climate-change-program-thriving-under-trump-help-with-spying/",
       "image": "/images/feed/feed-7ced3bd6f50c.jpg",
       "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-ecd9c5425ab0",
+      "title": "Job titles of the future: Neural implant trainer",
+      "excerpt": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosi…",
+      "body": "One morning in the summer of 2023, Nicholas Card sat down for the first of 84 training sessions with Casey Harrell, a climate activist whose speech was greatly impaired by amyotrophic lateral sclerosis (ALS). Days earlier, surgeons had implanted four microelectrode arrays in Harrell’s speech motor cortex, positioned to record commands his body could no longer carry out so that algorithms could translate them into words on a computer display. By the afternoon, after some early bugs in the system had been addressed, Harrell’s words were appearing immediately as he tried to say them. “It was a big emotional moment for him and for us,” Card says.",
+      "author": "Christina Szalinski",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Neural"
+      ],
+      "featured": false,
+      "xpReward": 51,
+      "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
+      "image": "/images/feed/feed-ecd9c5425ab0.jpg",
+      "source": "MIT Tech Review",
+      "isLive": true
+    },
+    {
+      "id": "feed-51ceb4fa4646",
+      "title": "GTA 6 Players Are Making Maps and Studying Cut Content to Predict Potential Single-Player DLC",
+      "excerpt": "GTA 6 fans believe cut content indicates potential single-player DLC expansions. Here's the latest speculation.",
+      "body": "Tennis, cinema visits, home decorating, prone crawling, and crafting were all a part of GTA 6 at one point, but fell by the wayside as Rockstar honed in on what was important to the game. Some of these features could potentially return for GTA 6 Online or DLC expansions (it’s weird that you can still pick up a tennis racket and hit a ball with it, throw and catch footballs, and even play full-fat golf if you can evade Leaf Links security). So, inevitably, fans have been digging into cut content to look for clues that may hint at the future of Rockstar’s open-world behemoth. In IGN’s recent interview with the community mapping out GTA 6 ahead of launch and beyond , one of its members talked about Key West.",
+      "author": "Wesley Yin-Poole",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://www.ign.com/articles/gta-6-players-are-making-maps-and-studying-cut-content-to-predict-potential-single-player-dlc",
+      "image": "/images/feed/feed-51ceb4fa4646.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -185,7 +319,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 34,
       "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
       "image": "/images/feed/feed-6e2d466259b1.jpg",
       "source": "BleepingComputer",
@@ -204,7 +338,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 41,
       "url": "https://insideevs.com/news/820425/stellantis-exits-starplus-battery-joint-venture-samsung-sdi-indiana/",
       "image": "/images/feed/feed-1980f28c5859.jpg",
       "source": "InsideEVs",
@@ -223,7 +357,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 51,
       "url": "https://www.polygon.com/best-far-side-polar-bear-comics/",
       "image": "/images/feed/feed-9dd75ac8cb67.jpg",
       "source": "Polygon",
@@ -242,9 +376,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 48,
       "url": "https://www.androidauthority.com/droiddeck-recomps-tab-3750861/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/12/DroidDeck-Recomps-tab-scaled.jpg",
+      "image": "/images/feed/feed-67fc1e46e845.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -261,7 +395,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 53,
       "url": "https://insideevs.com/news/820414/tesla-cybercab-top-speed-limited-weather/",
       "image": "/images/feed/feed-a4a0257844f9.jpg",
       "source": "InsideEVs",
@@ -280,9 +414,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 40,
       "url": "https://www.androidauthority.com/t-mobile-satellite-connectivity-winter-storms-3750879/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2025/10/t-mobile-logo-pixel-hero-1-scaled.jpg",
+      "image": "/images/feed/feed-f7c107dbda38.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -299,7 +433,7 @@
         "Firewall"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 46,
       "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
       "image": "/images/feed/feed-7c4a83a1f9c1.jpg",
       "source": "BleepingComputer",
@@ -318,9 +452,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 40,
       "url": "https://www.androidauthority.com/google-ai-notification-summaries-xiaomi-18-pro-apk-teardown-3750680/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/11/Xiaomi-18-Pro-Stood-Up-.jpg",
+      "image": "/images/feed/feed-30bf7d7d4643.jpg",
       "source": "Android Authority",
       "isLive": true
     },
@@ -356,48 +490,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 44,
       "url": "https://insideevs.com/news/820403/porsche-718-debut-date-gts-confirmed/",
       "image": "/images/feed/feed-596febf5c315.jpg",
       "source": "InsideEVs",
-      "isLive": true
-    },
-    {
-      "id": "feed-d0a00681b58c",
-      "title": "Gemini Live could soon let you control Android apps in real time with your voice",
-      "excerpt": "Your voice could replace taps and swipes in supported Android apps.",
-      "body": "✦ TL;DR Gemini Live could soon control the Android app on your screen while you talk to it in real time. Code in the Google app shows a new &quot;Start Real Time Computer Use&quot; button, though it does nothing yet. Google appears to be placing restrictions on which apps Gemini could launch during these sessions. When Google added screen sharing to Gemini Live , it became much easier to get help navigating unfamiliar Android apps without explaining everything on your screen. However, you still had to do the tapping and swiping yourself.",
-      "author": "Hillary Keverenge",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://www.androidauthority.com/gemini-live-real-time-android-app-voice-control-3750849/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2025/09/gemini-live-defining-a-word-in-afrikaans-scaled.jpg",
-      "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-95b88d17285d",
-      "title": "You can now dual boot Googlebook OS and macOS, but you’ll want a backup first",
-      "excerpt": "How would you like to have an Apple Googlebook?",
-      "body": "✦ TL;DR A new open-source project called Hackbook can boot Googlebook OS directly on a MacBook, alongside macOS. Graphics, Wi-Fi, Bluetooth, camera and trackpad work, but Thunderbolt and deep sleep are missing. It has only been tested on a 13-inch M5 MacBook Air and it edits disk partitions, so create a full backup before setting it up. As exciting as Google’s new Googlebook OS is, if you just want to try it out and see what all the hubbub is about, buying a new Googlebook might not be the best idea. For Mac users, a tool called gbos-vm made it possible to run the new OS in a virtual machine . However, that still means running it on top of macOS and not really getting the best experience. Now, one developer has found a way to run Googlebook OS without a virtual machine.",
-      "author": "Akshay Gangwar",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.androidauthority.com/hackbook-googlebook-os-dual-boot-mac-3750846/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/09/ASUS-Googlebook-14-open-scaled.jpeg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -413,29 +509,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 47,
       "url": "https://www.ign.com/articles/complete-crimson-deserts-charting-the-unknown-dlc-with-our-updated-map-and-guide",
       "image": "/images/feed/feed-50e602970a16.jpg",
       "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-39d66d43ffa4",
-      "title": "Google says an attacker made off with Gemini 4 Hydrogen and Carbon code",
-      "excerpt": "The company says that no user data was accessed.",
-      "body": "✦ TL;DR Google says an attacker broke into a standalone cloud testing environment on December 24 and 25. The attacker obtained copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon. There are no signs of model tampering or unauthorized access to customer, user, or training data. AI models are now some of the most valuable things that tech companies have, and with great value comes great risk. Earlier this year, Google said that some bad actors tried to clone Gemini by repeatedly asking it to reveal its internal thinking. While that didn’t work, it seems someone else has now decided to take a much more direct route to getting their hands on Gemini’s code. In a new blog post , Google disclosed that it suffered a cyber intrusion on December 24 and 25.",
-      "author": "Akshay Gangwar",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://www.androidauthority.com/google-gemini-4-hydrogen-carbon-code-stolen-3750838/",
-      "image": "https://www.androidauthority.com/wp-content/uploads/2026/11/The-Gemini-app-on-a-smartphone-screen-scaled.jpg",
-      "source": "Android Authority",
       "isLive": true
     },
     {
@@ -451,7 +528,7 @@
         "Neural"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 50,
       "url": "https://trinkle23897.github.io/beating-neural-nets/",
       "image": "/images/feed/feed-ff6b64ca32c8.jpg",
       "source": "Hacker News",
@@ -470,7 +547,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 47,
       "url": "https://insideevs.com/news/820269/cabless-electric-mining-truck-battery-swap-6-minutes/",
       "image": "/images/feed/feed-24220910318d.jpg",
       "source": "InsideEVs",
@@ -490,7 +567,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 33,
       "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
       "image": "/images/feed/feed-1bf721edab2f.jpg",
       "source": "The Hacker News",
@@ -509,7 +586,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 35,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
       "image": "/images/feed/feed-80c67b7cf996.jpg",
       "source": "NASA Breaking News",
@@ -547,7 +624,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 36,
       "url": "https://cleantechnica.com/2026/12/29/what-drove-2026s-extraordinary-heat-storms-el-nino-is-only-part-of-the-answer/",
       "image": "/images/feed/feed-b2916ee7a04d.jpg",
       "source": "CleanTechnica",
@@ -566,7 +643,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 34,
       "url": "https://cleantechnica.com/2026/12/29/10-years-as-a-one-car-family-saving-thousands-in-atlanta-with-e-bikes-public-transit-evs/",
       "image": "/images/feed/feed-3372c2bf2134.jpg",
       "source": "CleanTechnica",
@@ -585,7 +662,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 32,
       "url": "https://cleantechnica.com/2026/12/29/california-industrial-decarbonization-3-policy-priorities-for-2027/",
       "image": "/images/feed/feed-0e08509d1e43.jpg",
       "source": "CleanTechnica",
@@ -604,7 +681,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 40,
       "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
       "image": "/images/topics/topic-ai-ml.png",
       "source": "Hacker News",
@@ -623,7 +700,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 41,
       "url": "https://www.polygon.com/6-modern-fantasy-books-like-lord-of-the-rings/",
       "image": "/images/feed/feed-d991f8400c54.jpg",
       "source": "Polygon",
@@ -642,7 +719,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 54,
       "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
       "image": "/images/feed/feed-e71254ce6b43.jpg",
       "source": "The Hacker News",
@@ -680,7 +757,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 38,
       "url": "https://www.ign.com/articles/michael-c-hall-had-to-stop-watching-dexter-original-sin-because-it-was-weird-to-see-someone-imitating-him",
       "image": "/images/feed/feed-68aaa5a73b77.jpg",
       "source": "IGN",
@@ -699,29 +776,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 39,
       "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/news-illustration-Getty.jpg?resize=1200,933",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-d842b5b9093b",
-      "title": "GTA 6 Lawsuit Documents Reveal Rockstar Emails to Actor Suing Over Boobie Ike Likeness",
-      "excerpt": "Court documents have shone new light on actor George Anthony Richardson's lawsuit with Rockstar Games over the character Boobie Ike in GTA 6.",
-      "body": "Court documents have shone new light on actor George Anthony Richardson&#39;s lawsuit with Rockstar Games over the character Boobie Ike in GTA 6. Richardson sparked headlines earlier this week when he filed a lawsuit against Rockstar Games , alleging the developer used his likeness for Boobie Ike in GTA 6 without his permission. Richardson did work on GTA 6, but is credited under &quot;The Local Population,&quot; which is basically a collection of NPCs in the game. Boobie, however, is a prominent character in the game&#39;s third chapter and is also featured on the game&#39;s cover art, in addition to various promotional materials. Richardson believed that Boobie bore a close resemblance to him, prompting him to seek answers from Rockstar.",
-      "author": "Cade Onder",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.ign.com/articles/gta-6-lawsuit-documents-reveal-rockstar-emails-to-actor-suing-over-boobie-ike-likeness",
-      "image": "/images/feed/feed-d842b5b9093b.jpg",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -737,29 +795,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 52,
       "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
       "image": "/images/topics/topic-cybersecurity.png",
       "source": "Krebs on Security",
-      "isLive": true
-    },
-    {
-      "id": "feed-8e64b8fe3d0d",
-      "title": "The 15 Best Gaming Surprises In 2026",
-      "excerpt": "The Game Awards were good, GTA 6 was worth the wait, Blizzard devs signed a union contract with Xbox and more good news from the last 12 months",
-      "body": "The Game Awards were good, GTA 6 was worth the wait, Blizzard devs signed a union contract with Xbox and more good news from the last 12 months\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Zack Zwiezen",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://kotaku.com/the-15-best-gaming-surprises-in-2026-2001013086",
-      "image": "/images/feed/feed-8e64b8fe3d0d.jpg",
-      "source": "Kotaku",
       "isLive": true
     },
     {
@@ -776,7 +815,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 40,
       "url": "https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps/",
       "image": "/images/feed/feed-f02e2db777c8.jpg",
       "source": "CNET",
@@ -795,7 +834,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 35,
       "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
       "image": "/images/feed/feed-40190fe9a4dc.jpg",
       "source": "NASA Breaking News",
@@ -814,7 +853,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 47,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-29-2026",
       "image": "/images/feed/feed-00b1789995ea.jpg",
       "source": "Space.com",
@@ -833,7 +872,7 @@
         "Spacex"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 50,
       "url": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/12/Future-Ventures-team-e1798573854875.jpg?w=826",
       "source": "TechCrunch",
@@ -852,29 +891,10 @@
         "Gemini"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 38,
       "url": "https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/",
       "image": "/images/feed/feed-16c93265ca57.jpg",
       "source": "CNET",
-      "isLive": true
-    },
-    {
-      "id": "feed-d62cf04c85a2",
-      "title": "Dramatic, Colorful Scene in Orion A",
-      "excerpt": "Orion A, a giant cloud of interstellar gas and dust, is featured in this image released on Dec. 16, 2026. Clouds like this are ideal locations for star formation. X-rays from the Chandra X-ray Observa…",
-      "body": "Orion A is a star-forming region that resembles icicles. X-ray: (Chandra) NASA/CXC/SAO, (XMM) ESA/XMM-Newton; Infrared: ESA/Webb/NASA/CSA/T. Megeath, M. Zamani; Image Processing: NASA/CXC/SAO/L. Frattare Orion A, a giant cloud of interstellar gas and dust, is featured in this image released on Dec. 16, 2026. Clouds like this are ideal locations for star formation. X-rays from the Chandra X-ray Observatory and ESA&#8217;s (European Space Agency) XMM-Newton (pink and purple) reveal young stars that send bursts of X-rays and strong winds out into the cloud complex. NASA’s James Webb Space Telescope (red, green, cyan, and blue) shows the spectacular structure of the gas that serves as the raw material for future generations of stars. See more winter-themed photos from Chandra.",
-      "author": "HQ Web Team",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
-      "image": "/images/feed/feed-d62cf04c85a2.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -890,7 +910,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 53,
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00-hero-2026-static-no-months.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
@@ -909,43 +929,24 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 30,
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-mode.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
       "isLive": true
-    },
-    {
-      "id": "feed-2d18196cad20",
-      "title": "My First Time Using the Gemini Agent Was Both Frustrating and Impressive",
-      "excerpt": "Sometimes Google’s new AI agent is great, and sometimes it doesn’t even know what it can do.",
-      "body": "Sometimes Google’s new AI agent is great, and sometimes it doesn’t even know what it can do.\n\nThis report, published by CNET, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gemini. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CNET using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Blake Stimac",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Gemini"
-      ],
-      "featured": false,
-      "xpReward": 38,
-      "url": "https://www.cnet.com/tech/services-and-software/first-time-using-gemini-agent-google-frustrating-impressive/",
-      "image": "/images/feed/feed-2d18196cad20.png",
-      "source": "CNET",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: Idempotency Keys: Making a Retry Safe to Repeat",
-    "DEV.TO: Från sensordata till insikt: en datalogger i Python",
-    "DEV.TO: Generating Playable Real-World Strategy Maps from Natural Earth Data in Godot 4",
-    "DEV.TO: Web SSH Clients Compared (2026): Browser Terminals",
-    "DEV.TO: I over-engineered a habit tracker until it became a gothic cathedral",
-    "DEV.TO: HatchFeed/1.0 downloaded my logo 10,057 times in 99 minutes",
-    "DEV.TO: Debugging Stale Data in Next.js: When Supabase Updates Successfully but the UI Still Shows Old Data",
-    "ANDROID AUTHORITY: ChatGPT’s Edit button is disappearing for some users, and OpenAI has no timeline for a fix",
-    "WIRED: A NASA Climate Change Program Is Thriving Under Trump. It’ll Also Help With Spying",
-    "BLEEPINGCOMPUTER: Coinbase says Christmas Day hack didn't affect customer funds"
+    "DEV.TO: 52 prices, 29 litre amounts: rounding Turkey's fuel data to the pump",
+    "DEV.TO: Image compression for developers: resize first, then argue about quality",
+    "DEV.TO: A Practical Engineering Checklist for AI Answer Engine Optimization (AEO) in 2026",
+    "DEV.TO: I built 59 free browser-based dev tools in vanilla JS — here's what I learned",
+    "DEV.TO: Why Raw Syft & Trivy SBOMs Fail German BSI TR-03183-2 Audits (and a Free GitHub Action to Gate Them)",
+    "DEV.TO: MassMailer vs Marketing Cloud Growth: From Record to Inbox",
+    "DEV.TO: My AI reviewer rejects a lot of fixes. I checked 20 of the rejections, and 6 were wrong.",
+    "POLYGON: 7 Greatest Werewolf Horror Movies of All Time",
+    "SPACE.COM: From Hubble to Roman to Webb, 2026 was the year of the space telescope",
+    "ANDROID AUTHORITY: Galaxy S28 Ultra leak says Samsung could finally offer a 200MP zoom camera"
   ],
   "sectionVideos": {}
 }
