@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-31T19:10:56.250Z",
+  "fetchedAt": "2026-12-31T20:13:13.151Z",
   "articles": [
     {
-      "id": "feed-d9919c9e60ea",
-      "title": "My 2027 goal: AI agents that have to prove their work",
-      "excerpt": "This is a submission for the DEV New Year Challenge: Write About Your Goals for 2027. I have spent 19 years building payment systems. In that world there is one rule nobody argues with: the person who…",
-      "body": "This is a submission for the DEV New Year Challenge : Write About Your Goals for 2027. I have spent 19 years building payment systems. In that world there is one rule nobody argues with: the person who moves the money is never the person who approves it. In 2026 I applied that rule to AI agents, and it changed how I work. My goals for 2027 all come from what that year taught me. What 2026 taught me I built a loop where one agent writes the code, a second agent reviews it without seeing the first one's explanation, and a human approves the merge. Three numbers from that year stay with me: 947 pull requests in 26 weeks shipped to production through that loop. 149 independent reviews. In 1 out of 7, the work the builder called \"done\" was not clean.",
-      "author": "Camilo ",
+      "id": "feed-fb269470d11a",
+      "title": "Four release files, one failed check, and a shell loop that returned 0",
+      "excerpt": "We appended a single byte in a copy of the second file from a GitHub release. The verifier caught it. The shell loop still exited successfully. That was the most useful test we ran while reviewing zgn…",
+      "body": "We appended a single byte in a copy of the second file from a GitHub release. The verifier caught it. The shell loop still exited successfully. That was the most useful test we ran while reviewing zgndia’s documentation update for the AppSec Research Library. Our v1.1.0 release has four files covered by one provenance bundle. All four originals passed verification. That happy path told us very little about what a script consuming the example would see when something went wrong. Reproduce the problem without downloading anything Try this in a POSIX shell. Here, the test command stands in for a verifier that rejects the second file. for file in archive citations.json citations.bib stats.json do test \"$file\" != citations.json done echo \"$?\" It prints 0 . The last iteration succeeded.",
+      "author": "SepSec",
       "date": "2026-12-31",
       "readTime": "2 min",
       "section": "software",
@@ -14,18 +14,37 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 45,
-      "url": "https://dev.to/girardellibaptista/my-2027-goal-ai-agents-that-have-to-prove-their-work-4i20",
-      "image": "/images/feed/feed-d9919c9e60ea.webp",
+      "xpReward": 36,
+      "url": "https://dev.to/sepsec_9f341841ce15c51d54/four-release-files-one-failed-check-and-a-shell-loop-that-returned-0-49b9",
+      "image": "/images/feed/feed-fb269470d11a.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-7b404dd2d776",
-      "title": "Under the hood of an AI birthday song: turning 5 memories into lyrics and two versions",
-      "excerpt": "I'm the developer of SongLetter, a product that turns a short story into a personalized song gift. The birthday use case is the most common one: you answer a questionnaire about who it is for, the occ…",
-      "body": "I'm the developer of SongLetter, a product that turns a short story into a personalized song gift. The birthday use case is the most common one: you answer a questionnaire about who it is for, the occasion, 3–5 true memories, mood, genre and voice, and the output is original lyrics with the person's name in them, a song in two versions, an MP3 and a private gift page. Song making is opening soon; right now the sample songs in English and Chinese, sample lyrics and gift pages are live to hear and see. This post is about how the pipeline behind an ai birthday song is put together, the data model, the generation steps, the stack, and the trade-offs and mistakes I hit while building it.",
-      "author": "Jay",
+      "id": "feed-671e9abe0c29",
+      "title": "How I Built a YouTube Comment Sentiment Analyzer with Python and Streamlit",
+      "excerpt": "This is a step-by-step walkthrough of a small web app I built for my Machine Learning course. You paste a YouTube comment, and it predicts whether the comment is Positive or Negative. Live app: https:…",
+      "body": "This is a step-by-step walkthrough of a small web app I built for my Machine Learning course. You paste a YouTube comment, and it predicts whether the comment is Positive or Negative. Live app: https://youtube-sentiment-analysis-w6czfjiu64gffypo56y45d.streamlit.app/ Code: https://github.com/fttoo/youtube-sentiment-analysis The problem Popular videos get thousands of comments. Reading them one by one takes too long, so it is hard to know the overall opinion of viewers. Tools Python and Pandas Scikit-learn (TF-IDF, Naive Bayes, Logistic Regression) Google Colab Streamlit Step 1: Load the data I used the Youtube Comments Dataset from Kaggle. It has 18,408 labeled comments. df = pd . read_csv ( \"YoutubeCommentsDataSet.csv\" ) . dropna ( ) df = df [ df [ \"Sentiment\" ] .",
+      "author": "fttoo",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Python"
+      ],
+      "featured": true,
+      "xpReward": 45,
+      "url": "https://dev.to/fttoo/how-i-built-a-youtube-comment-sentiment-analyzer-with-python-and-streamlit-3e10",
+      "image": "/images/feed/feed-671e9abe0c29.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-09bd5e7e35a8",
+      "title": "Your PostgreSQL Migration Passed CI. It Still Deleted Production Data.",
+      "excerpt": "Here’s a hypothetical. Your bookstore’s CI is green. You deploy a migration, and suddenly every book in production has lost its price. The pull request was titled “Allow longer book titles.” Here’s th…",
+      "body": "Here’s a hypothetical. Your bookstore’s CI is green. You deploy a migration, and suddenly every book in production has lost its price. The pull request was titled “Allow longer book titles.” Here’s the entire change to schema.sql . CREATE TABLE books ( id INT PRIMARY KEY, - title VARCHAR(80) NOT NULL, - price INT + title VARCHAR(200) NOT NULL ); The longer title is easy to spot. So is the missing column, once you know to look for it. If you turn those two schema definitions into a PostgreSQL migration, this is the SQL you get from the planner I’m using. ALTER TABLE \"books\" ALTER COLUMN \"title\" TYPE VARCHAR ( 200 ) ; ALTER TABLE \"books\" DROP COLUMN \"price\" ; That second statement would remove the stored price of every book. Reverting the Git commit would restore the definition in the file.",
+      "author": "Lior-Altarescu",
       "date": "2026-12-31",
       "readTime": "2 min",
       "section": "software",
@@ -34,17 +53,55 @@
       ],
       "featured": true,
       "xpReward": 43,
-      "url": "https://dev.to/jay_songletter/under-the-hood-of-an-ai-birthday-song-turning-5-memories-into-lyrics-and-two-versions-4eek",
-      "image": "/images/feed/feed-7b404dd2d776.webp",
+      "url": "https://dev.to/datanerd/your-postgresql-migration-passed-ci-it-still-deleted-production-data-3hmp",
+      "image": "/images/feed/feed-09bd5e7e35a8.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-4ede2b048615",
-      "title": "CQRS en producción: cómo separar lecturas y escrituras para escalar 100:1 sin romper invariantes ni perder read-your-writes",
-      "excerpt": "En casi cualquier sistema de negocio que crece, el tráfico de lectura y el de escritura dejan de parecerse muy pronto. Un comercio electrónico puede recibir 50 pedidos por segundo en pico mientras la…",
-      "body": "En casi cualquier sistema de negocio que crece, el tráfico de lectura y el de escritura dejan de parecerse muy pronto. Un comercio electrónico puede recibir 50 pedidos por segundo en pico mientras la pantalla «Mis pedidos», los filtros del catálogo y el panel de soporte disparan 5.000 consultas por segundo . Cuando ambos mundos comparten exactamente el mismo modelo y la misma base de datos, aparecen fricciones que ningún índice aislado arregla del todo: Las escrituras necesitan un esquema normalizado, transacciones ACID y bloqueos cortos para proteger invariantes de negocio (como impedir que se cancele un pedido ya enviado).",
-      "author": "Miguel Lopez",
+      "id": "feed-987c54666fb4",
+      "title": "Escolher a imagem de um quebra-cabeça é decisão de design, não de arte",
+      "excerpt": "Sou o desenvolvedor do Mosaiku: um sudoku em que cada grade resolvida vira uma peça de mosaico 9x9, e as peças vão formando uma imagem. Na web, uma imagem são 36 grades; no app, 320 para a Noite Estre…",
+      "body": "Sou o desenvolvedor do Mosaiku: um sudoku em que cada grade resolvida vira uma peça de mosaico 9x9, e as peças vão formando uma imagem. Na web, uma imagem são 36 grades; no app, 320 para a Noite Estrelada de Van Gogh. Escolher qual imagem vira quebra-cabeça acabou sendo uma decisão de design, não de arte. Duas condições decidem: a figura precisa sobreviver à redução para 9x9. Retrato depende de detalhe e se desfaz; imagem com grandes áreas de cor aguenta. precisa de contraste por zona. Se uma região não muda quando é preenchida, o jogador passa vinte grades sem sentir avanço. Também passei a olhar a ordem das zonas: começo pelas bordas e pelo que dá forma à cena, e deixo o centro por último, porque é onde a imagem se revela e onde o esforço final rende mais.",
+      "author": "Mosaiku",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 30,
+      "url": "https://dev.to/mosaikuapp/escolher-a-imagem-de-um-quebra-cabeca-e-decisao-de-design-nao-de-arte-849",
+      "image": "/images/feed/feed-987c54666fb4.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-27e799c82834",
+      "title": "Batch LLM Jobs for Async Bulk Extraction of Structured Code Review Findings",
+      "excerpt": "A deferred code review can tolerate waiting; it cannot tolerate attaching a finding to the wrong checkout revision. TL;DR: use asynchronous batch LLM jobs for bulk summarization, tagging, and extracti…",
+      "body": "A deferred code review can tolerate waiting; it cannot tolerate attaching a finding to the wrong checkout revision. TL;DR: use asynchronous batch LLM jobs for bulk summarization, tagging, and extraction when the deadline is flexible, but accept the resulting review only after a local validator checks the structured findings against the submitted change. Keep latency-sensitive review interactions on realtime calls. The scheduling choice comes after the acceptance contract. Consider a hypothetical production exercise for an e-commerce platform: I would put a nightly review of checkout changes into the deferred lane, while keeping a developer's interactive request to explain a finding in the realtime lane.",
+      "author": "CarterHughes6853",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 35,
+      "url": "https://dev.to/carterhughes6853/batch-llm-jobs-for-async-bulk-extraction-of-structured-code-review-findings-3np6",
+      "image": "/images/feed/feed-27e799c82834.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-920be460441c",
+      "title": "A Practical Gaming Setup Checklist: Comfort, Performance and Fewer Distractions",
+      "excerpt": "A good gaming setup does not have to start with the most expensive hardware. In many cases, small changes to comfort, display settings, audio and cable management make longer sessions feel noticeably…",
+      "body": "A good gaming setup does not have to start with the most expensive hardware. In many cases, small changes to comfort, display settings, audio and cable management make longer sessions feel noticeably better — and they also help when the same desk is used for work or study. Here is a practical checklist to work through before buying anything new. 1. Start with posture and desk height Your chair and desk affect every session. Aim for feet supported on the floor or a footrest, elbows roughly level with the desk, and the top of the screen close to eye level. If your wrists bend sharply upwards to reach the keyboard, lower the keyboard or raise the chair rather than forcing the angle. A monitor arm or a stable stand can free up desk space and make fine height adjustments easier.",
+      "author": "TechOnDicas",
       "date": "2026-12-31",
       "readTime": "2 min",
       "section": "software",
@@ -53,74 +110,17 @@
       ],
       "featured": true,
       "xpReward": 43,
-      "url": "https://dev.to/miguelbc7/cqrs-en-produccion-como-separar-lecturas-y-escrituras-para-escalar-1001-sin-romper-invariantes-ni-4n53",
-      "image": "/images/feed/feed-4ede2b048615.webp",
+      "url": "https://dev.to/techondicas/a-practical-gaming-setup-checklist-comfort-performance-and-fewer-distractions-2a6j",
+      "image": "/images/feed/feed-920be460441c.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-8a9d1ed0edfe",
-      "title": "A zero from grep is not proof. Give it a control",
-      "excerpt": "On 3 August 2026, two minutes after six in the evening, I counted one day's failures in the log of my own website. The count was 0. I changed how the command worked out today's date, ran it again on t…",
-      "body": "On 3 August 2026, two minutes after six in the evening, I counted one day's failures in the log of my own website. The count was 0. I changed how the command worked out today's date, ran it again on the same file, and got 216. Nothing had printed an error the first time. A search that finds nothing and a search that is broken look the same: 0 . That was the date. A folder has fooled me the same way, so I will start there. The folder that is really a link Many deploy tools keep a current folder that is a symbolic link to the latest release. Try this: $ mkdir real &amp;&amp; touch real/app.log $ ln -s real current $ find current -name '*.log' $ echo $? 0 No output, no error, exit code 0. It looks like there are no log files.",
-      "author": "Thomas Woodfin",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/thomas_woodfin_b01ecf3f0e/a-zero-from-grep-is-not-proof-give-it-a-control-30lp",
-      "image": "/images/feed/feed-8a9d1ed0edfe.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-2c52e30d1dcd",
-      "title": "Why Your Japanese UI Falls Back to Chinese SimSun on Windows (and 2 Other Silent Bugs Chat AI Misses)",
-      "excerpt": "Shipping a Japanese /ja/ landing page or Steam build is much faster now that LLMs draft decent first-pass translations. Yet teams still face poor Japanese conversion rates or negative Steam reviews co…",
-      "body": "Shipping a Japanese /ja/ landing page or Steam build is much faster now that LLMs draft decent first-pass translations. Yet teams still face poor Japanese conversion rates or negative Steam reviews complaining about broken UI and untrustworthy phrasing. When reviewing localized builds from overseas teams, the worst failures do not look like syntax crashes. They pass CI builds, look fluent to non-Japanese speakers, and break in production in three specific ways. 1. The Windows SimSun Glyph Fallback Trap If your global CSS ends with font-family: Inter, system-ui, sans-serif; and lacks an explicit Japanese font stack on :lang(ja) , Windows browsers often fall back to SimSun (a Mainland Chinese serif typeface) or render inconsistent CJK glyph variants due to Han unification.",
-      "author": "StudioX Tools",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 31,
-      "url": "https://dev.to/studioxdevbase/why-your-japanese-ui-falls-back-to-chinese-simsun-on-windows-and-2-other-silent-bugs-chat-ai-57i6",
-      "image": "/images/feed/feed-2c52e30d1dcd.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-cad896a81a9b",
-      "title": "Best SMS Verification APIs in 2027 (for developers and AI agents)",
-      "excerpt": "Disclosure: This article is written by the SMSBulk team, and SMSBulk is one of the services compared below. We did not run a head-to-head delivery test. Every provider detail comes from that provider'…",
-      "body": "Disclosure: This article is written by the SMSBulk team, and SMSBulk is one of the services compared below. We did not run a head-to-head delivery test. Every provider detail comes from that provider's own website or documentation, checked on 31 December 2026. Use this comparison to build a shortlist, then test the providers with your own workflow. If your software needs to receive a one-time SMS code, for example during an end-to-end test of a signup flow, you need an API that can order a phone number and return the message that arrives. This guide compares seven active services that do this, for developers building integrations and for teams connecting AI agents through the Model Context Protocol (MCP). There is no single best provider.",
-      "author": "SMSBulk",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Developer"
-      ],
-      "featured": true,
-      "xpReward": 45,
-      "url": "https://dev.to/smsbulk_api/best-sms-verification-apis-in-2027-for-developers-and-ai-agents-3ph3",
-      "image": "/images/feed/feed-cad896a81a9b.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-d6af5e2126be",
-      "title": "Upgrade planning for Kroki CVE-2026-162920",
-      "excerpt": "Upgrade planning for Kroki CVE-2026-162920 Kroki versions before 0.37.1 are affected by CVE-2026-162920. The v0.37.1 release notes describe arbitrary command execution through the TikZ-to-SVG renderin…",
-      "body": "Upgrade planning for Kroki CVE-2026-162920 Kroki versions before 0.37.1 are affected by CVE-2026-162920. The v0.37.1 release notes describe arbitrary command execution through the TikZ-to-SVG rendering path. For operators, the immediate task is to establish which services and workers still run an affected version. Build a complete version picture Check container images, packages, standalone rendering workers, and any separately deployed Kroki replicas. The CVE record gives a clear boundary: versions before 0.37.1 are affected, while 0.37.1 is the fixed release. A deployment inventory is only useful if it identifies the version actually running, rather than a desired version in a manifest. The mechanism helps prioritize services that process TikZ.",
-      "author": "alexanderhollingsworth",
+      "id": "feed-824040c3e9a8",
+      "title": "How will we search for places in 2033? Notes from a computer science project",
+      "excerpt": "Finding a place used to mean a map and a list: you typed \"bookshop\", got pins and chose one. Increasingly you can ask a question in a sentence and get a few names back in prose. I have been looking at…",
+      "body": "Finding a place used to mean a map and a list: you typed \"bookshop\", got pins and chose one. Increasingly you can ask a question in a sentence and get a few names back in prose. I have been looking at this as a computer science problem, through a small project that asks AI models everyday questions about London and counts the places they name. Here is what I think is changing. From ranking to composing A search engine orders documents. A language model composes an answer. With a ranked list you can scroll to number twelve. With a composed answer there is no number twelve. That makes measurement harder. Ask twice and the wording changes, sometimes the names too, so one answer tells you little. You have to ask repeatedly and count.",
+      "author": "Kirill Dedeshin",
       "date": "2026-12-31",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,144 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 39,
-      "url": "https://dev.to/alexanderhollingsworth/upgrade-planning-for-kroki-cve-2026-162920-5hik",
-      "image": "/images/feed/feed-d6af5e2126be.webp",
+      "xpReward": 31,
+      "url": "https://dev.to/kirill_dedeshin/how-will-we-search-for-places-in-2033-notes-from-a-computer-science-project-437d",
+      "image": "/images/feed/feed-824040c3e9a8.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-62bbe4d5b2de",
+      "title": "Security Bite Podcast: 2026 recap, the biggest stories in Apple security and privacy",
+      "excerpt": "9to5Mac Security Bite is exclusively brought to you by Mosyle, the only Apple Unified Platform. Making Apple devices work-ready and enterprise-safe is all we do. Our unique integrated approach to mana…",
+      "body": "9to5Mac Security Bite is exclusively brought to you by Mosyle, the only Apple Unified Platform . Making Apple devices work-ready and enterprise-safe is all we do. Our unique integrated approach to management and security combines state-of-the-art Apple-specific security solutions for fully automated Hardening &amp; Compliance, Next Generation EDR, AI-powered Zero Trust, and exclusive Privilege Management with the most powerful and modern Apple MDM on the market. The result is a totally automated Apple Unified Platform currently trusted by over 45,000 organizations to make millions of Apple devices work-ready with no effort and at an affordable cost. Request your EXTENDED TRIAL today and understand why Mosyle is everything you need to work with Apple .",
+      "author": "Arin Waichulis",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://9to5mac.com/2026/12/31/security-bite-podcast-2026-recap-the-biggest-stories-in-apple-security-and-privacy/",
+      "image": "/images/feed/feed-62bbe4d5b2de.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-c4e5bc6693ec",
+      "title": "59 Years Later, Captain Kirk’s Funniest ‘Star Trek’ Episode Is Still a Sci-Fi Classic",
+      "excerpt": "Star Trek’s “The Trouble with Tribbles” turns 59 this year, and William Shatner’s comedic performance as Captain Kirk remains as entertaining as ever.",
+      "body": "Star Trek has spent nearly six decades tackling some of humanity's most complicated issues. From racial prejudice and religious intolerance to the ethics of artificial intelligence, the franchise has used science fiction as a vehicle to explore subjects that are often difficult to discuss. But as much as I appreciate Star Trek ’s willingness to engage with weighty topics, I also love it when the franchise has absolutely no interest in being taken seriously.",
+      "author": "Terry Terrones",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 46,
+      "url": "https://www.polygon.com/star-trek-trouble-with-tribbles-59th-anniversary/",
+      "image": "/images/feed/feed-c4e5bc6693ec.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-07b1b60d4b41",
+      "title": "Car Keys in Apple Wallet rolling out for two major new vehicle brands",
+      "excerpt": "Car Keys in Apple Wallet keep expanding to more vehicles, and the latest rollouts include vehicles from two popular new brands: Chevrolet and GMC. more…",
+      "body": "Car Keys in Apple Wallet keep expanding to more vehicles, and the latest rollouts include vehicles from two popular new brands: Chevrolet and GMC. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ryan Christoffel",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://9to5mac.com/2026/12/31/car-keys-in-apple-wallet-rolling-out-for-two-major-new-vehicle-brands/",
+      "image": "/images/feed/feed-07b1b60d4b41.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-28df01d29732",
+      "title": "5 Surprising Truths Hiding in Steam's Best-Selling Games of 2026",
+      "excerpt": "Valve's best-selling games of 2026 charts illuminate unexpected trends for AI games, sport titles, and even GTA 6's PC port.",
+      "body": "Valve recently published an extensive look at Steam in 2026, and the data from its PC gaming platform seems straightforward at first glance. No one will be shocked to hear that Valve's own games, alongside hits like Meccha Chameleon and Peak — indies practically synonymous with its platform — were among the best-selling and most-played titles this year. The lists are full of older games that will probably never leave lists like this, including Cyberpunk 2077 and Red Dead Redemption 2 . Dive a little deeper, though, and you'll find some curious data points and narratives hiding among the heap of expected PC games.",
+      "author": "Patricia Hernandez",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 37,
+      "url": "https://www.polygon.com/steam-best-selling-top-played-2026-analysis/",
+      "image": "/images/feed/feed-28df01d29732.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-5cc3f901f398",
+      "title": "EV Charging Is Set To Improve In A Big Way In 2027. Here’s How",
+      "excerpt": "Faster charging, bigger stations, and more retail locations are on the way.",
+      "body": "Faster charging, bigger stations, and more retail locations are on the way.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ev Charging, Ev. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "InsideEVs",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Ev Charging",
+        "Ev"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://insideevs.com/news/820589/ev-charging-improves-in-2027/",
+      "image": "/images/feed/feed-5cc3f901f398.jpg",
+      "source": "InsideEVs",
+      "isLive": true
+    },
+    {
+      "id": "feed-e602141e0e21",
+      "title": "Sans AI Type Face Is AI Resistant",
+      "excerpt": "AI is eating our brains — and everything else that makes humans the strange and mysterious creatures we are! As you read this, the US National Security Agency is warning everyone who will listen that…",
+      "body": "AI is eating our brains &#8212; and everything else that makes humans the strange and mysterious creatures we are! As you read this, the US National Security Agency is warning everyone who will listen that artificial intelligence will soon be able to break virtually all the computer encryption systems that ... [continued] The post Sans AI Type Face Is AI Resistant appeared first on CleanTechnica .",
+      "author": "Steve Hanley",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://cleantechnica.com/2026/12/31/sans-ai-type-face-is-ai-resistant/",
+      "image": "/images/feed/feed-e602141e0e21.jpg",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-f2d6a67bfb54",
+      "title": "Every new Democrat in the House has campaign money from people at Anthropic",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "miohtama",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 40,
+      "url": "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
+      "image": "/images/feed/feed-f2d6a67bfb54.png",
+      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -147,7 +281,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 41,
       "url": "https://kotaku.com/anti-piracy-measure-reportedly-morphs-cutesy-new-ant-colony-sim-into-a-horror-game-with-multiple-endings-2001015289",
       "image": "/images/feed/feed-520086878d41.jpg",
       "source": "Kotaku",
@@ -166,7 +300,7 @@
         "Iphone"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 37,
       "url": "https://www.cnet.com/tech/services-and-software/turn-off-apple-intelligence-siri-ai/",
       "image": "/images/feed/feed-26df2cc198ca.png",
       "source": "CNET",
@@ -185,7 +319,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 44,
       "url": "https://9to5mac.com/2026/12/31/hbo-max-paramount-subscribers-can-now-access-select-shows-from-both-streamers/",
       "image": "/images/feed/feed-92a16bf66ee5.jpg",
       "source": "9to5Mac",
@@ -204,10 +338,29 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 41,
       "url": "https://www.polygon.com/video/they-keep-asking-him-to-say-this/",
       "image": "/images/feed/feed-e9b07255098c.png",
       "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-f05e2c0fd201",
+      "title": "Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo",
+      "excerpt": "Also get $20 in bonus Audible credit good for your next audiobook purchase.",
+      "body": "Audible&#39;s holiday deal is better than the one we saw during Black Friday and Cyber Mondayl . Starting now and running through December 28, both Amazon Prime and non-Prime members can sign up for four months of Audible Standard for $0.99 per month. In addition to the discounted membership, you also get an extra $20 in Audible credit. This deal is valid for new and previous (currently expired) subscribers, however your mileage may vary (we noticed that some this deal doesn&#39;t show up for some account). Afterwards your subscription will convert to $8.99/mo until you cancel. Audible Holiday Deal: 4 Months for $0.99/mo + $20 Audible Credit New and previous subscribers Amazon offers two Audible subscription tiers: Standard and Premium Plus.",
+      "author": "Eric Song",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://www.ign.com/articles/audible-holiday-sale-2026",
+      "image": "/images/feed/feed-f05e2c0fd201.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -224,7 +377,7 @@
         "Vehicle"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 30,
       "url": "https://cleantechnica.com/2026/12/31/high-gas-prices-push-americans-toward-electric-vehicles-but-market-policies-still-way-behind/",
       "image": "/images/feed/feed-6514964f0f33.png",
       "source": "CleanTechnica",
@@ -243,18 +396,18 @@
         "Iphone"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 54,
       "url": "https://9to5mac.com/2026/12/31/disney-pulls-star-wars-app-iphone-ipad/",
       "image": "/images/feed/feed-6b624cc50acb.png",
       "source": "9to5Mac",
       "isLive": true
     },
     {
-      "id": "feed-243c6edd0532",
-      "title": "The Next Evolution in Laptop Tech Starts With Your Screen",
-      "excerpt": "ASUS ROG’s evolving Nebula display technology and new Zephyrus G14 and G16 will make the case for a more complete kind of performance at CES 2027.",
-      "body": "ASUS ROG’s evolving Nebula display technology and new Zephyrus G14 and G16 will make the case for a more complete kind of performance at CES 2027.\n\nThis report, published by Polygon, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Polygon using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Polygon Advertiser Content",
+      "id": "feed-bf2ff0fb6ab4",
+      "title": "LG’s xboom Bounce Core Portable Bluetooth Speaker Hits Its Lowest Price Yet",
+      "excerpt": "Take on the New Year with booming sound and a build made for adventure.",
+      "body": "Bring that “Boom Boom Pow” to all your music in the New Year with the LG xboom Bounce Core Portable Bluetooth Speaker . This speaker is tuned by Black Eyed Peas member and tech pioneer will.i.am for an extraordinary listening experience anywhere. Right now, Amazon has dropped the price to an all-time low, saving you 61% with free shipping. LG xboom Bounce Core Portable Bluetooth Speaker Drops to New Low Price The LG xboom Bounce Core delivers well-balanced, clear sound and deep bass from the dual-dome tweeters, a single racetrack woofer, and passive radiators in a 2.1-channel setup. It shines even brighter when played at higher volumes. While you can tune the audio yourself, different modes use AI to adjust the sound based on the music genre or even the space it’s playing in.",
+      "author": "Danielle Abraham",
       "date": "2026-12-31",
       "readTime": "2 min",
       "section": "gaming",
@@ -262,10 +415,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 39,
-      "url": "https://www.polygon.com/asus-rog-nebula-zephyrus-g14-g16-laptop-next-evolution-screen/",
-      "image": "/images/feed/feed-243c6edd0532.jpg",
-      "source": "Polygon",
+      "xpReward": 54,
+      "url": "https://www.ign.com/articles/lgs-xboom-bounce-core-portable-bluetooth-speaker-hits-its-lowest-price-yet",
+      "image": "/images/feed/feed-bf2ff0fb6ab4.png",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -281,7 +434,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 37,
       "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
       "image": "https://techcrunch.com/wp-content/uploads/2019/12/GettyImages-95927766-1.jpg?resize=1200,797",
       "source": "TechCrunch",
@@ -300,18 +453,18 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 45,
       "url": "https://insideevs.com/features/820586/china-car-ban-2042/",
       "image": "/images/feed/feed-8c847b5e3dc1.jpg",
       "source": "InsideEVs",
       "isLive": true
     },
     {
-      "id": "feed-dff904c94a24",
-      "title": "10 Worst Movies of 2026, According to Metacritic",
-      "excerpt": "Too many of us are invested in ending the year with a bang. Let's try a whimper instead: the worst movies of 2026, according to Metacritic.",
-      "body": "Too many of us are invested in ending the year with a bang. Let's try a whimper instead: the worst movies of 2026, according to Metacritic.\n\nThis report, published by Polygon, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Polygon using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Aimee Hart",
+      "id": "feed-24fb502b0950",
+      "title": "Save $100 Off the Apple Watch Series 12 and Kickstart Your New Years Fitness Resolution",
+      "excerpt": "A handy tool to achieve your fitness goal.",
+      "body": "2027 is just around the corner. If you&#39;re going to make it your New Year&#39;s resolution to get healtheir and start exercising, then the Apple Watch will help you achieve your goal. Amazon has dropped the price of the newest generation Apple Watch Series 12 42mm GPS watch to $299 with free shipping after a $100 off instant discount. The Series 12 comes with a host of upgrades including the S11 processor, Health Sensing System heart rate checker, Audio Intelligence, and more. Save $100 Off the Apple Watch Series 12 The Apple Watch Series 12 is the best smartwatch for most iOS users . It&#39;s stylish, boasts excellent build quality, and seamlessly integrates with your iPhone.",
+      "author": "Eric Song",
       "date": "2026-12-31",
       "readTime": "2 min",
       "section": "gaming",
@@ -319,47 +472,9 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 47,
-      "url": "https://www.polygon.com/worst-movies-2026-metacritic/",
-      "image": "/images/feed/feed-dff904c94a24.jpg",
-      "source": "Polygon",
-      "isLive": true
-    },
-    {
-      "id": "feed-df95c185c811",
-      "title": "GTA 6‘s Podcasts Are A Nightmare, And I Need More Of Them",
-      "excerpt": "Rockstar has outdone itself",
-      "body": "Rockstar has outdone itself\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Moises Taveras",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://kotaku.com/gta-6s-podcasts-are-a-nightmare-and-i-need-more-of-them-2001014879",
-      "image": "/images/feed/feed-df95c185c811.jpg",
-      "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-ce57256a3fa3",
-      "title": "Sony Sues U.S. Government to Get Full Tariff Refund Back",
-      "excerpt": "Sony is taking legal action against the United States government to get its tariff refund in full.",
-      "body": "Sony is taking legal action against the United States government to get its tariff refund in full. One of the first things President Donald Trump did when he took office for his second term was to enact aggressive tariffs. In early April last year, Trump held up a chart while speaking during a “Make America Wealthy Again” trade announcement event in the Rose Garden at the White House, and declared “Liberation Day.” The announcement confirmed additional tariffs targeting goods imported to the U.S. The controversial decision caused some companies to raise prices or charge extra fees to compensate. Sony was no stranger to this, as it raised the price of the PS5 by $50 in August 2025, citing a &quot;challenging economic environment&quot; as the reason.",
-      "author": "Cade Onder",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 42,
-      "url": "https://www.ign.com/articles/sony-sues-us-government-to-get-full-tariff-refund-back",
-      "image": "/images/feed/feed-ce57256a3fa3.jpg",
+      "xpReward": 51,
+      "url": "https://www.ign.com/articles/apple-watch-series-12-deal-new-years-resolution-2026",
+      "image": "/images/feed/feed-24fb502b0950.jpg",
       "source": "IGN",
       "isLive": true
     },
@@ -376,29 +491,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 30,
       "url": "https://www.engadget.com/2356541/free-diagnostic-apps-pc-owners-can-use/",
       "image": "/images/feed/feed-38da8b2a43e3.jpg",
       "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-6a9bc7ebd579",
-      "title": "What Can We Learn From the State of Video Games in 2026? Nothing!",
-      "excerpt": "A complicated year for video games made it hard to figure out what's working and what's not in a troubled industry.",
-      "body": "But as a tumultuous 2026 comes to a close, I find myself resisting my usual instincts — and I urge you to do the same. This year was filled with so many outlier success stories, economic struggles, and white noise controversy that trying to break it down in a clean way is a one-way ticket to madness. Maybe it’s best to treat this year as an educational wash and try again in 2027.",
-      "author": "Giovanni Colantonio",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Video Game"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://www.polygon.com/video-game-industry-2026-analysis/",
-      "image": "/images/feed/feed-6a9bc7ebd579.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -414,7 +510,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 52,
       "url": "https://9to5mac.com/2026/12/31/ios-27-4-features-and-later-heres-what-apple-has-announced-is-coming/",
       "image": "/images/feed/feed-e389d3d466a4.jpg",
       "source": "9to5Mac",
@@ -433,7 +529,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 47,
       "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
       "image": "/images/feed/feed-0d1338c13ee9.jpg",
       "source": "NASA Breaking News",
@@ -452,7 +548,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 48,
       "url": "https://www.cnet.com/tech/services-and-software/nsa-names-vulnerable-cryptographic-algorithms-reiterates-urgent-advisory/",
       "image": "/images/feed/feed-02a76a66eb02.jpg",
       "source": "CNET",
@@ -471,17 +567,17 @@
         "Hybrid"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 31,
       "url": "https://insideevs.com/reviews/820540/best-hybrid-suvs-driven-2026/",
       "image": "/images/feed/feed-d0d608560e72.jpg",
       "source": "InsideEVs",
       "isLive": true
     },
     {
-      "id": "feed-2f32f06bb93d",
-      "title": "Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "id": "feed-eea0ff413697",
+      "title": "Claude Sift Beacon Evidence",
+      "excerpt": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain: https://www.tomshardware.com/tech-industry/cyb…",
+      "body": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain: https://www.tomshardware.com/tech-industry/cyb — a development drawing significant attention in the artificial intelligence and machine learning space.\n\nThis report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
       "author": "saaaaaam",
       "date": "2026-12-31",
       "readTime": "2 min",
@@ -490,9 +586,9 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 54,
-      "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
-      "image": "/images/feed/feed-2f32f06bb93d.jpg",
+      "xpReward": 50,
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "image": "/images/feed/feed-eea0ff413697.png",
       "source": "Hacker News",
       "isLive": true
     },
@@ -509,48 +605,10 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 36,
       "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
       "image": "/images/feed/feed-4412bcfe3f67.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-8b28cef781ad",
-      "title": "Apple Card is moving to Chase soon, here’s what we know",
-      "excerpt": "In January, Apple officially announced that Chase is set to become the new issuer of Apple Card. At the time, Apple said the the transition from Goldman Sachs to Chase will occur in approximately 24 m…",
-      "body": "In January, Apple officially announced that Chase is set to become the new issuer of Apple Card. At the time, Apple said the the transition from Goldman Sachs to Chase will occur in approximately 24 months. Here’s everything we know about what this transition means for Apple Card users, as year one of the wait comes to an end. CardPointers helps users earn more points everywhere they shop for free. With CardPointers+, most users save $750+ per year — and for a limited time you can save 50% off the normal price . –trusted affiliate link* more…",
-      "author": "Chance Miller",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://9to5mac.com/2026/12/31/apple-card-is-moving-to-chase-heres-everything-we-know/",
-      "image": "/images/feed/feed-8b28cef781ad.jpg",
-      "source": "9to5Mac",
-      "isLive": true
-    },
-    {
-      "id": "feed-9a4dbc25cba3",
-      "title": "iCloud+ has new perk in iOS 27 if you pay for more storage",
-      "excerpt": "The tentpole feature of iCloud+ is cloud storage, but Apple keeps improving and expanding the service to include other perks too. And in iOS 27, iCloud+ has a new benefit for high-storage tiers: AI fe…",
-      "body": "The tentpole feature of iCloud+ is cloud storage, but Apple keeps improving and expanding the service to include other perks too. And in iOS 27, iCloud+ has a new benefit for high-storage tiers: AI fe — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Ryan Christoffel",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://9to5mac.com/2026/12/31/icloud-has-new-perk-in-ios-27-if-you-pay-for-more-storage/",
-      "image": "/images/feed/feed-9a4dbc25cba3.jpg",
-      "source": "9to5Mac",
       "isLive": true
     },
     {
@@ -566,7 +624,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 46,
       "url": "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
       "image": "/images/feed/feed-1b54bbec643e.png",
       "source": "Space.com",
@@ -585,7 +643,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 49,
       "url": "https://cleantechnica.com/2026/12/31/russia-lng-eu-ban-china-methanol-renewable-ukraine-war/",
       "image": "/images/feed/feed-457176ed68f1.png",
       "source": "CleanTechnica",
@@ -605,7 +663,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 47,
       "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
       "image": "/images/feed/feed-f214d66ccc34.jpg",
       "source": "Space.com",
@@ -625,7 +683,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 52,
       "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
       "image": "/images/feed/feed-a633e3ca1963.jpg",
       "source": "BleepingComputer",
@@ -644,7 +702,7 @@
         "Tesla"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 34,
       "url": "https://insideevs.com/news/820541/tesla-china-one-million-cars/",
       "image": "/images/feed/feed-6d28e260e7c5.jpg",
       "source": "InsideEVs",
@@ -663,7 +721,7 @@
         "Artemis"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 44,
       "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
       "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261228-admin-0011orig.jpg",
       "source": "NASA Breaking News",
@@ -683,7 +741,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 41,
       "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
       "image": "/images/feed/feed-4c48a9f63eff.jpg",
       "source": "The Hacker News",
@@ -703,29 +761,10 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 40,
       "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
       "image": "/images/feed/feed-36efd64c822d.webp",
       "source": "Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-5d7de225b8fa",
-      "title": "Europe’s Hydrogen Pipeline Plans Need a Customer Check",
-      "excerpt": "Europe’s hydrogen pipelines need credible customers. ACER’s evidence tests demand, investment risks and the next EU priority list. The post Europe’s Hydrogen Pipeline Plans Need a Customer Check appea…",
-      "body": "Europe’s hydrogen pipelines need credible customers. ACER’s evidence tests demand, investment risks and the next EU priority list. The post Europe’s Hydrogen Pipeline Plans Need a Customer Check appea — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by CleanTechnica, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CleanTechnica using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Michael Barnard",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://cleantechnica.com/2026/12/31/europes-hydrogen-pipeline-plans-need-a-customer-check/",
-      "image": "/images/feed/feed-5d7de225b8fa.png",
-      "source": "CleanTechnica",
       "isLive": true
     },
     {
@@ -743,7 +782,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 32,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-31-2026",
       "image": "/images/feed/feed-60c62c910e85.jpg",
       "source": "Space.com",
@@ -752,8 +791,8 @@
     {
       "id": "feed-db686679e2f9",
       "title": "ChatGPT Desktop uploads local code with training and analytics off",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Chatgpt. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "excerpt": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332",
+      "body": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332\n\nThis report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Chatgpt. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
       "author": "ff00rr",
       "date": "2026-12-31",
       "readTime": "2 min",
@@ -762,7 +801,7 @@
         "Chatgpt"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 30,
       "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
       "image": "https://mooth.ai/og/chatgpt-desktop-privacy-switch-bypass",
       "source": "Hacker News",
@@ -783,49 +822,10 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 30,
       "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
       "image": "/images/feed/feed-317fb18eed59.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-903c9ce9f6d7",
-      "title": "These were the coolest, wildest, and strangest non-car electric vehicles I tested this year",
-      "excerpt": "Electric vehicles extend so far beyond just electric cars. As someone who has become known around the internet for testing just about anything with an electric motor and a battery, I get to ride and d…",
-      "body": "Electric vehicles extend so far beyond just electric cars. As someone who has become known around the internet for testing just about anything with an electric motor and a battery, I get to ride and drive some pretty interesting vehicles. And while e-bikes make up a large portion of my testing each year, it’s often the stuff that falls somewhere outside the traditional e-bike category that makes for some of the most memorable experiences. more…",
-      "author": "Micah Toll",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Electric Vehicle",
-        "Vehicle"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://electrek.co/2026/12/31/these-were-the-coolest-wildest-and-strangest-non-car-electric-vehicles-i-tested-this-year/",
-      "image": "/images/feed/feed-903c9ce9f6d7.jpg",
-      "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-b1b91dc26e78",
-      "title": "Unrequested \"safety\" changes by Claude",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Claude. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Alifatisk",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Claude"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://claude-safety-audit.hambonethewise.workers.dev",
-      "image": "/images/topics/topic-ai-ml.png",
-      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -841,7 +841,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 46,
       "url": "https://www.space.com/stargazing/15-must-see-skywatching-events-in-2027-from-supermoons-to-the-eclipse-of-the-century",
       "image": "/images/feed/feed-8e7a8e88e0f1.jpg",
       "source": "Space.com",
@@ -860,7 +860,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 48,
       "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
       "image": "/images/feed/feed-96e545dbc0f0.jpg",
       "source": "The Hacker News",
@@ -879,7 +879,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 38,
       "url": "https://www.wired.com/story/the-qr-code-backlash-is-back/",
       "image": "https://media.wired.com/photos/6b29a658556785a753a0f695/master/pass/Security_QRCodeBacklash.gif",
       "source": "Wired",
@@ -898,7 +898,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 53,
       "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
       "image": "/images/feed/feed-e1752da85130.jpg",
       "source": "The Hacker News",
@@ -917,7 +917,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 50,
       "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
       "image": "/images/feed/feed-6b92e113cd06.jpg",
       "source": "Electrek",
@@ -936,7 +936,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 43,
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -944,16 +944,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: My 2027 goal: AI agents that have to prove their work",
-    "DEV.TO: Under the hood of an AI birthday song: turning 5 memories into lyrics and two versions",
-    "DEV.TO: CQRS en producción: cómo separar lecturas y escrituras para escalar 100:1 sin romper invariantes ni perder read-your-writes",
-    "DEV.TO: A zero from grep is not proof. Give it a control",
-    "DEV.TO: Why Your Japanese UI Falls Back to Chinese SimSun on Windows (and 2 Other Silent Bugs Chat AI Misses)",
-    "DEV.TO: Best SMS Verification APIs in 2027 (for developers and AI agents)",
-    "DEV.TO: Upgrade planning for Kroki CVE-2026-162920",
-    "KOTAKU: Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings",
-    "CNET: Apple Intelligence on iPhone Annoying You? How to Turn Off Features in iOS 27",
-    "9TO5MAC: HBO Max, Paramount+ subscribers can now access select shows from both streamers"
+    "DEV.TO: Four release files, one failed check, and a shell loop that returned 0",
+    "DEV.TO: How I Built a YouTube Comment Sentiment Analyzer with Python and Streamlit",
+    "DEV.TO: Your PostgreSQL Migration Passed CI. It Still Deleted Production Data.",
+    "DEV.TO: Escolher a imagem de um quebra-cabeça é decisão de design, não de arte",
+    "DEV.TO: Batch LLM Jobs for Async Bulk Extraction of Structured Code Review Findings",
+    "DEV.TO: A Practical Gaming Setup Checklist: Comfort, Performance and Fewer Distractions",
+    "DEV.TO: How will we search for places in 2033? Notes from a computer science project",
+    "9TO5MAC: Security Bite Podcast: 2026 recap, the biggest stories in Apple security and privacy",
+    "POLYGON: 59 Years Later, Captain Kirk’s Funniest ‘Star Trek’ Episode Is Still a Sci-Fi Classic",
+    "9TO5MAC: Car Keys in Apple Wallet rolling out for two major new vehicle brands"
   ],
   "sectionVideos": {}
 }
