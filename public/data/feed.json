@@ -1,6 +1,467 @@
 {
-  "fetchedAt": "2026-12-31T15:11:57.501Z",
+  "fetchedAt": "2026-12-31T16:12:34.189Z",
   "articles": [
+    {
+      "id": "feed-aaeae1350332",
+      "title": "The Hotfix Stuck Behind Old Caches",
+      "excerpt": "\"Is the checkout fix live yet?\" Support has asked twice. Say you lead the team behind an online ticket shop. Customers can't pay with one kind of card, the fix is merged, and the pipeline that should…",
+      "body": "\"Is the checkout fix live yet?\" Support has asked twice. Say you lead the team behind an online ticket shop. Customers can't pay with one kind of card, the fix is merged, and the pipeline that should ship it keeps dying with \"No space left on device.\" You have one runner, and its disk is full. This happens to working teams. Wikimedia's engineers tracked CI jobs failing when Docker cache volumes filled their shared runners. GitLab users report the same pile-up . A prune command is the quick answer. But this server also holds your test database and a private image registry. Rebuildable or not Your AI app reaches Docker on the runner through the MCP Connectors gateway. Because this is a company server, you check the connector's grade first.",
+      "author": "AlexSouz",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 43,
+      "url": "https://dev.to/alexzsouz/the-hotfix-stuck-behind-old-caches-3dcn",
+      "image": "/images/feed/feed-aaeae1350332.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-96b33eb9cc61",
+      "title": "三丰云免费云服务器实测：工单响应改为实测两小时，续期第七十三次之后",
+      "excerpt": "上一篇写的是续期体验，这回补一次客服工单的复盘——起因是我自己换配置换出的，问题不怪平台。之前那句“稳如老狗”，现在只针对稳态运行，冷启动那一两分钟它确实不给面子。 配置仍是1核1G、5M带宽，系统盘那点空间够用。上面堆了三样东西：一套自建搜索服务，用轻量索引库，数据量不大；一个Node接口，只做几组读接口；再加一个笔记同步的小服务，本地写完推上去，靠定时任务比对增量。 冷启动慢一点，这是实话。机…",
+      "body": "上一篇写的是续期体验，这回补一次客服工单的复盘——起因是我自己换配置换出的，问题不怪平台。之前那句“稳如老狗”，现在只针对稳态运行，冷启动那一两分钟它确实不给面子。 这台机器现在跑着什么 配置仍是1核1G、5M带宽，系统盘那点空间够用。上面堆了三样东西：一套自建搜索服务，用轻量索引库，数据量不大；一个Node接口，只做几组读接口；再加一个笔记同步的小服务，本地写完推上去，靠定时任务比对增量。 冷启动慢一点，这是实话。机器重启之后，搜索索引加载要等一两分钟，Node接口先起，笔记服务后起；这段时间里接口会返回超时，得等它自己缓过来。进了稳态之后内存常驻500MB上下，用free看很稳；接口响应几十毫秒，本地测和远端测都差不多。CPU平时趴得很低，只有同步任务集中跑的时候会窜一下。 续期这块没变：每7天在控制台手动点一次延长，不绑卡、不签到，点了就刷新有效期，IP和数据都不动。续期入口跟着实例走，操作就是登录控制台、找到实例、点按钮，一分钟的事。我自己的习惯是在手机上设每周一个提醒，和续期这件事分开记。 这次工单：换了防火墙规则之后，Node接口连不上 事情起因很普通——我嫌默认规则太松，自己加了一组限制，改完就发现本机curl能通，从外面请求Node接口却一直超时。排查先看进程，再确认端口在听，又回看规则，没看出所以然。于是提了个工单，把现象、几条命令的输出、改过的时间点都贴了上去。 提交时间大约是晚上九点多。第一次回复在四十来分钟之后，问了两句规则改动前后的细节；我补了一张规则截图。第二次回复把问题说清了，是那条规则拦了我自己请求用的端口，放行之后即可。中间等待时间比上次长，估计是晚上时段排队的缘故。总共一个多小时，问题解决，没让我重建实例，也没让我重装环境。之后我又顺手问了句快照和备份的口径，客服说清楚了这个规格能做什么、哪些不在它的范围内——这点我比较认可，没有含糊承诺…",
+      "author": "连连看",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 34,
+      "url": "https://dev.to/lilika/san-feng-yun-mian-fei-yun-fu-wu-qi-shi-ce-gong-dan-xiang-ying-gai-wei-shi-ce-liang-xiao-shi-xu-qi-di-qi-shi-san-ci-zhi-hou-2pd3",
+      "image": "/images/feed/feed-96b33eb9cc61.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-4bbd1a1b0087",
+      "title": "I filled localStorage in Chrome, Firefox and Safari. Safari gives Urdu text half the space",
+      "excerpt": "\"localStorage holds about 5 MB.\" Everyone says it. But 5 MB of what? I wanted the real number, so I filled localStorage until it threw, in three engines: Chromium 161, Firefox 162 and WebKit 27.2 (the…",
+      "body": "\"localStorage holds about 5 MB.\" Everyone says it. But 5 MB of what? I wanted the real number, so I filled localStorage until it threw, in three engines: Chromium 161, Firefox 162 and WebKit 27.2 (the engine behind Safari). Then I did it again with different kinds of text. The result surprised me: in Safari, text in my own language, Urdu, gets half the space that English gets. The test A binary search: store one key with a long value, and find the longest value that still fits. function maxRepeats ( ch ) { const fits = ( n ) =&gt; { try { localStorage . clear ( ) localStorage . setItem ( 'k' , ch . repeat ( n ) ) return true } catch { return false } } let lo = 0 , hi = 1 while ( fits ( hi ) ) { lo = hi ; hi *= 2 } while ( hi - lo &gt; 1 ) { const mid = Math .",
+      "author": "Maria BIBI",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 43,
+      "url": "https://dev.to/mariabk003ms/i-filled-localstorage-in-chrome-firefox-and-safari-safari-gives-urdu-text-half-the-space-1c14",
+      "image": "/images/feed/feed-4bbd1a1b0087.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-c7326540fa3b",
+      "title": "The next wave of fusion power startups promise to do it cheaper and faster",
+      "excerpt": "AI promises to enable a new wave of fusion startups to make rapid progress on their plans to make commercial power plants.",
+      "body": "AI promises to enable a new wave of fusion startups to make rapid progress on their plans to make commercial power plants.\n\nThis report, published by TechCrunch, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Startup. As the situation continues to evolve, professionals and enthusiasts in the software development and engineering field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to TechCrunch using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Tim De Chant",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Startup"
+      ],
+      "featured": true,
+      "xpReward": 37,
+      "url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
+      "image": "https://techcrunch.com/wp-content/uploads/2022/12/GettyImages-1092180978.jpg?resize=1200,850",
+      "source": "TechCrunch",
+      "isLive": true
+    },
+    {
+      "id": "feed-797ee4c271a1",
+      "title": "My New Year's resolution is to invest more in my own me and make my work recognised publicly.",
+      "excerpt": "This is a submission for the DEV New Year Challenge: Build Your 2026 Archive Core Projects & Architecture SafeInBox AI — A Manifest V3 browser extension for Chrome, Edge, and Brave that detects phishi…",
+      "body": "This is a submission for the DEV New Year Challenge: Build Your 2026 Archive What I Built with Demo and URLs Core Projects &amp; Architecture SafeInBox AI — A Manifest V3 browser extension for Chrome, Edge, and Brave that detects phishing emails, brand spoofing, malicious URLs, homograph attacks, dangerous attachments, and QR code traps. It uses separate local ONNX Runtime Web models in Web Workers backed by FastAPI and PostgreSQL, with CI/CD and backend deployments on Google Cloud Run and GitHub Actions.",
+      "author": "Hans Soni",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 34,
+      "url": "https://dev.to/hans-soni/my-new-years-resolution-is-to-invest-more-in-my-own-me-and-make-my-work-recognised-publicly-4mic",
+      "image": "/images/feed/feed-797ee4c271a1.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8b99290b13fa",
+      "title": "Five-Layer Autonomous Defense: How SocField Protects a Workspace from Edge to Kernel",
+      "excerpt": "How five layers work together in SocField: instant IP and subnet bans, deception canaries and intrusion traps, a keyed audit chain, zero-knowledge encrypted backups and a 0-100 posture score with guar…",
+      "body": "How five layers work together in SocField: instant IP and subnet bans, deception canaries and intrusion traps, a keyed audit chain, zero-knowledge encrypted backups and a 0-100 posture score with guarded one-click fixes, including what each layer does not do. Overview: Five Pillars from Edge to Kernel A small operations team cannot watch every access log at three in the morning. The useful question is which decisions a platform can safely take on its own, which ones must wait for a person, and what evidence remains afterwards. SocField answers with five layers that fail independently, so that a gap in one of them is not a gap in all of them. The layers cover five different moments of an incident. The first stops a hostile source while it is still sending requests.",
+      "author": "SocField",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 30,
+      "url": "https://dev.to/socfield_company/five-layer-autonomous-defense-how-socfield-protects-a-workspace-from-edge-to-kernel-24bh",
+      "image": "/images/feed/feed-8b99290b13fa.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-4389b7cf48f9",
+      "title": "Stream overlays done: a 0.17-pixel gap fixed, six scenes tested, still nothing live",
+      "excerpt": "Job 12 of our 13-job overnight chain is done. The job: build and verify the local stream overlay layer on top of the six OBS scenes from job 7, and prove it in a local test recording only. Nothing liv…",
+      "body": "Job 12 of our 13-job overnight chain is done. The job: build and verify the local stream overlay layer on top of the six OBS scenes from job 7, and prove it in a local test recording only. Nothing live, nothing posted by the chain work itself. What Buffy (our laptop agent) actually did: Backed up first: 16 OBS config files, 234,681 bytes, hashed, with restore steps written down before anything changed. Inventoried overlays on all six scenes (Starting Soon, Just Chatting, PS4 + Avatar, BRB, BRB Safe, Ending) at 1280x720. Branding is on all six; the overlay layer is on five. BRB Safe is art-only on purpose — it is the panic scene. Nothing clearly missing that is local and static.",
+      "author": "VeknyreAI",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": false,
+      "xpReward": 50,
+      "url": "https://dev.to/veknyreai/stream-overlays-done-a-017-pixel-gap-fixed-six-scenes-tested-still-nothing-live-41i3",
+      "image": "/images/feed/feed-4389b7cf48f9.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-8b28cef781ad",
+      "title": "Apple Card is moving to Chase soon, here’s what we know",
+      "excerpt": "In January, Apple officially announced that Chase is set to become the new issuer of Apple Card. At the time, Apple said the the transition from Goldman Sachs to Chase will occur in approximately 24 m…",
+      "body": "In January, Apple officially announced that Chase is set to become the new issuer of Apple Card. At the time, Apple said the the transition from Goldman Sachs to Chase will occur in approximately 24 months. Here’s everything we know about what this transition means for Apple Card users, as year one of the wait comes to an end. CardPointers helps users earn more points everywhere they shop for free. With CardPointers+, most users save $750+ per year — and for a limited time you can save 50% off the normal price . –trusted affiliate link* more…",
+      "author": "Chance Miller",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://9to5mac.com/2026/12/31/apple-card-is-moving-to-chase-heres-everything-we-know/",
+      "image": "/images/feed/feed-8b28cef781ad.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-9a4dbc25cba3",
+      "title": "iCloud+ has new perk in iOS 27 if you pay for more storage",
+      "excerpt": "The tentpole feature of iCloud+ is cloud storage, but Apple keeps improving and expanding the service to include other perks too. And in iOS 27, iCloud+ has a new benefit for high-storage tiers: AI fe…",
+      "body": "The tentpole feature of iCloud+ is cloud storage, but Apple keeps improving and expanding the service to include other perks too. And in iOS 27, iCloud+ has a new benefit for high-storage tiers: AI fe — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ryan Christoffel",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://9to5mac.com/2026/12/31/icloud-has-new-perk-in-ios-27-if-you-pay-for-more-storage/",
+      "image": "/images/feed/feed-9a4dbc25cba3.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-7a206ecb265e",
+      "title": "Marvel Fans Fear a Long-Awaited Movie Just Got Canceled",
+      "excerpt": "Marvel may have just canceled the Armor Wars movie for good, angering fans after the end of Blade and Wonder Man",
+      "body": "In MCU time, six years is an incredibly long time . Since 2020, Marvel and Disney have pivoted, rearranged, and tweaked the MCU slate more times than can be counted. Those changes have come alongside announcements of new projects and the quiet cancellation of others. 2020 was also the year Marvel first announced the Armor Wars series, which would later be reworked as a movie . It's been a long time since we've heard from the troubled production, and now we may finally have the bad news fans have long expected regarding James Rhodes's potential return to the MCU .",
+      "author": "Willa Rowe",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 49,
+      "url": "https://www.polygon.com/marvel-armor-wars-cancelled-rumor/",
+      "image": "/images/feed/feed-7a206ecb265e.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-ebeccb570d47",
+      "title": "The Best Video Game Moments Of 2026",
+      "excerpt": "From big narrative reveals to little mechanical moments, here are some of our favorite moments in games this year",
+      "body": "From big narrative reveals to little mechanical moments, here are some of our favorite moments in games this year\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Video Game, Game. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Kenneth Shepard, Carolyn Petit, Zack Zwiezen, and Rebekah Valentine",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Video Game",
+        "Game"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://kotaku.com/the-best-video-game-moments-of-2026-2001014918",
+      "image": "/images/feed/feed-ebeccb570d47.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-4c3e3aad9990",
+      "title": "6 Must-Watch Horror TV Shows of 2026, Ranked",
+      "excerpt": "From supernatural mysteries to unsettling psychological thrillers, these are the best horror TV shows of 2026, ranked.",
+      "body": "From supernatural mysteries to unsettling psychological thrillers, these are the best horror TV shows of 2026, ranked.\n\nThis report, published by Polygon, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Polygon using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Maria Loreto",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://www.polygon.com/best-horror-tv-shows-2026-ranked/",
+      "image": "/images/feed/feed-4c3e3aad9990.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-1b54bbec643e",
+      "title": "NASA's OSIRIS-APEX probe used Earth as a stand-in to practice hunting for habitable planets",
+      "excerpt": "NASA's OSIRIS-APEX studied Earth as if it were a distant exoplanet, using sunlight glinting off the oceans to help scientists search for habitable worlds.",
+      "body": "What might an alien astronomer peering at Earth from across the vastness of the universe see? Certainly not its cities, mountains, forests or people. Instead, one of the most noticeable signs that our planet supports life would be the glints of sunlight reflecting off its oceans. That is the view captured last year by NASA's OSIRIS-APEX spacecraft, which imaged Earth as it swung past the planet for a gravity assist on its way to the near-Earth asteroid Apophis. Astronomers say the observations offer a rare chance to improve the models they use to identify potentially habitable worlds beyond our solar system.",
+      "author": " Sharmila Kuthunur ",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Nasa"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
+      "image": "/images/feed/feed-1b54bbec643e.png",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-457176ed68f1",
+      "title": "China’s E-Methanol Gain Is Russia’s LNG Loss As EU Ban Kicks In",
+      "excerpt": "E-methanol from China -- made with green hydrogen, captured carbon, and wind power -- will help relieve EU gas supplies when a new ban on imported Russian LNG begins in 2027. The post China’s E-Methan…",
+      "body": "E-methanol from China -- made with green hydrogen, captured carbon, and wind power -- will help relieve EU gas supplies when a new ban on imported Russian LNG begins in 2027. The post China&#8217;s E-Methanol Gain Is Russia&#8217;s LNG Loss As EU Ban Kicks In appeared first on CleanTechnica .",
+      "author": "Tina Casey",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 54,
+      "url": "https://cleantechnica.com/2026/12/31/russia-lng-eu-ban-china-methanol-renewable-ukraine-war/",
+      "image": "/images/feed/feed-457176ed68f1.png",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
+    {
+      "id": "feed-f214d66ccc34",
+      "title": "Party at the Artemis launch pad | Space photo of the day for Dec. 31, 2026",
+      "excerpt": "NASA's employees and their families came out to celebrate the Artemis team’s accomplishments in 2026 on Tuesday, Dec. 29 at the Kennedy Space Center Launch Complex 39B in Florida.",
+      "body": "NASA’s Artemis III SLS (Space Launch System) \"short stack\" is seen among blue lasers during a light show at Kennedy Space Center's Launch Complex 39B in Florida. The presentation was part of WinterFEST, an employee and their families celebration honoring the Artemis team’s accomplishments in 2026, including the launch of Artemis II, on Tuesday, Dec. 29, 2026. (Image credit: NASA/John Kraus) A real rocket rave... What is it? NASA's Artemis team and their families came together at Kennedy Space Center in Florida on Tuesday, Dec. 29, 2026 to celebrate their successes in 2026. WinterFEST live entertainment, unique ice sculptures, music and food.",
+      "author": " Robert Z. Pearlman ",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Artemis",
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
+      "image": "/images/feed/feed-f214d66ccc34.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-a633e3ca1963",
+      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "excerpt": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "body": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Data Breach, Breach. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Bill Toulas",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Data Breach",
+        "Breach"
+      ],
+      "featured": false,
+      "xpReward": 53,
+      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "image": "/images/feed/feed-a633e3ca1963.jpg",
+      "source": "BleepingComputer",
+      "isLive": true
+    },
+    {
+      "id": "feed-6d28e260e7c5",
+      "title": "Tesla Is Now Building Over A Million Cars Per Year In China",
+      "excerpt": "Gigafactory Shanghai is pumping out a car every 31 seconds, propped up by surging made-in-China EV exports.",
+      "body": "Gigafactory Shanghai is pumping out a car every 31 seconds, propped up by surging made-in-China EV exports.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Tesla. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "InsideEVs",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Tesla"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://insideevs.com/news/820541/tesla-china-one-million-cars/",
+      "image": "/images/feed/feed-6d28e260e7c5.jpg",
+      "source": "InsideEVs",
+      "isLive": true
+    },
+    {
+      "id": "feed-f92be0ff5eef",
+      "title": "This Hollywood actress helped pave the way for Wi-Fi and Bluetooth",
+      "excerpt": "Wireless communication as we know it owes a lot to this Hollywood actress and the patent she filed during the early years of WWII. Here's the story.",
+      "body": "Wireless communication as we know it owes a lot to this Hollywood actress and the patent she filed during the early years of WWII. Here's the story.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Nimrod Aldea)",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://www.engadget.com/2356528/hedy-lamarr-hollywood-actress-invented-wifi-bluetooth/",
+      "image": "/images/feed/feed-f92be0ff5eef.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-44220a84edc3",
+      "title": "Artemis III SLS Short Stack Rolls Out",
+      "excerpt": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA…",
+      "body": "NASA/John Kraus NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s core stage and twin solid rocket boosters, will undergo a tanking test to evaluate redesigned propellant loading hardware and demonstrate countdown procedures ahead of the Artemis III mission. Artemis III will send four astronauts into low Earth orbit aboard NASA’s Orion spacecraft to demonstrate rendezvous and docking capabilities with test versions of commercial human landing systems in preparation for future crewed lunar landings. Image credit: NASA/John Kraus",
+      "author": "HQ Web Team",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Artemis"
+      ],
+      "featured": false,
+      "xpReward": 48,
+      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261228-admin-0011orig.jpg",
+      "source": "NASA Breaking News",
+      "isLive": true
+    },
+    {
+      "id": "feed-854e290f16ad",
+      "title": "iPhone 20 Pro’s new leaks cover all-glass design, MagSafe change",
+      "excerpt": "Next year’s iPhone 20 Pro is rumored to have an all-new design, and the latest leaks offer more details on two potential updates. more…",
+      "body": "Next year’s iPhone 20 Pro is rumored to have an all-new design, and the latest leaks offer more details on two potential updates. more — a development drawing significant attention in the consumer technology and devices space.\n\nThis report, published by 9to5Mac, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Iphone. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to 9to5Mac using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ryan Christoffel",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Iphone"
+      ],
+      "featured": false,
+      "xpReward": 32,
+      "url": "https://9to5mac.com/2026/12/31/iphone-20-pros-new-leaks-cover-all-glass-design-magsafe-change/",
+      "image": "/images/feed/feed-854e290f16ad.jpg",
+      "source": "9to5Mac",
+      "isLive": true
+    },
+    {
+      "id": "feed-4c48a9f63eff",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "excerpt": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual ne…",
+      "body": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In",
+      "author": "info@thehackernews.com (The Hacker News)",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Zero-day",
+        "Breach"
+      ],
+      "featured": false,
+      "xpReward": 35,
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "image": "/images/feed/feed-4c48a9f63eff.jpg",
+      "source": "The Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-01b5edc4f051",
+      "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Back",
+      "excerpt": "The PlayStation 5 maker is demanding a prompt refund while an appeal is underway",
+      "body": "The PlayStation 5 maker is demanding a prompt refund while an appeal is underway\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Ethan Gach",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 52,
+      "url": "https://kotaku.com/sony-sues-trump-government-to-get-its-tariff-refund-back-2001015285",
+      "image": "/images/feed/feed-01b5edc4f051.jpg",
+      "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-36efd64c822d",
+      "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Openai, Anthropic. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "saltysalt",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Openai",
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 39,
+      "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
+      "image": "/images/feed/feed-36efd64c822d.webp",
+      "source": "Hacker News",
+      "isLive": true
+    },
+    {
+      "id": "feed-5d7de225b8fa",
+      "title": "Europe’s Hydrogen Pipeline Plans Need a Customer Check",
+      "excerpt": "Europe’s hydrogen pipelines need credible customers. ACER’s evidence tests demand, investment risks and the next EU priority list. The post Europe’s Hydrogen Pipeline Plans Need a Customer Check appea…",
+      "body": "Europe’s hydrogen pipelines need credible customers. ACER’s evidence tests demand, investment risks and the next EU priority list. The post Europe’s Hydrogen Pipeline Plans Need a Customer Check appea — a development drawing significant attention in the electric vehicles, hybrids, and automotive technology space.\n\nThis report, published by CleanTechnica, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cars. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CleanTechnica using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Michael Barnard",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "cars",
+      "tags": [
+        "Cars"
+      ],
+      "featured": false,
+      "xpReward": 36,
+      "url": "https://cleantechnica.com/2026/12/31/europes-hydrogen-pipeline-plans-need-a-customer-check/",
+      "image": "/images/feed/feed-5d7de225b8fa.png",
+      "source": "CleanTechnica",
+      "isLive": true
+    },
     {
       "id": "feed-60c62c910e85",
       "title": "On this day in space! Dec. 31, 2004: NASA's Cassini spacecraft flies by Saturn's walnut moon Iapetus",
@@ -15,144 +476,30 @@
         "Spacecraft",
         "Space"
       ],
-      "featured": true,
-      "xpReward": 54,
+      "featured": false,
+      "xpReward": 51,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-31-2026",
       "image": "/images/feed/feed-60c62c910e85.jpg",
       "source": "Space.com",
       "isLive": true
     },
     {
-      "id": "feed-b4b8e773d569",
-      "title": "Meta annonce la fin du développement de nouvelles fonctionnalités pour les Quest 2 et Q...",
-      "excerpt": "Meta annonce la fin du développement de nouvelles fonctionnalités pour les Quest 2 et Q... Quand Meta lâche le hardware, les devs prennent le relais : mon retour sur AmblyoPunch pour l'amblyopie Il y…",
-      "body": "Meta annonce la fin du développement de nouvelles fonctionnalités pour les Quest 2 et Q... Quand Meta lâche le hardware, les devs prennent le relais : mon retour sur AmblyoPunch pour l'amblyopie Il y a six mois, j’ai regardé le communiqué de Meta annoncer l’arrêt de ses casques « Pro » et j’ai senti le vide se creuser dans mon pipeline de recherche. En tant que développeur indépendant spécialisé en vision par ordinateur, je comptais sur une plateforme stable pour itérer vite. Le lendemain, j’ai ouvert mon terminal, cloné le dépôt open‑source d’AmblyoPunch et lancé le premier build sur un Quest 2 que j’avais encore en stock.",
-      "author": "Ashish",
+      "id": "feed-db686679e2f9",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "excerpt": "",
+      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Chatgpt. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "ff00rr",
       "date": "2026-12-31",
       "readTime": "2 min",
-      "section": "software",
+      "section": "ai",
       "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 32,
-      "url": "https://dev.to/ashish_624379625242c5d263/meta-annonce-la-fin-du-developpement-de-nouvelles-fonctionnalites-pour-les-quest-2-et-q-25i5",
-      "image": "/images/feed/feed-b4b8e773d569.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-23a5c6d1304d",
-      "title": "Day 14: A small client that asks my MCP server questions about a repo",
-      "excerpt": "Before asking my tools anything about a repository, the answers were written down. Five questions about click, a Python command-line library, each with what a right answer must contain, taken from the…",
-      "body": "Before asking my tools anything about a repository, the answers were written down. Five questions about click, a Python command-line library, each with what a right answer must contain, taken from the source. Then a small client asked them, reaching the code only through my MCP server, with a free model behind it. One answer was right, three were partly right and one was wrong. The right one was to the question that has no answer in any file the tools can read. It said so. Three of the five answers used no tool at all. The Short Version Code for this day: cartographer at day-14 Write the answers before you ask the questions. Otherwise a fluent answer marks its own work. A client you wrote shows you the trace. A screenshot shows you an answer. A summary can mislead.",
-      "author": "Harshavardhan Katkam",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/harshavardhan_katkam/day-14-a-small-client-that-asks-my-mcp-server-questions-about-a-repo-2102",
-      "image": "/images/feed/feed-23a5c6d1304d.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-ff91398258f3",
-      "title": "Q&A: How do you test OTA rollback on an AI PCB before the fleet teaches you the hard way?",
-      "excerpt": "Short answer: break the update at every possible moment, on purpose, while measuring whether the board returns to a known-good state without a technician, a ladder, or a prayer. At Dork Industry the t…",
-      "body": "Short answer: break the update at every possible moment, on purpose, while measuring whether the board returns to a known-good state without a technician, a ladder, or a prayer. At Dork Industry the test matrix cuts power during download, during flash erase, during first boot, and during model warm-up. It corrupts one byte of the image, serves an expired signature, fills the storage partition, drops the network at 99%, and boots with a sensor disconnected. A/B partitions or an equivalent recovery image are mandatory, the bootloader verifies before it jumps, and a health check — not merely “the process started” — decides whether the new firmware is confirmed. If inference latency, watchdog behaviour, or I/O self-test fails, the board rolls back and reports why.",
-      "author": "bobby",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 39,
-      "url": "https://dev.to/bobby_24/qa-how-do-you-test-ota-rollback-on-an-ai-pcb-before-the-fleet-teaches-you-the-hard-way-2m4l",
-      "image": "/images/feed/feed-ff91398258f3.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-4776031e5957",
-      "title": "How to Know If Generative AI Fits Your Problem",
-      "excerpt": "How to Know If Generative AI Fits Your Problem TL;DR Generative AI is powerful, but it is not a universal solvent. Start by naming the task: generate, retrieve, classify, rank, transform, extract, sum…",
-      "body": "How to Know If Generative AI Fits Your Problem TL;DR Generative AI is powerful, but it is not a universal solvent. Start by naming the task: generate, retrieve, classify, rank, transform, extract, summarize, or decide. The right approach may be prompting, RAG, fine-tuning, a vision-language model, traditional ML, rules, or no automation. AI fit is a design decision, not a vibe. Abstract Many AI projects begin with the wrong level of specificity. The team says: We want to use generative AI. That is not enough. Generative AI can support many kinds of work, and each kind of work needs a different architecture, evaluation method, and risk model. Some problems need a prompt. Some need retrieval. Some need fine-tuning. Some need a vision-language model. Some need a small classifier.",
-      "author": "Harpreet Sahota",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 43,
-      "url": "https://dev.to/harpreetsahota/how-to-know-if-generative-ai-fits-your-problem-4pm6",
-      "image": "/images/feed/feed-4776031e5957.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-6458f20be77a",
-      "title": "Fixing Shopify expiring offline token race conditions before the Jan 15 and Apr 1, 2027 cutoffs",
-      "excerpt": "Shopify's migration to expiring offline access tokens hits three hard dates in Q1 2027: January 1, 2027: Non-compliant public apps risk App Store delisting and install blocks. January 15, 2027: Mercha…",
-      "body": "Shopify's migration to expiring offline access tokens hits three hard dates in Q1 2027: January 1, 2027: Non-compliant public apps risk App Store delisting and install blocks. January 15, 2027: Merchants see warning banners inside Shopify Admin. April 1, 2027: Hard HTTP 403 cutoff on legacy non-expiring offline tokens. Most indie apps and agency-built integrations flip expiring=1 during OAuth token exchange, then silently break in production from three bugs: Forgetting to persist refresh_token + expires_at . Stale tokens in background workers reading access_token directly from Postgres. Refresh-token rotation race conditions ( invalid_grant ) when two concurrent webhooks hit an expired token at the same millisecond and both call /admin/oauth/access_token with the same refresh_token .",
-      "author": "Carthage Systems",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 42,
-      "url": "https://dev.to/carthagesys/fixing-shopify-expiring-offline-token-race-conditions-before-the-jan-15-and-apr-1-2027-cutoffs-14o",
-      "image": "/images/feed/feed-6458f20be77a.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-b3c7511f550b",
-      "title": "How I serve Laravel pages without starting PHP, on plain cPanel hosting",
-      "excerpt": "Hi everyone, I'm Madu. I do SEO, and I built my own website with Laravel. It runs on plain cPanel hosting: no Redis, no Cloudflare and no special server. Most of my pages are the same for every visito…",
-      "body": "Hi everyone, I'm Madu. I do SEO, and I built my own website with Laravel. It runs on plain cPanel hosting: no Redis, no Cloudflare and no special server. Most of my pages are the same for every visitor. So why should Laravel start, load everything and build the same HTML again and again? This is how I avoid it, in a simplified version of my code. The idea The first visitor gets the page from Laravel. Laravel saves the finished HTML in public/page-cache . Apache or LiteSpeed sends that file to the next visitor, and PHP never starts. When I change something in the admin, the folder is cleared. Step 1: Save the finished page namespace App \\ Support ; use Illuminate \\ Support \\ Facades \\ File ; class PageCache { public static function file ( string $path ) : ?",
-      "author": "bmtmadushanka",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
+        "Chatgpt"
       ],
       "featured": false,
-      "xpReward": 43,
-      "url": "https://dev.to/bmtmadushanka/how-i-serve-laravel-pages-without-starting-php-on-plain-cpanel-hosting-3m11",
-      "image": "/images/feed/feed-b3c7511f550b.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-0e3e5fff1631",
-      "title": "ComfyUI GGUF vs FP8 vs INT8: VRAM, Quality, Speed & Setup",
-      "excerpt": "Originally published on furkangozukara.com. Filter 88+ local AI apps, installers & GPU VRAM guides in the SECourses Local AI GPU & App Finder. Start with INT8 ConvRot on NVIDIA RTX 20–50 (compute capa…",
-      "body": "Originally published on furkangozukara.com . Filter 88+ local AI apps, installers &amp; GPU VRAM guides in the SECourses Local AI GPU &amp; App Finder . Start with INT8 ConvRot on NVIDIA RTX 20–50 (compute capability SM &gt;= 7.5 , PyTorch cu130 +) when a verified build exists. Use FP8 Scaled on RTX 40/50 ( SM &gt;= 8.9 ) if none fits, GGUF ( Q4_K_M – Q6_K ) when tight RAM or slow SSDs favor smaller files, and BF16 for LoRA training, baselines, or 96 GB workstations.",
-      "author": "Furkan Gözükara",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": false,
-      "xpReward": 52,
-      "url": "https://dev.to/furkangozukara/comfyui-gguf-vs-fp8-vs-int8-vram-quality-speed-setup-30i8",
-      "image": "/images/feed/feed-0e3e5fff1631.webp",
-      "source": "Dev.to",
+      "xpReward": 37,
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "image": "https://mooth.ai/og/chatgpt-desktop-privacy-switch-bypass",
+      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -168,7 +515,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 37,
       "url": "https://www.polygon.com/stalker-2-second-expansion-dlc-trailer-teased-make-a-wish/",
       "image": "/images/feed/feed-f4a5ea98f9e3.jpg",
       "source": "Polygon",
@@ -189,7 +536,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 42,
       "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
       "image": "/images/feed/feed-317fb18eed59.jpg",
       "source": "BleepingComputer",
@@ -208,7 +555,7 @@
         "Iphone"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 40,
       "url": "https://9to5mac.com/2026/12/31/iphone-users-begin-receiving-new-payout-from-95-million-siri-settlement/",
       "image": "/images/feed/feed-55cf55360c20.jpg",
       "source": "9to5Mac",
@@ -227,10 +574,29 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 37,
       "url": "https://kotaku.com/the-7-best-zelda-games-to-play-after-finishing-the-ocarina-of-time-remake-2001001935",
       "image": "/images/feed/feed-edaf0d87f445.jpg",
       "source": "Kotaku",
+      "isLive": true
+    },
+    {
+      "id": "feed-6e5fe1c9b7ee",
+      "title": "The 43 Biggest Upcoming Movies to Watch in 2027",
+      "excerpt": "These are the biggest franchise films, horror flicks, and animated comedies of the new year -- the movies coming in 2027 that we're most excited for.",
+      "body": "2026 was certainly a big year for film, including two record-shattering Marvel movies. But we’re already looking ahead to what’s in store for 2027. While next year may be slightly quieter on the Marvel front, there’s still the looming juggernaut that is Avengers: Secret Wars. There’s also no shortage of big-budget sequels, including everything from The Simpsons vs. The Future: The Movie to The Mummy: Book of the Dead to Shrek 5 to Man of Tomorrow and more. We’ve also got horror titles to look forward to, animated films, some very interesting looking dramas, and Star Wars… yep, it is the 50th anniversary of George Lucas’ galaxy far, far away as well. If you need help planning your 2027 movie-going calendar, fear not.",
+      "author": "Scott Collura",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 34,
+      "url": "https://www.ign.com/articles/upcoming-movies-to-watch-in-2027",
+      "image": "/images/feed/feed-6e5fe1c9b7ee.jpg",
+      "source": "IGN",
       "isLive": true
     },
     {
@@ -247,7 +613,7 @@
         "Vehicle"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 51,
       "url": "https://electrek.co/2026/12/31/these-were-the-coolest-wildest-and-strangest-non-car-electric-vehicles-i-tested-this-year/",
       "image": "/images/feed/feed-903c9ce9f6d7.jpg",
       "source": "Electrek",
@@ -285,7 +651,7 @@
         "Iphone"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 30,
       "url": "https://9to5mac.com/2026/12/31/9to5mac-product-of-the-year-iphone-duo/",
       "image": "/images/feed/feed-572d8c82b0a7.jpg",
       "source": "9to5Mac",
@@ -304,47 +670,9 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 37,
       "url": "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/",
       "image": "/images/feed/feed-0a5a58d9cbad.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-6563fd7572ff",
-      "title": "The 10 Upcoming Winter 2027 Anime You Should Be Most Excited For",
-      "excerpt": "New Year, new never-ending list of anime to watch",
-      "body": "New Year, new never-ending list of anime to watch\n\nThis report, published by Kotaku, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Kotaku using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Lewis Parker",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 42,
-      "url": "https://kotaku.com/the-10-upcoming-winter-2027-anime-you-should-be-most-excited-for-2001014816",
-      "image": "/images/feed/feed-6563fd7572ff.jpg",
-      "source": "Kotaku",
-      "isLive": true
-    },
-    {
-      "id": "feed-27845236c67c",
-      "title": "Google picked the wrong year to try premium laptops again",
-      "excerpt": "The economic climate and the launch of the MacBook Neo made 2026 a terrible time to debut Googlebooks.",
-      "body": "The economic climate and the launch of the MacBook Neo made 2026 a terrible time to debut Googlebooks.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Laptop. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Nathan Ingraham)",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Laptop"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://www.engadget.com/2360448/google-shouldnt-have-launched-googlebooks-in-2026/",
-      "image": "/images/feed/feed-27845236c67c.jpg",
       "source": "Engadget",
       "isLive": true
     },
@@ -361,29 +689,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 44,
       "url": "https://www.space.com/stargazing/15-must-see-skywatching-events-in-2027-from-supermoons-to-the-eclipse-of-the-century",
       "image": "/images/feed/feed-8e7a8e88e0f1.jpg",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-0cc9140ae77e",
-      "title": "Explore Vale Sangora With IGN's The Blood of Dawnwalker Map and Guide",
-      "excerpt": "Explore Vale Sangora With IGN's The Blood of Dawnwalker Map and Guide",
-      "body": "If you&#39;re spending your New Year playing The Blood of Dawnwalker, consider using IGN&#39;s comprehensive map and guide as a companion tool to your playthrough. Whether you&#39;re playing to experience the story or wanting to complete everything Vale Sangora has to offer, our coverage has what you need, including main and side quest locations, hidden treasure, where to find every Shrine, and much more. Our interactive map helps you track down every location you may need , complete with checklists so you can keep track of your exact progress, and our guide coverage provides more in-detail help with thorough walkthroughs. IGN Map Updates Our interactive maps now include new features such as an improved search bar, heat maps, additional information on each marker, and more.",
-      "author": "Meg Koepp",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 44,
-      "url": "https://www.ign.com/articles/explore-vale-sangora-with-igns-the-blood-of-dawnwalker-map-and-guide",
-      "image": "/images/feed/feed-0cc9140ae77e.jpg",
-      "source": "IGN",
       "isLive": true
     },
     {
@@ -399,48 +708,10 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 33,
       "url": "https://electrek.co/2026/12/31/stellantis-wants-to-blame-evs-the-truth-is-nobody-wants-anything-they-make/",
       "image": "/images/feed/feed-c27b94edcb23.jpg",
       "source": "Electrek",
-      "isLive": true
-    },
-    {
-      "id": "feed-532ad388d3b3",
-      "title": "What if the Emperor Actually Woke Up? We Asked 3 Warhammer 40,000 Lore Experts What That Might Look Like, and What Might Happen Next",
-      "excerpt": "Will the Emperor ever actually wake up? We asked three leading Warhammer 40,000 lore experts.",
-      "body": "In many ways, the Warhammer 40,000 setting revolves around the Emperor of Mankind staying exactly where he is: sat on the Golden Throne on Terra. The Imperium sacrifices a thousand psykers a day to keep the Emperor’s light shining across the galaxy, even as what’s left of his physical body rots away. The fascist regime’s enforced worship of this “Corpse God” is what makes the grim darkness of the far future so grim and dark — and the Warhammer 40,000 setting one of the most interesting in sci-fi. But what if the Emperor actually woke up? This seems like a silly question to ask, given it would, essentially, uproot the foundations of a setting that has remained largely the same for decades.",
-      "author": "Wesley Yin-Poole",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 48,
-      "url": "https://www.ign.com/articles/what-if-the-emperor-actually-woke-up-we-asked-3-warhammer-40000-lore-experts-what-that-might-look-like-and-what-might-happen-next",
-      "image": "/images/feed/feed-532ad388d3b3.jpg",
-      "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-b5739f3dd9d2",
-      "title": "9 Gaming New Year's Resolutions You Might Actually Keep in 2027",
-      "excerpt": "Stop buying new games (…for the most part) and set a gaming bedtime! These 9 New Year’s resolutions for gamers have a shot at lasting past January",
-      "body": "Fun game for your New Year’s Eve: Ask your fellow gamers about their New Year's resolution. We already know exactly how this will play out: Someone will say 1440p. Someone else will hold out for 4K. A Steam Deck owner will proudly announce their goal to be 1280x800, the exact resolution of their screen, and wait for applause. Hilarious, all of you.",
-      "author": "Rebecca Corgan",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://www.polygon.com/gaming-new-years-resolutions-2027/",
-      "image": "/images/feed/feed-b5739f3dd9d2.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -456,67 +727,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 50,
       "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
       "image": "/images/feed/feed-96e545dbc0f0.jpg",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-e737487de783",
-      "title": "Google, Meta and TikTok fail to block California social media law intended to protect kids",
-      "excerpt": "A judge has denied the companies' request to block the California law, which prohibits them from offering kids features that could lead to compulsive use.",
-      "body": "A judge has denied the companies' request to block the California law, which prohibits them from offering kids features that could lead to compulsive use.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Mariella Moon)",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://www.engadget.com/2360828/google-meta-and-tiktok-fail-to-block-california-social-media-law-intended-to-protect-kids/",
-      "image": "/images/feed/feed-e737487de783.jpg",
-      "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-cf75c99b3f51",
-      "title": "Razer Basilisk V4 Pro Review: Excellent for Work and Play",
-      "excerpt": "Ultra-light mice are great for gaming, but a more well-rounded mouse like the Razer Basilisk V4 Pro is as good for work as it is for play.",
-      "body": "Ultra-light mice are great for gaming, but a more well-rounded mouse like the Razer Basilisk V4 Pro is as good for work as it is for play.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gaming. As the situation continues to evolve, professionals and enthusiasts in the gaming and interactive entertainment field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Henri Robbins",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://www.wired.com/review/razer-basilisk-v4-pro/",
-      "image": "/images/feed/feed-cf75c99b3f51.jpg",
-      "source": "Wired",
-      "isLive": true
-    },
-    {
-      "id": "feed-f80500ebaf76",
-      "title": "How to Clear Out Your iPhone Storage Without Deleting a Single Photo",
-      "excerpt": "Before you delete photos or pay for more iCloud space, check what’s hiding in your iPhone’s System Data.",
-      "body": "Before you delete photos or pay for more iCloud space, check what’s hiding in your iPhone’s System Data.\n\nThis report, published by CNET, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Iphone. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CNET using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Nelson Aguilar",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Iphone"
-      ],
-      "featured": false,
-      "xpReward": 34,
-      "url": "https://www.cnet.com/tech/services-and-software/adjust-these-settings-to-free-up-storage-space-on-iphone/",
-      "image": "https://www.cnet.com/wp-content/uploads/sites/2/01bef208-a82b-4199-8b7e-1700766fe4ab.jpg",
-      "source": "CNET",
       "isLive": true
     },
     {
@@ -532,29 +746,10 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 39,
       "url": "https://www.space.com/astronomy/travel-through-cosmic-time-with-the-best-astronomy-images-of-2026",
       "image": "/images/feed/feed-b8311f77933d.jpg",
       "source": "Space.com",
-      "isLive": true
-    },
-    {
-      "id": "feed-b02ac09af7c0",
-      "title": "US lists which cybersecurity standards are most at risk from AI cracking",
-      "excerpt": "At the start of December, the US warned about how AI threatens cybersecurity, now it's listing the most at-risk protocols.",
-      "body": "At the start of December, the US warned about how AI threatens cybersecurity, now it's listing the most at-risk protocols.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Daniel Cooper)",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Gadgets"
-      ],
-      "featured": false,
-      "xpReward": 35,
-      "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/",
-      "image": "/images/feed/feed-b02ac09af7c0.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -570,29 +765,10 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 42,
       "url": "https://www.wired.com/story/the-qr-code-backlash-is-back/",
       "image": "https://media.wired.com/photos/6b29a658556785a753a0f695/master/pass/Security_QRCodeBacklash.gif",
       "source": "Wired",
-      "isLive": true
-    },
-    {
-      "id": "feed-729038860a25",
-      "title": "2027 inflation comes early: Gemini Flash API prices double Jan 1",
-      "excerpt": "Inflation is coming early in 2027, at least if you pay Google for tokens. On January 1 the paid API prices for Gemini 3.8 Flash and 3.6 Flash go up by a modest 100%: input from $0.75 to $1.50 and outp…",
-      "body": "Inflation is coming early in 2027, at least if you pay Google for tokens. On January 1 the paid API prices for Gemini 3.8 Flash and 3.6 Flash go up by a modest 100%: input from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority double too, as do the Gemini 3.8 TTS models. Yes, the date has been sitting on the pricing page for months, so technically we were warned. Same model, same code, same answers, twice the bill. Gemini 4 Carbon and Argon got the same treatment on December 1, so at least it's consistent. Flash-Lite is spared, for now. https://ai.google.dev/gemini-api/docs/pricing Happy New Year.",
-      "author": "jansan",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Gemini"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://news.ycombinator.com/item?id=51130664",
-      "image": "/images/topics/topic-ai-ml.png",
-      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -608,7 +784,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 49,
+      "xpReward": 30,
       "url": "https://insideevs.com/news/820562/trump-signs-chinese-car-ban-2042/",
       "image": "/images/feed/feed-c9695c556b67.jpg",
       "source": "InsideEVs",
@@ -627,7 +803,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 42,
       "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
       "image": "/images/feed/feed-e1752da85130.jpg",
       "source": "The Hacker News",
@@ -646,7 +822,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 54,
       "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
       "image": "/images/feed/feed-eea0ff413697.png",
       "source": "Hacker News",
@@ -665,67 +841,10 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 44,
       "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
       "image": "/images/feed/feed-d7f0660afa5e.jpg",
       "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-9cf17894e414",
-      "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
-      "excerpt": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's ro…",
-      "body": "Google has announced that it's upgrading Android's network stack to be quantum-resistant to combat the threat posed by the advent of a future quantum computer. To that end, the tech giant said it's rolling out hybrid post-quantum key exchange X25519MLKEM768, which pairs classical X25519 with NIST's ML-KEM-768, as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher",
-      "author": "info@thehackernews.com (The Hacker News)",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 53,
-      "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
-      "image": "/images/feed/feed-9cf17894e414.jpg",
-      "source": "The Hacker News",
-      "isLive": true
-    },
-    {
-      "id": "feed-4defeadb06bd",
-      "title": "New Vim flaw allows Linux, macOS command execution when opening files",
-      "excerpt": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files…",
-      "body": "A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files — a development drawing significant attention in the cybersecurity and digital privacy space.\n\nThis report, published by BleepingComputer, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Cybersecurity. As the situation continues to evolve, professionals and enthusiasts in the cybersecurity and digital privacy field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to BleepingComputer using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Ionut Ilascu",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cybersecurity",
-      "tags": [
-        "Cybersecurity"
-      ],
-      "featured": false,
-      "xpReward": 39,
-      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
-      "image": "/images/feed/feed-4defeadb06bd.jpg",
-      "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-edd3a90e663b",
-      "title": "Tesla Is Now Selling A Track-Optimized Wheel Option For The Refreshed Model 3 Performance",
-      "excerpt": "The tires are custom-ordered from Pirelli, and every delivery takes between two to three months.",
-      "body": "The tires are custom-ordered from Pirelli, and every delivery takes between two to three months.\n\nThis report, published by InsideEVs, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Tesla. As the situation continues to evolve, professionals and enthusiasts in the electric vehicles, hybrids, and automotive technology field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to InsideEVs using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "InsideEVs",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Tesla"
-      ],
-      "featured": false,
-      "xpReward": 41,
-      "url": "https://insideevs.com/news/820548/tesla-model-3-highland-track-wheel-pack/",
-      "image": "/images/feed/feed-edd3a90e663b.jpg",
-      "source": "InsideEVs",
       "isLive": true
     },
     {
@@ -741,105 +860,9 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 39,
       "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
       "image": "/images/feed/feed-300ac89495dc.jpg",
-      "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-3bd1fb83d314",
-      "title": "Counting Down to 2027: One",
-      "excerpt": "A long lenticular cloud over New Zealand’s South Island stretches into the shape of a “1.”",
-      "body": "Earth Observatory Science Earth Observatory Counting Down to 2027:… Earth Earth Observatory Image of the Day EO Explorer Topics All Topics Atmosphere Land Heat &#038; Radiation Life on Earth Human Dimensions Natural Events Oceans Remote Sensing Technology Snow &#038; Ice Water More Content Collections Global Maps World of Change Articles Earth Matters Blog Blue Marble: Next Generation EO Kids Mission: Biomes About About Us Subscribe 🛜 RSS Contact Us Search Rugged terrain on New Zealand’s South Island gives rise to a distinctive lenticular cloud formation on September 7, 2024, captured by the OLI (Operational Land Imager) on Landsat 8 .",
-      "author": "NASA Breaking News",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Space"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
-      "image": "/images/feed/feed-3bd1fb83d314.jpg",
-      "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-1b9ce36d7f52",
-      "title": "Media Predicts Massive Charging Chaos Over Holidays",
-      "excerpt": "Leading up to the Christmas holidays in Australia, mainstream media headlines screamed about “chaos” for EV drivers as they attempted to charge their cars. This is what EV owners attempting to charge…",
-      "body": "Leading up to the Christmas holidays in Australia, mainstream media headlines screamed about &#8220;chaos&#8221; for EV drivers as they attempted to charge their cars. This is what EV owners attempting to charge were expected to face! The reality proved to be: busy but coping; short queues if any at all. ... [continued] The post Media Predicts Massive Charging Chaos Over Holidays appeared first on CleanTechnica .",
-      "author": "David Waterworth",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 33,
-      "url": "https://cleantechnica.com/2026/12/30/media-predicts-massive-charging-chaos-over-holidays/",
-      "image": "/images/feed/feed-1b9ce36d7f52.jpg",
-      "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-9dd503bcc851",
-      "title": "India’s Solar Additions Rise 28% to Record as Adani Leads Battery Buildout",
-      "excerpt": "AHMEDABAD, India — India added a record 44.7 gigawatts of solar capacity in the first 11 months of 2026, up 27.9% from a year earlier and more than the 37.9 GW installed in all of 2025. Adani Green En…",
-      "body": "AHMEDABAD, India — India added a record 44.7 gigawatts of solar capacity in the first 11 months of 2026, up 27.9% from a year earlier and more than the 37.9 GW installed in all of 2025. Adani Green Energy Limited, India&#8217;s largest pure-play renewable power producer, reached 20.76 GW of ... [continued] The post India&#8217;s Solar Additions Rise 28% to Record as Adani Leads Battery Buildout appeared first on CleanTechnica .",
-      "author": "Press Release",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "cars",
-      "tags": [
-        "Cars"
-      ],
-      "featured": false,
-      "xpReward": 50,
-      "url": "https://cleantechnica.com/2026/12/30/indias-solar-additions-rise-28-to-record-as-adani-leads-battery-buildout/",
-      "image": "/images/feed/feed-9dd503bcc851.jpg",
-      "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-e1ba78b6c8f5",
-      "title": "2026 NASA Engineering & Safety Center Honor Awards",
-      "excerpt": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-mak…",
-      "body": "NASA Engineering and Safety Center (NESC) portraits and Honor Awards Ceremony photos. NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana P. Douglas In recognition of visionary leadership advancing NESC commercial parts assessments and recommendations, transforming NASA’s agency-wide parts acceptance methodology. Dr. Jessica A. Gaskin In recognition of outstanding leadership, innovation, and collaboration that advanced NESC capabilities, strengthened mission support, and accelerated critical technical progress. Paul V.",
-      "author": "Alexandra Walker",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 49,
-      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
-      "image": "/images/feed/feed-e1ba78b6c8f5.jpg",
-      "source": "NASA Breaking News",
-      "isLive": true
-    },
-    {
-      "id": "feed-c13245fbaafc",
-      "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
-      "excerpt": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a series of rendezvous and docking objec…",
-      "body": "NASA’s Artemis III SLS (Space Launch System) short stack is seen at Launch Complex 39B following rollout from the Vehicle Assembly Building, Monday, Dec. 28, 2026, at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s core stage and twin solid rocket boosters, will undergo a tanking test to evaluate redesigned propellant loading hardware and demonstrate countdown procedures ahead of the Artemis III mission.",
-      "author": "Antonia Jaramillo",
-      "date": "2026-12-30",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Artemis",
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 44,
-      "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
-      "image": "/images/feed/feed-c13245fbaafc.jpg",
       "source": "NASA Breaking News",
       "isLive": true
     },
@@ -856,7 +879,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 41,
       "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
       "image": "/images/feed/feed-6b92e113cd06.jpg",
       "source": "Electrek",
@@ -875,7 +898,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 48,
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -894,7 +917,7 @@
         "Neural"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 33,
       "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
       "image": "/images/feed/feed-ecd9c5425ab0.jpg",
       "source": "MIT Tech Review",
@@ -914,43 +937,24 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 41,
       "url": "https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps/",
       "image": "/images/feed/feed-f02e2db777c8.jpg",
-      "source": "CNET",
-      "isLive": true
-    },
-    {
-      "id": "feed-16c93265ca57",
-      "title": "Gemini 4 Code Stolen in Christmas Cyberattack",
-      "excerpt": "The attacker stole copies of two popular Gemini models.",
-      "body": "The attacker stole copies of two popular Gemini models.\n\nThis report, published by CNET, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gemini. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to CNET using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Blake Stimac",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Gemini"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/",
-      "image": "/images/feed/feed-16c93265ca57.jpg",
       "source": "CNET",
       "isLive": true
     }
   ],
   "breakingNews": [
-    "SPACE.COM: On this day in space! Dec. 31, 2004: NASA's Cassini spacecraft flies by Saturn's walnut moon Iapetus",
-    "DEV.TO: Meta annonce la fin du développement de nouvelles fonctionnalités pour les Quest 2 et Q...",
-    "DEV.TO: Day 14: A small client that asks my MCP server questions about a repo",
-    "DEV.TO: Q&A: How do you test OTA rollback on an AI PCB before the fleet teaches you the hard way?",
-    "DEV.TO: How to Know If Generative AI Fits Your Problem",
-    "DEV.TO: Fixing Shopify expiring offline token race conditions before the Jan 15 and Apr 1, 2027 cutoffs",
-    "DEV.TO: How I serve Laravel pages without starting PHP, on plain cPanel hosting",
-    "DEV.TO: ComfyUI GGUF vs FP8 vs INT8: VRAM, Quality, Speed & Setup",
-    "POLYGON: Stalker 2 Officially Teases Major New Update for 2027",
-    "BLEEPINGCOMPUTER: Zoho confirms data breach after hackers compromise employee accounts"
+    "DEV.TO: The Hotfix Stuck Behind Old Caches",
+    "DEV.TO: 三丰云免费云服务器实测：工单响应改为实测两小时，续期第七十三次之后",
+    "DEV.TO: I filled localStorage in Chrome, Firefox and Safari. Safari gives Urdu text half the space",
+    "TECHCRUNCH: The next wave of fusion power startups promise to do it cheaper and faster",
+    "DEV.TO: My New Year's resolution is to invest more in my own me and make my work recognised publicly.",
+    "DEV.TO: Five-Layer Autonomous Defense: How SocField Protects a Workspace from Edge to Kernel",
+    "DEV.TO: Stream overlays done: a 0.17-pixel gap fixed, six scenes tested, still nothing live",
+    "9TO5MAC: Apple Card is moving to Chase soon, here’s what we know",
+    "9TO5MAC: iCloud+ has new perk in iOS 27 if you pay for more storage",
+    "POLYGON: Marvel Fans Fear a Long-Awaited Movie Just Got Canceled"
   ],
   "sectionVideos": {}
 }
