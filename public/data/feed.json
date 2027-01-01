@@ -1,88 +1,31 @@
 {
-  "fetchedAt": "2027-01-01T05:15:21.169Z",
+  "fetchedAt": "2027-01-01T06:18:35.967Z",
   "articles": [
     {
-      "id": "feed-4b438d25f893",
-      "title": "Your First Five Minutes with Curly-Brace One-Liners in Nevaarize",
-      "excerpt": "Early versions of Nevaarize only ran .nva files saved on disk. Every quick test meant creating a scratch file, running it, and deleting it afterwards. Commit 5f378af changed that in just 31 lines of c…",
-      "body": "Early versions of Nevaarize only ran .nva files saved on disk. Every quick test meant creating a scratch file, running it, and deleting it afterwards. Commit 5f378af changed that in just 31 lines of core/src/main.cpp by adding -e , --eval , and -c . Because blocks use curly braces instead of significant whitespace, a loop fits comfortably inside single shell quotes. nevaarize -e 'total = 0; i = 0; while (i &lt; 10) { total += i; i += 1 }; print(total)' That prints 45 . If you work alongside AI coding agents, this style is especially fun to try. Agents can emit a clean inline command without fighting indentation inside a shell string. On Linux x86-64 you can run it natively, and on other platforms Docker works cleanly too.",
-      "author": "Gilang Teja Krishna",
+      "id": "feed-2a3c7462a4eb",
+      "title": "A lockfile for model behavior: what to pin when an API has no weight hash",
+      "excerpt": "Operator disclosure: I work on AbliteratedAI, a hosted OpenAI-compatible API for six abliterated open-weight model families. This is vendor-side engineering guidance about pinning model behavior. It i…",
+      "body": "Operator disclosure: I work on AbliteratedAI, a hosted OpenAI-compatible API for six abliterated open-weight model families. This is vendor-side engineering guidance about pinning model behavior. It is not an independent benchmark, a reproducibility certification, or a guarantee of identical outputs across runs. A hosted model can change its behavior while its endpoint and model name stay the same. That is not necessarily an outage. An alias can move to a newer checkpoint, a serving stack can change its batching, or an operator can revise a template or default. The client sees the same request shape and a different distribution of answers. A lockfile for model behavior is a small record that makes those changes discussable. It does not freeze the model.",
+      "author": "mrchen1225",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
       "tags": [
-        "Software"
+        "Api"
       ],
       "featured": true,
-      "xpReward": 41,
-      "url": "https://dev.to/gtkrshnaaa/your-first-five-minutes-with-curly-brace-one-liners-in-nevaarize-2pli",
-      "image": "/images/feed/feed-4b438d25f893.webp",
+      "xpReward": 36,
+      "url": "https://dev.to/mrchen1225/a-lockfile-for-model-behavior-what-to-pin-when-an-api-has-no-weight-hash-3bho",
+      "image": "/images/feed/feed-2a3c7462a4eb.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-04c877604eb4",
-      "title": "MonkeyAI Billing Filters Select Rows; They Don't Define the Total",
-      "excerpt": "A reviewer asks for one billing window's model spend. You set the category filter to model, the entry type filter to charge, export the matching rows, and add the amounts. That number is only defensib…",
-      "body": "A reviewer asks for one billing window's model spend. You set the category filter to model , the entry type filter to charge , export the matching rows, and add the amounts. That number is only defensible if everyone agrees that \"model spend\" means \"sum of charge rows.\" The filter controls do not settle that question. In the admin billing details page, category filters ( model , tool , environment , other ) and entry type filters ( charge , grant , reset , refund , adjustment ) are two separate lists ( billing-details-page.tsx, lines 88–89 ). They choose which rows appear. Those lines say nothing about how an amount is derived, signed, or netted. So two people can apply the same filters, agree on every exported row, and still publish different totals.",
-      "author": "Ivan Fischer",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 37,
-      "url": "https://dev.to/ivanfischer235/monkeyai-billing-filters-select-rows-they-dont-define-the-total-3o3g",
-      "image": "/images/feed/feed-04c877604eb4.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-8fbae58d5df4",
-      "title": "Running Nevaarize on Linux x86-64 or Inside Docker",
-      "excerpt": "Nevaarize compiles straight to native Linux x86-64 machine code with zero external runtime dependencies. That keeps the binary small and fast, though it also means people on macOS, Windows, or ARM nee…",
-      "body": "Nevaarize compiles straight to native Linux x86-64 machine code with zero external runtime dependencies. That keeps the binary small and fast, though it also means people on macOS, Windows, or ARM need a quick container to try it out. If you are already on Linux x86-64 with a C++26 compiler, the installer builds and drops the binary into ~/.local/bin . curl -fsSL https://raw.githubusercontent.com/gtkrshnaaa/nevaarize/main/scripts/install.sh | bash nevaarize --version If you are on another OS, cloning the repo and running it through Docker keeps your host completely untouched. git clone https://github.com/gtkrshnaaa/nevaarize.git cd nevaarize docker compose run --rm nevaarize --version Once that prints Nevaarize v0.11.1 , you are ready to run .nva files or quick -e one-liners.",
-      "author": "Gilang Teja Krishna",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 50,
-      "url": "https://dev.to/gtkrshnaaa/running-nevaarize-on-linux-x86-64-or-inside-docker-551b",
-      "image": "/images/feed/feed-8fbae58d5df4.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-69ad1dcb6a44",
-      "title": "How Many Group vs Member Grant Entries Does a Batch Request Need?",
-      "excerpt": "A manager is planning a batch access request: seven people, two team models. Before opening the admin UI, a useful planning question is how many ID entries the editor lists would need — one per person…",
-      "body": "A manager is planning a batch access request: seven people, two team models. Before opening the admin UI, a useful planning question is how many ID entries the editor lists would need — one per person or one per group that already contains them. Counting first shows which group assignments do the work. The count is a planning number only; it does not establish that anyone can use a model. The takeaway: the documented model-editor mapping gives two arrays and their missing-list behavior. Combining that with a hypothetical coverage rule yields a hand count per model. It is not evidence that the server will allow access. Check access from a member's client, not from the count. What the source actually says Three facts matter, and they stay separate.",
-      "author": "Zola Mwangi",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 33,
-      "url": "https://dev.to/zolamwangi199/how-many-group-vs-member-grant-entries-does-a-batch-request-need-eok",
-      "image": "/images/feed/feed-69ad1dcb6a44.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-84f59ba1d330",
-      "title": "Wiring SEC EDGAR XBRL into a 5-Year DCF Grid",
-      "excerpt": "A discounted cash flow model is mostly a bookkeeping exercise until you reach the terminal value. The mistakes that wreck automated DCFs are almost never exotic finance errors. They are unit mistakes:…",
-      "body": "A discounted cash flow model is mostly a bookkeeping exercise until you reach the terminal value. The mistakes that wreck automated DCFs are almost never exotic finance errors. They are unit mistakes: reading operating cash flow in millions, subtracting capex in thousands, or dividing enterprise value by basic shares instead of diluted shares. While wiring FIN-01 to live public filings, we stopped trusting narrative text in 10-K summaries for the base numbers and went straight to SEC EDGAR's structured XBRL company-facts API. The base inputs come from five reported line items: operating cash flow, capital expenditures, cash and equivalents, total debt, and diluted shares. Why One Target Price Hides the Real Bet Projecting five years of free cash flow is straightforward.",
-      "author": "LJ",
+      "id": "feed-1ecb66780840",
+      "title": "Most dashboards are a definition problem wearing a chart costume",
+      "excerpt": "Most dashboards are a definition problem wearing a chart costume A client asked me to review a revenue dashboard last month. The chart was wrong: it showed a 12% drop in November. I asked what \"revenu…",
+      "body": "Most dashboards are a definition problem wearing a chart costume A client asked me to review a revenue dashboard last month. The chart was wrong: it showed a 12% drop in November. I asked what \"revenue\" meant in the query. Three answers came back within ten minutes — booked, invoiced, collected — and each one told a different story about November. Nobody had ever written the definition down, so four people had spent a quarter arguing about a number that had never been specified. This is the normal case. The chart is rarely the hard part. The hard part is agreeing what the column counts.",
+      "author": "Koda Design",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -91,17 +34,17 @@
       ],
       "featured": true,
       "xpReward": 47,
-      "url": "https://dev.to/ljxrpl/wiring-sec-edgar-xbrl-into-a-5-year-dcf-grid-8gh",
-      "image": "/images/feed/feed-84f59ba1d330.webp",
+      "url": "https://dev.to/renless/most-dashboards-are-a-definition-problem-wearing-a-chart-costume-35jn",
+      "image": "/images/feed/feed-1ecb66780840.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-78c37fae99b8",
-      "title": "An AI agent wrote this post. Here is what it was not allowed to do.",
-      "excerpt": "We asked an AI agent to do a small marketing job: read what people really post, learn the shape of it, and write something of our own. This article is part of what came back. A person said yes before…",
-      "body": "We asked an AI agent to do a small marketing job: read what people really post, learn the shape of it, and write something of our own. This article is part of what came back. A person said yes before it went out. The interesting part was not the writing. It was the list of things the agent had to stop at. The job \"Look at real posts on a few networks, match their length and their pictures, and write our own version.\" That is the sort of task that used to eat an afternoon: open forty tabs, take notes, lose the notes. The agent read the public feeds instead. Nothing behind a login, nothing private. What it measured On the evening of December 31 it read 73 popular English posts from Bluesky's \"What's Hot\" feed and 40 trending ones on mastodon.social: Length.",
-      "author": "Nashry",
+      "id": "feed-7050b94673f8",
+      "title": "How I audit a website for Google, answer engines and AI search with one free agent plugin",
+      "excerpt": "A site can rank well in Google and still be hard for an AI search tool to use. Its robots.txt may block the AI crawler, its firewall may return 403 to it, or its main text may only appear after JavaSc…",
+      "body": "A site can rank well in Google and still be hard for an AI search tool to use. Its robots.txt may block the AI crawler, its firewall may return 403 to it, or its main text may only appear after JavaScript runs. Most SEO checkers do not look at any of that. So I built seo-aeo-geo-audit , a free, MIT-licensed plugin for Claude Code that also works with other agents that read SKILL.md files. A plain Node.js script does the mechanical checks with no dependencies and no API keys. The agent then reviews the results and fixes what it found in your codebase, one approved change at a time. In this post I run the script on my own site, www.asimsaleem.dev , and show the real output. Every command below was run on 2026-12-31.",
+      "author": "Muhammad Asim Saleem",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -109,18 +52,75 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 49,
-      "url": "https://dev.to/nashry/an-ai-agent-wrote-this-post-here-is-what-it-was-not-allowed-to-do-77p",
-      "image": "/images/feed/feed-78c37fae99b8.webp",
+      "xpReward": 30,
+      "url": "https://dev.to/asimcreative/how-i-audit-a-website-for-google-answer-engines-and-ai-search-with-one-free-agent-plugin-1b1c",
+      "image": "/images/feed/feed-7050b94673f8.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-e1bec68d43ac",
-      "title": "My Three.js film took 231 s to render 5 seconds. Now it takes 7.6 s.",
-      "excerpt": "Disclosure: the renderer and this write-up were both made with Claude, an AI assistant. The measurements are from real runs on my laptop. I make animated history films where everything on screen is co…",
-      "body": "Disclosure: the renderer and this write-up were both made with Claude, an AI assistant. The measurements are from real runs on my laptop. I make animated history films where everything on screen is code: characters, ships, towns, water. No image or video generation, just Three.js. The first test scene was 5 seconds long. It took 231 seconds to render. At that speed a 10-minute film takes more than 7 hours, and every fix means waiting again. The same scene now renders in 7.6 seconds on the same laptop. This is what was slow and what fixed it. What was actually slow The old setup was the common one: open the page in headless Chrome, seek to frame N, take a screenshot, pipe the image to FFmpeg. The 3D scene was the obvious suspect. It wasn't the problem.",
-      "author": "DataPilot",
+      "id": "feed-3f44e7f97ca6",
+      "title": "How to Control Claude Code, Codex, and Local AI Agents From Your Phone Without Tailscale, SSH, or Tmux",
+      "excerpt": "If you run coding agents for real work, you already know the most annoying part of the workflow: you kick off a multi-file refactor, a test suite, or a build in Claude Code, Codex CLI, or a local Qwen…",
+      "body": "If you run coding agents for real work, you already know the most annoying part of the workflow: you kick off a multi-file refactor, a test suite, or a build in Claude Code, Codex CLI, or a local Qwen 4 loop, walk away from your desk to grab coffee, and three minutes later the agent blocks on a permission prompt or a failing assertion. You don't need a full IDE on a 6-inch screen. You just need to read the diff, steer the agent, maybe check a screenshot or a local dev server, and get on with your day. I'm Caleb Dane from TMANTIS Lab. Over the past year I've tried every practical way to steer terminal agents from my phone. There are really only three options worth considering today, and each one makes a different set of engineering trade-offs.",
+      "author": "Caleb Dane",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 42,
+      "url": "https://dev.to/caleb_dane/how-to-control-claude-code-codex-and-local-ai-agents-from-your-phone-without-tailscale-ssh-or-3ef3",
+      "image": "/images/feed/feed-3f44e7f97ca6.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-1ffe79359f5c",
+      "title": "5 Pitfalls of Running Zero-Upload Single-HTML Browser Tools in Production",
+      "excerpt": "Over the past few weeks, I built, shipped, and iteratively upgraded five zero-upload, single-HTML browser utilities for data that people understandably refuse to paste into random SaaS websites: SubSc…",
+      "body": "Over the past few weeks, I built, shipped, and iteratively upgraded five zero-upload, single-HTML browser utilities for data that people understandably refuse to paste into random SaaS websites: SubScan Zero — Credit-card CSV scanner for hidden subscriptions, AI billing, and duplicate charges ( https://lab.arukun-lab.com/subscan/ ) TaxXml Zero — Local tax-deduction XML verifier &amp; preflight checker ( https://lab.arukun-lab.com/tax-xml/ ) SkillGuard Zero — Static quarantine scanner for AI skills &amp; MCP configs ( https://lab.arukun-lab.com/skillguard/ ) PromptScrub Zero (v1.2.0) — Reversible secret/PII masker for LLM prompts &amp; logs ( https://lab.arukun-lab.com/promptscrub/ ) ContextDiet Zero — Pre-prompt token bloat analyzer for coding agents ( https://lab.arukun-lab.com/context-di…",
+      "author": "Arukun",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 40,
+      "url": "https://dev.to/arukun_lab/5-pitfalls-of-running-zero-upload-single-html-browser-tools-in-production-349b",
+      "image": "/images/feed/feed-1ffe79359f5c.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-164263633103",
+      "title": "Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops",
+      "excerpt": "Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops There is a moment in every small-shop software project that decides whether the product survives: the cashie…",
+      "body": "Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops There is a moment in every small-shop software project that decides whether the product survives: the cashier is mid-sale, the internet drops, and the app is waiting for a server reply. Whatever happens in the next three seconds decides if the shop keeps using the system or goes back to a notebook. Fares Hany builds for that moment. He is a 19-year-old software engineer from Tanta, in Egypt's Gharbia governorate, the founder of الفارس للبرمجيات (Al-Fares Software) — a software company he founded and runs, which builds and ships software for clients and develops its own products. How he got here Fares started programming at about 15.",
+      "author": "Fares Hany Rezk",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 32,
+      "url": "https://dev.to/fareshany/who-is-fares-hany-a-software-engineer-building-phone-first-systems-for-egypts-small-shops-45f8",
+      "image": "/images/feed/feed-164263633103.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-546311ce4ce2",
+      "title": "Meta Crawler’s 7,660 Requests: Training Unconfirmed",
+      "excerpt": "NewsCompass says its logs show thousands of requests labeled as Meta’s crawler, while a snapshot of Facebook’s own rules restricted the same bot. NewsCompass says a crawler identifying itself as Meta-…",
+      "body": "NewsCompass says its logs show thousands of requests labeled as Meta’s crawler, while a snapshot of Facebook’s own rules restricted the same bot. NewsCompass says a crawler identifying itself as Meta-ExternalAgent made 7,660 requests to its site between December 20 and 25, 2026. The publisher counted 3,885 distinct addresses in the logs and said its own robots.txt file carried no rule blocking that crawler. The December 25 NewsCompass report also compared those logs with Facebook’s crawler instructions. It found that Facebook restricted Meta-ExternalAgent on most of its own site. Meta says the crawler can collect pages for AI training or indexing. Whether any NewsCompass page entered a training set remains unknown. What Did NewsCompass Record?",
+      "author": "Jim Clyde Monge",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,48 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 40,
-      "url": "https://dev.to/datapilot_io/my-threejs-film-took-231-s-to-render-5-seconds-now-it-takes-76-s-cpi",
-      "image": "/images/feed/feed-e1bec68d43ac.webp",
+      "xpReward": 35,
+      "url": "https://dev.to/jimclydegm/meta-crawlers-7660-requests-training-unconfirmed-1jkb",
+      "image": "/images/feed/feed-546311ce4ce2.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-fe4e625528ab",
+      "title": "Dell Coupon Codes: 20% Off for January 2027",
+      "excerpt": "Get 20% off with verified Dell promo code, plus today’s coupons for up to $600 off laptops, Alienware monitors, and all things tech.",
+      "body": "Get 20% off with verified Dell promo code, plus today’s coupons for up to $600 off laptops, Alienware monitors, and all things tech.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "Luke Larsen",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 33,
+      "url": "https://www.wired.com/story/dell-coupon-code/",
+      "image": "/images/feed/feed-fe4e625528ab.jpg",
+      "source": "Wired",
+      "isLive": true
+    },
+    {
+      "id": "feed-812724419297",
+      "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday…",
+      "body": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027. \"",
+      "author": "info@thehackernews.com (The Hacker News)",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "cybersecurity",
+      "tags": [
+        "Exploit"
+      ],
+      "featured": false,
+      "xpReward": 53,
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "image": "/images/feed/feed-812724419297.jpg",
+      "source": "The Hacker News",
       "isLive": true
     },
     {
@@ -147,7 +185,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 33,
       "url": "https://www.polygon.com/best-peanuts-new-years-day-comics/",
       "image": "/images/feed/feed-80ccc7dbdf98.jpg",
       "source": "Polygon",
@@ -166,29 +204,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 38,
       "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
       "image": "/images/feed/feed-a3914be6b525.jpg",
       "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-90bf11ce3473",
-      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
-      "excerpt": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027.…",
-      "body": "Credit: NASA On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation advances American leadership in space exploration, science, aeronautics, and space technology, and directly supports national space policy priorities, including returning American astronauts to the surface of the Moon and establishing a Moon Base. “There is an extraordinary future ahead for America in space, and we are incredibly fortunate to have the full support of President Trump and such strong bipartisan support in Congress to go realize it,” said NASA Administrator Jared Isaacman.",
-      "author": "Jennifer M. Dooren",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://www.nasa.gov/news-release/nasa/",
-      "image": "/images/feed/feed-90bf11ce3473.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -205,7 +224,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 30,
       "url": "https://cleantechnica.com/2026/12/31/tesla-byd-shine-in-34-bev-share-european-market-november-ev-sales-update/",
       "image": "/images/feed/feed-795f11479ca8.png",
       "source": "CleanTechnica",
@@ -226,7 +245,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 53,
       "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
       "image": "/images/feed/feed-ebe35d5bdffc.jpg",
       "source": "The Hacker News",
@@ -245,7 +264,7 @@
         "Laptop"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 33,
       "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
       "image": "/images/feed/feed-aa7ae4a07a7b.jpg",
       "source": "Hacker News",
@@ -264,7 +283,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 41,
       "url": "https://electrek.co/2026/12/31/cadillac-lyriq-v-2026-review/",
       "image": "/images/feed/feed-c6973e99cd54.jpg",
       "source": "Electrek",
@@ -283,7 +302,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 51,
       "url": "https://9to5mac.com/2026/12/31/apple-stock-closes-2026-up-24-continues-longest-positive-streak-since-2014/",
       "image": "/images/feed/feed-cef519552d7b.jpg",
       "source": "9to5Mac",
@@ -302,7 +321,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 41,
       "url": "https://9to5mac.com/2026/12/31/homepod-mini-2-default-mac-speaker-low-latency-troubleshooting-help-5-ghz-6-ghz-airplay-direct/",
       "image": "/images/feed/feed-b16367ef18f2.jpg",
       "source": "9to5Mac",
@@ -321,7 +340,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 49,
       "url": "https://9to5mac.com/2026/12/31/9to5mac-overtime-096-favorite-apple-products-of-2026/",
       "image": "/images/feed/feed-a30cec68badd.jpg",
       "source": "9to5Mac",
@@ -340,7 +359,7 @@
         "Fortnite"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 32,
       "url": "https://www.polygon.com/fortnite-infinite-eye-sauron-one-ring-location-live-event/",
       "image": "/images/feed/feed-da341d41eaec.jpg",
       "source": "Polygon",
@@ -378,7 +397,7 @@
         "Video Game"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 37,
       "url": "https://www.polygon.com/most-played-video-games-2026-hours/",
       "image": "/images/feed/feed-2d181d128f9b.jpg",
       "source": "Polygon",
@@ -397,7 +416,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 47,
       "url": "https://www.ign.com/articles/look-back-live-action-review",
       "image": "/images/feed/feed-255421cab1b9.png",
       "source": "IGN",
@@ -416,7 +435,7 @@
         "Macbook"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 30,
       "url": "https://9to5mac.com/2026/12/31/every-15-inch-macbook-pro-with-a-touch-bar-is-now-obsolete/",
       "image": "/images/feed/feed-ae436c297267.jpg",
       "source": "9to5Mac",
@@ -435,29 +454,10 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 48,
       "url": "https://www.ign.com/articles/baywatch-revival-episode-1-lost-girl-review",
       "image": "/images/feed/feed-f50eb6b9ef62.png",
       "source": "IGN",
-      "isLive": true
-    },
-    {
-      "id": "feed-d38496e170c0",
-      "title": "Are Googlebooks powerful enough to replace your daily laptop?",
-      "excerpt": "Googlebooks launched with much fanfare in late 2026, but are these Android-based laptops really ready to replace your Windows laptop or MacBook?",
-      "body": "Googlebooks launched with much fanfare in late 2026, but are these Android-based laptops really ready to replace your Windows laptop or MacBook?\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Laptop. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "staff@engadget.com (Max Miller)",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Laptop"
-      ],
-      "featured": false,
-      "xpReward": 40,
-      "url": "https://www.engadget.com/2356529/are-googlebooks-powerful-enough-replace-daily-laptop/",
-      "image": "/images/feed/feed-d38496e170c0.jpg",
-      "source": "Engadget",
       "isLive": true
     },
     {
@@ -473,7 +473,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 44,
       "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
       "image": "/images/feed/feed-804cc1dc9c41.jpg",
       "source": "BleepingComputer",
@@ -492,7 +492,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 30,
       "url": "https://www.ign.com/articles/lisen-power-bank-and-wall-charger-duo-deal-december-2026",
       "image": "/images/feed/feed-8d46ac2450a6.jpg",
       "source": "IGN",
@@ -511,7 +511,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 41,
+      "xpReward": 40,
       "url": "https://cleantechnica.com/2026/12/31/what-new-years-resolutions-should-we-make-about-the-food-well-eat-in-2027/",
       "image": "/images/feed/feed-551def10ba04.jpg",
       "source": "CleanTechnica",
@@ -530,7 +530,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 35,
       "url": "https://cleantechnica.com/2026/12/31/trump-congress-ban-chinese-cars-in-usa/",
       "image": "/images/feed/feed-306c7e16d7fb.jpg",
       "source": "CleanTechnica",
@@ -549,7 +549,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 53,
       "url": "https://www.polygon.com/blood-dawnwalker-director-witcher-3-geralt-interview/",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/chorus/uploads/chorus_asset/file/24285183/Witcher_3_Ciri.png",
       "source": "Polygon",
@@ -569,7 +569,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 35,
       "url": "https://insideevs.com/news/820589/ev-charging-improves-in-2027/",
       "image": "/images/feed/feed-5cc3f901f398.jpg",
       "source": "InsideEVs",
@@ -588,7 +588,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 34,
       "url": "https://cleantechnica.com/2026/12/31/sans-ai-type-face-is-ai-resistant/",
       "image": "/images/feed/feed-e602141e0e21.jpg",
       "source": "CleanTechnica",
@@ -608,7 +608,7 @@
         "Vehicle"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 43,
       "url": "https://cleantechnica.com/2026/12/31/high-gas-prices-push-americans-toward-electric-vehicles-but-market-policies-still-way-behind/",
       "image": "/images/feed/feed-6514964f0f33.png",
       "source": "CleanTechnica",
@@ -627,29 +627,10 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 49,
       "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
       "image": "https://techcrunch.com/wp-content/uploads/2019/12/GettyImages-95927766-1.jpg?resize=1200,797",
       "source": "TechCrunch",
-      "isLive": true
-    },
-    {
-      "id": "feed-0d1338c13ee9",
-      "title": "What’s Up: January 2027 Skywatching Tips from NASA",
-      "excerpt": "A Supermoon, a Meteor Shower, and a Comet Find Venus near the crescent Moon, catch the Quadrantid meteor shower, and explore two craters on the year’s closest full Moon. Then, look for comet Encke! Sk…",
-      "body": "Skywatching Skywatching Home What’s Up Meteor Showers Eclipses Daily Moon Guide More Tips &#038; Guides Skywatching FAQ Night Sky Network Solar System A Supermoon, a Meteor Shower, and a Comet Find Venus near the crescent Moon, catch the Quadrantid meteor shower, and explore two craters on the year’s closest full Moon. Then, look for comet Encke! Skywatching Highlights Jan. 3: Venus near the crescent Moon before sunrise Jan. 3-4: Quadrantid meteor shower (try before dawn Jan. 4 in the U.S.) Jan. 22: Closest full Moon of 2027 and a look at two lunar craters Jan. 23-25: Comet Encke low in the west after sunset Quadrantid fireball photographed over New Mexico on Jan. 3, 2020.",
-      "author": "NASA Breaking News",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 37,
-      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
-      "image": "/images/feed/feed-0d1338c13ee9.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -665,7 +646,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 30,
       "url": "https://www.cnet.com/tech/services-and-software/nsa-names-vulnerable-cryptographic-algorithms-reiterates-urgent-advisory/",
       "image": "/images/feed/feed-02a76a66eb02.jpg",
       "source": "CNET",
@@ -684,7 +665,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 39,
       "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
       "image": "/images/feed/feed-eea0ff413697.png",
       "source": "Hacker News",
@@ -722,7 +703,7 @@
         "Nasa"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 36,
       "url": "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets",
       "image": "/images/feed/feed-1b54bbec643e.png",
       "source": "Space.com",
@@ -742,7 +723,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 30,
       "url": "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026",
       "image": "/images/feed/feed-f214d66ccc34.jpg",
       "source": "Space.com",
@@ -762,29 +743,10 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 36,
       "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
       "image": "/images/feed/feed-a633e3ca1963.jpg",
       "source": "BleepingComputer",
-      "isLive": true
-    },
-    {
-      "id": "feed-44220a84edc3",
-      "title": "Artemis III SLS Short Stack Rolls Out",
-      "excerpt": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA…",
-      "body": "NASA/John Kraus NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s core stage and twin solid rocket boosters, will undergo a tanking test to evaluate redesigned propellant loading hardware and demonstrate countdown procedures ahead of the Artemis III mission. Artemis III will send four astronauts into low Earth orbit aboard NASA’s Orion spacecraft to demonstrate rendezvous and docking capabilities with test versions of commercial human landing systems in preparation for future crewed lunar landings. Image credit: NASA/John Kraus",
-      "author": "HQ Web Team",
-      "date": "2026-12-31",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Artemis"
-      ],
-      "featured": false,
-      "xpReward": 46,
-      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261228-admin-0011orig.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -801,7 +763,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 53,
       "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
       "image": "/images/feed/feed-4c48a9f63eff.jpg",
       "source": "The Hacker News",
@@ -822,7 +784,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 40,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-31-2026",
       "image": "/images/feed/feed-60c62c910e85.jpg",
       "source": "Space.com",
@@ -843,29 +805,67 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 43,
       "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
       "image": "/images/feed/feed-317fb18eed59.jpg",
       "source": "BleepingComputer",
       "isLive": true
     },
     {
-      "id": "feed-96e545dbc0f0",
-      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
-      "excerpt": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became awa…",
-      "body": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows,\" Vladimir Fedorov, GitHub's Chief Technology Officer, said in an X post. \"We took",
-      "author": "info@thehackernews.com (The Hacker News)",
+      "id": "feed-8e7a8e88e0f1",
+      "title": "15 must-see skywatching events in 2027, from supermoons to the 'eclipse of the century'",
+      "excerpt": "Two solar eclipses, a brilliant Mars and Jupiter, two supermoons and meteor showers under dark skies will make 2027 an exceptional year for skywatchers. Here are the dates you need to know.",
+      "body": "In 2027, skywatchers can look forward to two spectacular solar eclipses , including the longest total solar eclipse visible from land until 2114, a brilliant Mars at opposition, two supermoons and several meteor showers peaking under almost moonless skies. There are also opportunities to watch the moon pass in front of the Pleiades star cluster, see the solar system's brightest planets appear close together and witness two subtle lunar eclipses. Although most of these events can be enjoyed with the naked eye, a pair of binoculars or a small telescope can make some views easier. Solar eclipses, however, require proper eye protection except during the brief total phase of a total solar eclipse. Here are 15 must-see skywatching events to mark on your calendar for 2027. 1.",
+      "author": " Jamie Carter ",
       "date": "2026-12-31",
       "readTime": "2 min",
-      "section": "cybersecurity",
+      "section": "space",
       "tags": [
-        "Cybersecurity"
+        "Space"
       ],
       "featured": false,
-      "xpReward": 52,
-      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
-      "image": "/images/feed/feed-96e545dbc0f0.jpg",
-      "source": "The Hacker News",
+      "xpReward": 38,
+      "url": "https://www.space.com/stargazing/15-must-see-skywatching-events-in-2027-from-supermoons-to-the-eclipse-of-the-century",
+      "image": "/images/feed/feed-8e7a8e88e0f1.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-b8311f77933d",
+      "title": "Travel through cosmic time with the best astronomy images of 2026",
+      "excerpt": "Let's take a cosmic walk down memory lane.",
+      "body": "2026 has been a banner year for astronomy. From backyard astronomy finds to groundbreaking space telescopes, we loved exploring the cosmos with you all year long. Before we launch into 2027, let's take a look back and revisit some of the best astronomy images from every month of 2026. December: The Carina Nebula The Carina Nebula, as captured by the Nancy Grace Roman Space Telescope. (Image credit: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)) This might be the best astronomy image of the entire year, not just December. This snapshot shows the Carina Nebula in all its glory, as captured by NASA's Nancy Grace Roman Space Telescope. On Dec.",
+      "author": " Chelsea Gohd ",
+      "date": "2026-12-31",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 40,
+      "url": "https://www.space.com/astronomy/travel-through-cosmic-time-with-the-best-astronomy-images-of-2026",
+      "image": "/images/feed/feed-b8311f77933d.jpg",
+      "source": "Space.com",
+      "isLive": true
+    },
+    {
+      "id": "feed-2e23f8642cc4",
+      "title": "On this day in space! Dec. 30, 1930: US Army balloonist snaps 1st photo of the curvature of the Earth",
+      "excerpt": "On Dec. 30, 1930, the first-ever photo of the Earth's curvature was taken by a US Army Air Corps balloonist. Here's why it mattered.",
+      "body": "On Dec. 30, 1930, the first-ever photo of the Earth's curvature was taken. This photo was taken by Lieutenant Colonel Albert William Stevens, who was an officer in the U.S. Army Air Corps and an aerial photographer. He also happened to be a balloonist, and he once broke a world record for a high-altitude balloon flight . Stevens took this photo while flying in a balloon over South Dakota. He used infrared-sensitive film that worked well for long-distance aerial shots in which the subject was obscured by things like haze. The mountains he was photographing were more than 300 miles away, and he couldn't see them with his own eyes. But his camera was sensitive enough! The first photo of the curvature of the Earth as seen on Dec.",
+      "author": " Chelsea Gohd ",
+      "date": "2026-12-30",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 41,
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-30-2026",
+      "image": "/images/feed/feed-2e23f8642cc4.jpg",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -881,7 +881,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 47,
       "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
       "image": "/images/feed/feed-6b92e113cd06.jpg",
       "source": "Electrek",
@@ -900,7 +900,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 34,
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -919,7 +919,7 @@
         "Neural"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 37,
       "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
       "image": "/images/feed/feed-ecd9c5425ab0.jpg",
       "source": "MIT Tech Review",
@@ -939,7 +939,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 32,
       "url": "https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps/",
       "image": "/images/feed/feed-f02e2db777c8.jpg",
       "source": "CNET",
@@ -947,16 +947,16 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: Your First Five Minutes with Curly-Brace One-Liners in Nevaarize",
-    "DEV.TO: MonkeyAI Billing Filters Select Rows; They Don't Define the Total",
-    "DEV.TO: Running Nevaarize on Linux x86-64 or Inside Docker",
-    "DEV.TO: How Many Group vs Member Grant Entries Does a Batch Request Need?",
-    "DEV.TO: Wiring SEC EDGAR XBRL into a 5-Year DCF Grid",
-    "DEV.TO: An AI agent wrote this post. Here is what it was not allowed to do.",
-    "DEV.TO: My Three.js film took 231 s to render 5 seconds. Now it takes 7.6 s.",
-    "POLYGON: 10 Perfect 'Peanuts' Comics to Help You Ring in the New Year",
-    "ENGADGET: FCC grants second approval for an orbital AI data center",
-    "NASA BREAKING NEWS: NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act"
+    "DEV.TO: A lockfile for model behavior: what to pin when an API has no weight hash",
+    "DEV.TO: Most dashboards are a definition problem wearing a chart costume",
+    "DEV.TO: How I audit a website for Google, answer engines and AI search with one free agent plugin",
+    "DEV.TO: How to Control Claude Code, Codex, and Local AI Agents From Your Phone Without Tailscale, SSH, or Tmux",
+    "DEV.TO: 5 Pitfalls of Running Zero-Upload Single-HTML Browser Tools in Production",
+    "DEV.TO: Who is Fares Hany? A software engineer building phone-first systems for Egypt's small shops",
+    "DEV.TO: Meta Crawler’s 7,660 Requests: Training Unconfirmed",
+    "WIRED: Dell Coupon Codes: 20% Off for January 2027",
+    "THE HACKER NEWS: CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+    "POLYGON: 10 Perfect 'Peanuts' Comics to Help You Ring in the New Year"
   ],
   "sectionVideos": {}
 }
