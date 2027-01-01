@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2027-01-01T16:11:50.790Z",
+  "fetchedAt": "2027-01-01T17:12:23.858Z",
   "articles": [
     {
-      "id": "feed-39bbdfb66708",
-      "title": "Cómo modularizar una app iOS sin frenar las entregas",
-      "excerpt": "Tienes que cambiar el texto de un botón de pagos. Haces el cambio, compilas y ves que Xcode también reconstruye parte del checkout. Al abrir el pull request, dos equipos más necesitan revisar el archi…",
-      "body": "Tienes que cambiar el texto de un botón de pagos. Haces el cambio, compilas y ves que Xcode también reconstruye parte del checkout. Al abrir el pull request, dos equipos más necesitan revisar el archivo. ¿Por dónde empezarías a separar esa app? Yo empezaría por repetir ese cambio y medirlo. Después de extraer el primer módulo, quiero poder repetir la misma prueba y saber si el trabajo valió la pena. 1. Mide un cambio de verdad Elige una pantalla que el equipo toque con frecuencia. En la misma máquina, con la misma configuración y después de una primera compilación, haz varias veces un cambio pequeño. Guarda la mediana del tiempo de compilación incremental y anota qué targets se vuelven a compilar. Mira también cuánto tarda un cambio en pasar por CI.",
-      "author": "Dambert Muñoz",
+      "id": "feed-63dc78e1d5f9",
+      "title": "Zero-downtime deployments with Docker Compose",
+      "excerpt": "Originally published on the OpsCrew blog. TL;DR docker compose up -d stops the old container before the new one answers, which in our test cost 8 failed requests out of 1,225 over about five seconds.…",
+      "body": "Originally published on the OpsCrew blog . TL;DR docker compose up -d stops the old container before the new one answers, which in our test cost 8 failed requests out of 1,225 over about five seconds. Run two copies of the app as two Compose services, put Caddy in front with an active health check and lb_try_duration , and update one copy at a time. Under constant load, three updates with this setup served 11,226, 21,534 and 21,218 requests with none failing; without lb_try_duration , 145 of 10,282 failed. A release that fails its health check stops the rollout while the other copy keeps serving the old version, and rolling back is running the script with the previous tag.",
+      "author": "Mihailo Popović",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -14,75 +14,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 33,
-      "url": "https://dev.to/dambertmunoz/como-modularizar-una-app-ios-sin-frenar-las-entregas-bdp",
-      "image": "/images/feed/feed-39bbdfb66708.webp",
+      "xpReward": 37,
+      "url": "https://dev.to/softzer0/zero-downtime-deployments-with-docker-compose-ebd",
+      "image": "/images/feed/feed-63dc78e1d5f9.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-a87523cddd24",
-      "title": "Why Long Contexts Blow Up a 24 GB GPU (Real GQA/MLA Math + Interactive 3D VRAM Calculator)",
-      "excerpt": "Why Long Contexts Blow Up a 24 GB GPU (Real GQA/MLA Math + Interactive 3D VRAM Calculator) You download a 4-bit quantized model that fits easily in 5 GB — then stretch the chat context and hit CUDA OO…",
-      "body": "Why Long Contexts Blow Up a 24 GB GPU (Real GQA/MLA Math + Interactive 3D VRAM Calculator) You download a 4-bit quantized model that fits easily in 5 GB — then stretch the chat context and hit CUDA OOM. Nothing is broken. Weights were never the whole bill. VRAM holds weights, the KV cache, and working overhead. Quantization shrinks the first bucket, does almost nothing to the second — and the second grows with every token. Prefill vs. decode: two completely different bottlenecks Inference runs in two phases, and they stress hardware in opposite ways. Prefill processes your whole prompt at once — every token through every layer in parallel, as big matrix-matrix multiplies. This phase is compute-bound : time-to-first-token depends on raw FLOPs.",
-      "author": "Matcha",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 38,
-      "url": "https://dev.to/warmmatcha25/why-long-contexts-blow-up-a-24-gb-gpu-real-gqamla-math-interactive-3d-vram-calculator-5dik",
-      "image": "/images/feed/feed-a87523cddd24.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-f5c88fd40ba8",
-      "title": "Testing the gap between “sent” and “received” in a coding agent terminal",
-      "excerpt": "A phone loses its connection just after you tell a coding agent to create a migration. The Send button comes back. Should you tap it again? I maintain Termexo, an open-source terminal workbench. In 0.…",
-      "body": "A phone loses its connection just after you tell a coding agent to create a migration. The Send button comes back. Should you tap it again? I maintain Termexo , an open-source terminal workbench. In 0.31.1 we had to decide which actions are safe to offer after a disconnect. The tricky part is that two very different outcomes can leave you staring at the same empty screen. Lose the request, then lose the acknowledgement Try this with a disposable session and a harmless prompt. Give each attempt its own marker, such as probe-17 , and ask the agent to echo it without touching any files. Use the original terminal as a second point of observation. Where to interrupt the test What to check after reconnecting Before pressing Send The unsent draft is still available.",
-      "author": "Gemron Guo",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 49,
-      "url": "https://dev.to/gemron_guo_d4c2e5a892fb40/testing-the-gap-between-sent-and-received-in-a-coding-agent-terminal-4323",
-      "image": "/images/feed/feed-f5c88fd40ba8.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-7139527fbc01",
-      "title": "Clean Architecture in ASP.NET Core: A Practical Guide with C# Examples",
-      "excerpt": "As ASP.NET Core applications grow, maintaining a clean and testable codebase becomes increasingly challenging. Business logic starts spreading across controllers, services become tightly coupled to da…",
-      "body": "As ASP.NET Core applications grow, maintaining a clean and testable codebase becomes increasingly challenging. Business logic starts spreading across controllers, services become tightly coupled to databases, and even small changes can affect multiple parts of the application. Imagine having to connect to a database just to test whether a withdrawal amount is valid. Should a simple business rule really depend on a database connection? This is where Clean Architecture comes in. In this article, we will explore Clean Architecture by building a simple bank account withdrawal API using ASP.NET Core, C#, and Entity Framework Core.",
-      "author": "Naimul Karim",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 39,
-      "url": "https://dev.to/naimulkarim/clean-architecture-in-aspnet-core-a-practical-guide-with-c-examples-c50",
-      "image": "/images/feed/feed-7139527fbc01.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-ebf4c1c6053e",
-      "title": "A postmortem is not finished until the next on-call can act on it",
-      "excerpt": "Many postmortems are good documents and bad handoffs. The review meeting ends, the action items go into a tracker, and the open risks stay in the incident channel. The next on-call shift then rediscov…",
-      "body": "Many postmortems are good documents and bad handoffs. The review meeting ends, the action items go into a tracker, and the open risks stay in the incident channel. The next on-call shift then rediscovers them at 3 a.m. Here is the structure I use to connect the write-up to the next shift. Write impact in customer terms, with evidence Start with who was affected and what they experienced. Add the evidence: metrics, support tickets, synthetic checks. If you state a number, say where it came from. If data impact is \"none,\" say how that was checked. One timeline, one timezone, unknowns marked Detection, escalation, mitigation, resolution. Mark unknown times as unknown instead of reconstructing them from memory. A timeline that admits gaps is more useful than one that looks complete.",
-      "author": "Telu0927",
+      "id": "feed-1bcef1d61f7b",
+      "title": "Building a job platform for Uzbekistan with Go, PostgreSQL and React",
+      "excerpt": "In Uzbekistan, most vacancies are still shared in Telegram channels. A post quickly scrolls out of sight, details have to be clarified by phone, and job seekers send the same resume again and again. I…",
+      "body": "In Uzbekistan, most vacancies are still shared in Telegram channels. A post quickly scrolls out of sight, details have to be clarified by phone, and job seekers send the same resume again and again. I'm building UnionJobs to put that whole path in one place: https://unionjobs.uz What it does Job seekers build a resume in 3 steps, apply in one click and chat with employers on the site, so their phone number stays private. Employers post a vacancy in minutes and receive applications with complete resumes. It is free for job seekers. The stack The backend is written in Go with Gin and PostgreSQL. The frontend is React with Tailwind. 13 languages without a heavy bundle The interface is available in 13 languages.",
+      "author": "Davronbek Nazbeddinov",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -91,17 +34,17 @@
       ],
       "featured": true,
       "xpReward": 30,
-      "url": "https://dev.to/reliableandlean/a-postmortem-is-not-finished-until-the-next-on-call-can-act-on-it-22h8",
-      "image": "/images/feed/feed-ebf4c1c6053e.webp",
+      "url": "https://dev.to/davronbek_nazbeddinov/building-a-job-platform-for-uzbekistan-with-go-postgresql-and-react-55nf",
+      "image": "/images/feed/feed-1bcef1d61f7b.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-1bc0c1881d3a",
-      "title": "Retiring My Domain Graveyard: A Solo Dev’s Brutally Honest 2027 Roadmap",
-      "excerpt": "​If you open my domain registrar right now, you’ll find a quiet cemetery of 14 brilliant ideas that never made it past npm create vite@latest ​2026 was the year I mastered the art of productive procra…",
-      "body": "​If you open my domain registrar right now, you’ll find a quiet cemetery of 14 brilliant ideas that never made it past npm create vite@latest ​2026 was the year I mastered the art of productive procrastination. I spent three weeks picking the perfect color palette for an app that had zero backend. I rewrote a working CRUD app in a brand-new framework just because a YouTuber told me my old stack was \"dead.\" And I convinced myself that buying another .dev domain counted as \"making progress.\" ​It was fun, it was chaotic, and honestly? I learned a ton. But for 2027, I’m changing the rules. ​What 2026 Actually Taught Me ​Amidst the chaos of half-built repos, 2026 hammered two hard truths into my brain: ​1. Users don't care about your tech stack.",
-      "author": "Pratyush Ranjan Roul",
+      "id": "feed-0005dcfe8aad",
+      "title": "Real-World Challenges of Deploying Computer Vision Models in Industrial & Edge Environments",
+      "excerpt": "Training a computer vision model that achieves 98% accuracy on a clean benchmark dataset is often the easiest part of an AI project. The real engineering challenge begins when that model leaves the la…",
+      "body": "Training a computer vision model that achieves 98% accuracy on a clean benchmark dataset is often the easiest part of an AI project. The real engineering challenge begins when that model leaves the lab and has to run 24/7 on a factory floor, at a traffic gate, or on custom edge hardware. Across industrial deployments—such as automated production line defect detection and real-time Automatic Number Plate Recognition (ANPR)—the gap between a working prototype and a reliable production system comes down to architecture, constraints, and operational resilience. Here are the key challenges engineers face in the field and practical ways to address them. 1. Environmental Drift: Lighting, Dust, and Vibration Controlled lab images rarely reflect real-world conditions.",
+      "author": "erfan mahigir",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -110,17 +53,74 @@
       ],
       "featured": true,
       "xpReward": 52,
-      "url": "https://dev.to/pratyush_ranjan_roul/retiring-my-domain-graveyard-a-solo-devs-brutally-honest-2027-roadmap-1noe",
-      "image": "/images/feed/feed-1bc0c1881d3a.webp",
+      "url": "https://dev.to/erfan_mahigir/real-world-challenges-of-deploying-computer-vision-models-in-industrial-edge-environments-ba3",
+      "image": "/images/feed/feed-0005dcfe8aad.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-5246b913ee86",
-      "title": "Happy New Year! Turning a Winter Time-Off Project Into WinGet & Chocolatey Releases",
-      "excerpt": "Happy New Year! Everyone seems to have a different way of spending time off work during the winter break. This year, instead of spinning up another throwaway \"AI slop\" side project that gets abandoned…",
-      "body": "Happy New Year! Everyone seems to have a different way of spending time off work during the winter break. This year, instead of spinning up another throwaway \"AI slop\" side project that gets abandoned by February, I decided to revisit two Windows desktop utilities I originally wrote decades ago: WeatherWallpaper (which shifts your wallpaper based on day/night and local temperature) and WinFrost (a focused, single-site desktop app). For years, both lived quietly on GitHub. They worked, I used them, and if you didn’t mind grabbing a release asset manually, you could run them too. Over the break, I gave myself two goals: shrink the maintenance footprint and ship them properly on WinGet and Chocolatey . Both are now live.",
-      "author": "Luke Liukonen",
+      "id": "feed-4923c129dfec",
+      "title": "My VS Code extension packaged nothing, and I blamed the wrong thing",
+      "excerpt": "A while ago I packaged a small VS Code extension, and vsce refused: ERROR Extension entrypoint(s) missing. Make sure these files exist and are included by your \"files\" field in 'package.json': extensi…",
+      "body": "A while ago I packaged a small VS Code extension, and vsce refused: ERROR Extension entrypoint(s) missing. Make sure these files exist and are included by your \"files\" field in 'package.json': extension/out/extension.cjs The file was there. The files field listed it. Adding --no-dependencies made the error go away, so I wrote down a rule, \" vsce 4 under npm 12 collects no files without this flag\", and moved on. When I sat down to turn my notes into this article, I tested each one again. That rule was wrong. With the same tools, a fresh extension packaged perfectly well without the flag. What mattered was the name of a folder. Three asterisks Unless told otherwise, vsce asks npm which folders belong to your extension.",
+      "author": "KGolov",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 46,
+      "url": "https://dev.to/fibber/my-vs-code-extension-packaged-nothing-and-i-blamed-the-wrong-thing-21d4",
+      "image": "/images/feed/feed-4923c129dfec.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-b5f6fe812cb1",
+      "title": "How Overnight Shifts Break Naive Time Math — and a Simple Fix",
+      "excerpt": "Subtracting a start time from an end time sounds trivial until the end time is on the next calendar day. A shift that starts at 10:30 PM and finishes at 6:15 AM does not last negative sixteen hours, y…",
+      "body": "Subtracting a start time from an end time sounds trivial until the end time is on the next calendar day. A shift that starts at 10:30 PM and finishes at 6:15 AM does not last negative sixteen hours, yet that is exactly what naive subtraction on clock values can suggest if you ignore the date change. The overnight rule A practical approach is to convert both times to minutes since midnight, then handle the wrap-around explicitly: Convert the start and end times to minutes (for example, 10:30 PM is 1,350 minutes and 6:15 AM is 375 minutes). Subtract the start from the end: 375 − 1,350 = −975. If the result is negative, add one full day, 1,440 minutes: −975 + 1,440 = 465 minutes. Convert back: 465 minutes is 7 hours and 45 minutes.",
+      "author": "Husnain Ashraf",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 52,
+      "url": "https://dev.to/husnainashraf/how-overnight-shifts-break-naive-time-math-and-a-simple-fix-1cn5",
+      "image": "/images/feed/feed-b5f6fe812cb1.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-645e33411418",
+      "title": "Building the chinese astrology basics engine behind BaziChartLab: true solar time, pillars, and a grounded AI layer",
+      "excerpt": "I'm the developer of BaziChartLab. The chart engine started as a weekend question — can I compute Four Pillars in the browser without a server round-trip — and turned into the piece of the product I t…",
+      "body": "I'm the developer of BaziChartLab. The chart engine started as a weekend question — can I compute Four Pillars in the browser without a server round-trip — and turned into the piece of the product I think most about. If you want the conceptual side first, the site has a plain-language page on chinese astrology basics ; this post is about how the computation actually runs. The input problem: a birth hour is not a birth hour The first thing that breaks a naive implementation is that the hour pillar depends on local solar time, not the clock on the wall. Two corrections matter: longitude offset relative to the standard meridian, and the equation of time (the difference between mean solar time and apparent solar time, which swings by up to about ±16 minutes over the year).",
+      "author": "Jay",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 36,
+      "url": "https://dev.to/jay_bazichartlab/building-the-chinese-astrology-basics-engine-behind-bazichartlab-true-solar-time-pillars-and-a-57ne",
+      "image": "/images/feed/feed-645e33411418.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-c0d6854122a9",
+      "title": "Allowing one pull_request_target workflow unblocks all of them",
+      "excerpt": "The labeler on your public repo runs on pull_request_target, and it stopped in December. Every run ends in startup_failure after zero seconds, with no jobs and no logs, and gh suggests the workflow fi…",
+      "body": "The labeler on your public repo runs on pull_request_target , and it stopped in December. Every run ends in startup_failure after zero seconds, with no jobs and no logs, and gh suggests the workflow file is broken. The file hasn't changed. What changed is GitHub. pull_request_target runs your default branch's workflow with your secrets and a token that can write, even when the pull request comes from a stranger's fork. Since 2 December 2026 GitHub blocks it in public repositories unless an Actions event policy allows it. The advice you'll find, GitHub's own included, is to allow only the workflow file that needs it. Tried on a public repo with two such workflows, that advice fails. The policy named one file, and GitHub started both.",
+      "author": "Theo Calder",
       "date": "2027-01-01",
       "readTime": "2 min",
       "section": "software",
@@ -128,10 +128,86 @@
         "Software"
       ],
       "featured": false,
-      "xpReward": 43,
-      "url": "https://dev.to/liukonen/happy-new-year-turning-a-winter-time-off-project-into-winget-chocolatey-releases-3da9",
-      "image": "/images/feed/feed-5246b913ee86.webp",
+      "xpReward": 53,
+      "url": "https://dev.to/fullstackschool/allowing-one-pullrequesttarget-workflow-unblocks-all-of-them-4m40",
+      "image": "/images/feed/feed-c0d6854122a9.webp",
       "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-6948f41e56d8",
+      "title": "‘Dracula,’ ‘Frankenstein,’ and More Classics Officially Enter the Public Domain in 2027",
+      "excerpt": "Discover the movies, books, and characters entering the U.S. public domain in 2027, including the 1931 films Dracula and Frankenstein.",
+      "body": "It’s the most wonderful time of year, and we’re not talking about it being New Year’s Day . While Jan. 1 usually marks a day of rest after a long year, it's also an important time for creatives everywhere because of Public Domain Day. On this day, copyright expires for older creative works such as books, films, and sound recordings, making it legal for anyone to share, copy, or adapt them without worrying about pesky license fees or, hell, even permission.",
+      "author": "Aimee Hart",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "gaming",
+      "tags": [
+        "Gaming"
+      ],
+      "featured": false,
+      "xpReward": 44,
+      "url": "https://www.polygon.com/public-domain-list-2027/",
+      "image": "/images/feed/feed-6948f41e56d8.jpg",
+      "source": "Polygon",
+      "isLive": true
+    },
+    {
+      "id": "feed-521b6952a348",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "excerpt": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that…",
+      "body": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday , Anthropic wrote that \"Sift doesn't need all this data, and we shouldn't have sent it,\" as reported earlier by Axios and Business Insider . Sift's website says it collects information about how users interact with a platform. The admission comes just days after Anthropic removed a \"Umber Finch\" module from the Claude desktop app that gathered information about users' devices in the background. As reported by Axios , Anthropic recently removed a tool called \"Glistening … Read the full story at The Verge.",
+      "author": "Emma Roth",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "ai",
+      "tags": [
+        "Anthropic"
+      ],
+      "featured": false,
+      "xpReward": 53,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "image": "/images/feed/feed-521b6952a348.jpg",
+      "source": "The Verge",
+      "isLive": true
+    },
+    {
+      "id": "feed-61d82c66c692",
+      "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+      "excerpt": "The breach was discovered on December 15.",
+      "body": "The breach was discovered on December 15.\n\nThis report, published by Engadget, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Gadgets. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Engadget using the link below. GiveMeTech will continue tracking this story as more details emerge.",
+      "author": "staff@engadget.com (Cheyenne MacDonald)",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "gadgets",
+      "tags": [
+        "Gadgets"
+      ],
+      "featured": false,
+      "xpReward": 43,
+      "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+      "image": "/images/feed/feed-61d82c66c692.jpg",
+      "source": "Engadget",
+      "isLive": true
+    },
+    {
+      "id": "feed-dc7a17d547a8",
+      "title": "On this day in space! Jan. 1, 1801: Sicilian astronomer Giuseppe Piazzi discovers dwarf planet Ceres, the largest asteroid in the asteroid belt",
+      "excerpt": "On January 1, 1801, a Sicilian astronomer named Giuseppe Piazzi discovered the dwarf planet Ceres orbiting the sun between Mars and Jupiter. Here's why it mattered.",
+      "body": "On January 1, 1801, a Sicilian astronomer named Giuseppe Piazzi discovered the dwarf planet Ceres orbiting the sun between Mars and Jupiter. At the time, Ceres was considered to be a planet. But after astronomers found more things orbiting in the same region over the next few decades, they demoted Ceres and all those other objects to asteroid status. However, in 2006, the big debate about Pluto's planetary status led astronomers to redefine what it means to be a planet, and Ceres was reclassified as a dwarf planet along with. A detailed image of the dwarf planet Ceres captured by NASA's Dawn spacecraft.",
+      "author": " Hanneke Weitering ",
+      "date": "2027-01-01",
+      "readTime": "2 min",
+      "section": "space",
+      "tags": [
+        "Space"
+      ],
+      "featured": false,
+      "xpReward": 47,
+      "url": "https://www.space.com/space-exploration/on-this-day-in-space-january-1-2027",
+      "image": "/images/feed/feed-dc7a17d547a8.jpg",
+      "source": "Space.com",
       "isLive": true
     },
     {
@@ -147,7 +223,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 48,
       "url": "https://www.space.com/space-exploration/international-space-station/new-years-fireworks-from-space-space-photo-of-the-day-for-jan-1-2027",
       "image": "/images/feed/feed-115f70847165.jpg",
       "source": "Space.com",
@@ -166,7 +242,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 35,
       "url": "https://www.polygon.com/best-science-fiction-fantasy-tv-shows-2026/",
       "image": "/images/feed/feed-8e1c3b0d8e28.jpg",
       "source": "Polygon",
@@ -187,7 +263,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 42,
       "url": "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
       "image": "/images/feed/feed-47a44243f9f0.jpg",
       "source": "Space.com",
@@ -225,7 +301,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 54,
       "url": "https://9to5mac.com/2027/01/01/security-bite-apple-threat-landscape-review-december/",
       "image": "/images/feed/feed-ffeac8606894.jpg",
       "source": "9to5Mac",
@@ -245,7 +321,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 47,
       "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/",
       "image": "/images/feed/feed-d7534abf14b4.jpg",
       "source": "9to5Mac",
@@ -264,7 +340,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 35,
+      "xpReward": 44,
       "url": "https://www.polygon.com/onslaught-2026-streaming-release-hbo-max/",
       "image": "/images/feed/feed-cf91737699cf.jpg",
       "source": "Polygon",
@@ -283,7 +359,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 43,
       "url": "https://insideevs.com/news/820588/ohio-direct-sales-ease-2027/",
       "image": "/images/feed/feed-83b4486ad1ef.jpg",
       "source": "InsideEVs",
@@ -302,7 +378,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 45,
       "url": "https://www.polygon.com/vindictus-defying-fate-open-beta-details/",
       "image": "/images/feed/feed-0315c8cf8633.jpg",
       "source": "Polygon",
@@ -321,7 +397,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 47,
       "url": "https://9to5mac.com/2027/01/01/heres-everything-new-apple-tv-has-coming-in-january-2/",
       "image": "/images/feed/feed-b0e09d02f25c.jpg",
       "source": "9to5Mac",
@@ -340,7 +416,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 36,
       "url": "https://www.polygon.com/baldurs-gate-3-romance-mod-romantic-pursuits/",
       "image": "/images/feed/feed-0bac85608df5.jpg",
       "source": "Polygon",
@@ -359,7 +435,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 45,
       "url": "https://www.ign.com/articles/final-fantasy-resonance-map-and-guide-your-100-completion-companion",
       "image": "/images/feed/feed-5f3cb829bb86.jpg",
       "source": "IGN",
@@ -378,7 +454,7 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 43,
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "image": "/images/feed/feed-ee6092b28699.jpg",
       "source": "BleepingComputer",
@@ -397,7 +473,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 35,
       "url": "https://www.space.com/stargazing/full-moon-names-for-2027-when-to-see-them-and-how-they-got-their-names",
       "image": "/images/feed/feed-a63364080504.jpg",
       "source": "Space.com",
@@ -416,7 +492,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 49,
       "url": "https://www.theverge.com/tech/1063871/ces-2027-what-to-expect",
       "image": "/images/feed/feed-acb7a8823ace.png",
       "source": "The Verge",
@@ -436,7 +512,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 53,
+      "xpReward": 32,
       "url": "https://insideevs.com/news/820533/glc-epa-ix3-range-test/",
       "image": "/images/feed/feed-e7e3907fc771.jpg",
       "source": "InsideEVs",
@@ -455,7 +531,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 50,
       "url": "https://cleantechnica.com/2027/01/01/china-pushes-local-car-sales-with-revival-of-ev-purchase-rebates/",
       "image": "/images/feed/feed-e3f1fc6871b4.jpg",
       "source": "CleanTechnica",
@@ -475,7 +551,7 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 47,
       "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "image": "/images/feed/feed-52d6acb3ab9b.jpg",
       "source": "The Hacker News",
@@ -494,7 +570,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 39,
       "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
       "image": "/images/feed/feed-619ac23cc23d.png",
       "source": "The Hacker News",
@@ -513,7 +589,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 54,
       "url": "https://www.polygon.com/most-anticipated-games-2027/",
       "image": "/images/feed/feed-d7238dd99946.jpg",
       "source": "Polygon",
@@ -532,7 +608,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 39,
       "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
       "image": "/images/feed/feed-9078b962e74a.jpg",
       "source": "The Hacker News",
@@ -551,29 +627,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 51,
       "url": "https://www.androidauthority.com/phone-link-alternatives-android-windows-integration-3750582/",
       "image": "/images/feed/feed-24785f66fafb.jpg",
       "source": "Android Authority",
-      "isLive": true
-    },
-    {
-      "id": "feed-5ced2b69d564",
-      "title": "37 Years Later, 'Calvin and Hobbes' Still Has the Perfect Response to New Year’s Resolutions",
-      "excerpt": "Two classic Calvin and Hobbes comics from 1989 reveal Bill Watterson’s hilariously cynical take on New Year’s resolutions.",
-      "body": "Calvin is a kid with a lot of opinions. Throughout the 10-year run of Calvin and Hobbes , cartoonist Bill Watterson often used his six-year-old character to deliver thoughtful rants about issues such as the environment, human nature, fate, and even life and death. While it sometimes made Calvin sound older than his years, fans of the strip embraced these comics because they knew Calvin was always a deep thinker , as many kids are, and it gave Calvin a sense of depth and realism. Sure, he loved to jump in a red wagon and ride down a hillside, but his brain might be focused on just how quickly life passes us by.",
-      "author": "Brian VanHooker",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "gaming",
-      "tags": [
-        "Gaming"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.polygon.com/calvin-and-hobbes-new-years-resolutions/",
-      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/08/calvin-and-hobbes.jpg",
-      "source": "Polygon",
       "isLive": true
     },
     {
@@ -589,7 +646,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 41,
       "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
       "image": "/images/feed/feed-35eaa951a6a5.png",
       "source": "The Hacker News",
@@ -608,7 +665,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 33,
+      "xpReward": 40,
       "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
       "image": "/images/feed/feed-7c5e345f7179.jpg",
       "source": "The Hacker News",
@@ -627,7 +684,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 40,
       "url": "https://www.wired.com/story/dell-coupon-code/",
       "image": "/images/feed/feed-fe4e625528ab.jpg",
       "source": "Wired",
@@ -646,7 +703,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 43,
       "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
       "image": "/images/feed/feed-d1bf67eabf8d.jpg",
       "source": "NASA Breaking News",
@@ -665,7 +722,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 51,
       "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
       "image": "/images/feed/feed-8fe0b15b0667.jpg",
       "source": "NASA Breaking News",
@@ -684,29 +741,10 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 42,
       "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
       "image": "/images/feed/feed-a3914be6b525.jpg",
       "source": "Engadget",
-      "isLive": true
-    },
-    {
-      "id": "feed-90bf11ce3473",
-      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
-      "excerpt": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027.…",
-      "body": "Credit: NASA On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation advances American leadership in space exploration, science, aeronautics, and space technology, and directly supports national space policy priorities, including returning American astronauts to the surface of the Moon and establishing a Moon Base. “There is an extraordinary future ahead for America in space, and we are incredibly fortunate to have the full support of President Trump and such strong bipartisan support in Congress to go realize it,” said NASA Administrator Jared Isaacman.",
-      "author": "Jennifer M. Dooren",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "space",
-      "tags": [
-        "Nasa"
-      ],
-      "featured": false,
-      "xpReward": 51,
-      "url": "https://www.nasa.gov/news-release/nasa/",
-      "image": "/images/feed/feed-90bf11ce3473.jpg",
-      "source": "NASA Breaking News",
       "isLive": true
     },
     {
@@ -723,29 +761,10 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 41,
       "url": "https://cleantechnica.com/2026/12/31/tesla-byd-shine-in-34-bev-share-european-market-november-ev-sales-update/",
       "image": "/images/feed/feed-795f11479ca8.png",
       "source": "CleanTechnica",
-      "isLive": true
-    },
-    {
-      "id": "feed-aa7ae4a07a7b",
-      "title": "Keeping SSH keys off my laptop",
-      "excerpt": "",
-      "body": "This report, published by Hacker News, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Laptop. As the situation continues to evolve, professionals and enthusiasts in the consumer technology and devices field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Hacker News using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "taubek",
-      "date": "2027-01-01",
-      "readTime": "2 min",
-      "section": "gadgets",
-      "tags": [
-        "Laptop"
-      ],
-      "featured": false,
-      "xpReward": 30,
-      "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
-      "image": "/images/feed/feed-aa7ae4a07a7b.jpg",
-      "source": "Hacker News",
       "isLive": true
     },
     {
@@ -761,7 +780,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 53,
       "url": "https://electrek.co/2026/12/31/cadillac-lyriq-v-2026-review/",
       "image": "/images/feed/feed-c6973e99cd54.jpg",
       "source": "Electrek",
@@ -799,7 +818,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 43,
+      "xpReward": 30,
       "url": "https://cleantechnica.com/2026/12/31/trump-congress-ban-chinese-cars-in-usa/",
       "image": "/images/feed/feed-306c7e16d7fb.jpg",
       "source": "CleanTechnica",
@@ -818,7 +837,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 40,
       "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
       "image": "https://techcrunch.com/wp-content/uploads/2019/12/GettyImages-95927766-1.jpg?resize=1200,797",
       "source": "TechCrunch",
@@ -837,7 +856,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 49,
       "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
       "image": "/images/feed/feed-6b92e113cd06.jpg",
       "source": "Electrek",
@@ -856,7 +875,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 49,
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -875,7 +894,7 @@
         "Neural"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 36,
       "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
       "image": "/images/feed/feed-ecd9c5425ab0.jpg",
       "source": "MIT Tech Review",
@@ -894,7 +913,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 37,
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00-hero-2026-static-no-months.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
@@ -913,43 +932,24 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 37,
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-mode.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
       "isLive": true
-    },
-    {
-      "id": "feed-61248a9d0bf3",
-      "title": "Get Ready for AI in Your Brain",
-      "excerpt": "AI bros have been talking for years about merging human intelligence and artificial intelligence. Now they want to do it through BCIs.",
-      "body": "AI bros have been talking for years about merging human intelligence and artificial intelligence. Now they want to do it through BCIs.\n\nThis report, published by Wired, touches on a topic that has been gaining momentum across the industry. Key areas highlighted include Ai. As the situation continues to evolve, professionals and enthusiasts in the artificial intelligence and machine learning field are closely watching for downstream effects.\n\nFor the full breakdown, analysis, and expert commentary, head to Wired using the link below. GiveMeTech will continue tracking this story as more details emerge.",
-      "author": "Emily Mullin",
-      "date": "2026-12-29",
-      "readTime": "2 min",
-      "section": "ai",
-      "tags": [
-        "Ai"
-      ],
-      "featured": false,
-      "xpReward": 43,
-      "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
-      "image": "/images/feed/feed-61248a9d0bf3.jpg",
-      "source": "Wired",
-      "isLive": true
     }
   ],
   "breakingNews": [
-    "DEV.TO: Cómo modularizar una app iOS sin frenar las entregas",
-    "DEV.TO: Why Long Contexts Blow Up a 24 GB GPU (Real GQA/MLA Math + Interactive 3D VRAM Calculator)",
-    "DEV.TO: Testing the gap between “sent” and “received” in a coding agent terminal",
-    "DEV.TO: Clean Architecture in ASP.NET Core: A Practical Guide with C# Examples",
-    "DEV.TO: A postmortem is not finished until the next on-call can act on it",
-    "DEV.TO: Retiring My Domain Graveyard: A Solo Dev’s Brutally Honest 2027 Roadmap",
-    "DEV.TO: Happy New Year! Turning a Winter Time-Off Project Into WinGet & Chocolatey Releases",
-    "SPACE.COM: New Year's fireworks from space | Space photo of the day for Jan. 1, 2027",
-    "POLYGON: 10 Best Sci-Fi and Fantasy TV Shows of 2026, Ranked",
-    "SPACE.COM: Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027"
+    "DEV.TO: Zero-downtime deployments with Docker Compose",
+    "DEV.TO: Building a job platform for Uzbekistan with Go, PostgreSQL and React",
+    "DEV.TO: Real-World Challenges of Deploying Computer Vision Models in Industrial & Edge Environments",
+    "DEV.TO: My VS Code extension packaged nothing, and I blamed the wrong thing",
+    "DEV.TO: How Overnight Shifts Break Naive Time Math — and a Simple Fix",
+    "DEV.TO: Building the chinese astrology basics engine behind BaziChartLab: true solar time, pillars, and a grounded AI layer",
+    "DEV.TO: Allowing one pull_request_target workflow unblocks all of them",
+    "POLYGON: ‘Dracula,’ ‘Frankenstein,’ and More Classics Officially Enter the Public Domain in 2027",
+    "THE VERGE: Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+    "ENGADGET: Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach"
   ],
   "sectionVideos": {}
 }
