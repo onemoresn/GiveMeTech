@@ -1,69 +1,12 @@
 {
-  "fetchedAt": "2027-01-02T00:20:54.188Z",
+  "fetchedAt": "2027-01-02T01:14:06.506Z",
   "articles": [
     {
-      "id": "feed-ad818872bf2c",
-      "title": "Why I built a PDF-to-Word & OCR converter in Rust instead of Python",
-      "excerpt": "Most web PDF converters wrap a Python backend around Poppler, Ghostscript, Tesseract, or LibreOffice. That works fine on a long-lived VM, but on scale-to-zero Cloud Run instances it gets painful fast:…",
-      "body": "Most web PDF converters wrap a Python backend around Poppler, Ghostscript, Tesseract, or LibreOffice. That works fine on a long-lived VM, but on scale-to-zero Cloud Run instances it gets painful fast: huge images, slow cold starts, and stray temp files whenever a user closes the tab mid-upload. I wanted to see if the whole pipeline could live in one Rust binary instead, so I built OCRDocx (free, no sign-up, currently in public beta). It takes digital PDFs, crooked scans, or photos and outputs editable .docx , Searchable PDFs, Markdown, or HTML5 without storing uploaded files. How it works under the hood: Digital PDF pages go straight through PDFium for coordinates, fonts, colors, and links without touching OCR.",
-      "author": "vitali84",
-      "date": "2027-01-02",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Python"
-      ],
-      "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/vitali84/why-i-built-a-pdf-to-word-ocr-converter-in-rust-instead-of-python-20m7",
-      "image": "/images/feed/feed-ad818872bf2c.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-61453d4e65c0",
-      "title": "How to answer \"What are your salary expectations?\" on a tech job application",
-      "excerpt": "It's on almost every application form now, often as a required field. Put a number too low and you leave money on the table. Too high and you worry you'll be filtered out. Here's how to answer it calm…",
-      "body": "It's on almost every application form now, often as a required field. Put a number too low and you leave money on the table. Too high and you worry you'll be filtered out. Here's how to answer it calmly, with a number you can defend. Step 1: Find the real range before you answer Many US job postings now include a pay range, and several states require it. Start there. Read the posting. If it lists a range, that's the company telling you what the role is budgeted for. Check public salary data for the same title, level and city. Look at a few sources and take the middle, not the top. Adjust for level. \"Software Engineer II\" and \"Senior Software Engineer\" can be very different numbers at the same company. Write down three numbers: the lowest you'd accept, a realistic target, and a stretch.",
-      "author": "AutoApply.Now",
-      "date": "2027-01-02",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 47,
-      "url": "https://dev.to/autoapplynow/how-to-answer-what-are-your-salary-expectations-on-a-tech-job-application-1gjj",
-      "image": "/images/feed/feed-61453d4e65c0.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-b5103f332b0b",
-      "title": "How MCP Rate Limits Affect Claude and GPT Token Bills",
-      "excerpt": "MCP server rate limits do not change Claude or GPT per-token prices; they change which model requests happen and how much context those requests carry. Providers bill completed requests using reported…",
-      "body": "MCP server rate limits do not change Claude or GPT per-token prices; they change which model requests happen and how much context those requests carry. Providers bill completed requests using reported input and output token counts at the applicable model rates, while a rejected request with no usage record adds no token charge. In the article’s example, using illustrative rates of $2.50 per million input tokens and $10 per million output tokens, a three-request tool loop costs $0.024975. If the MCP server refuses the second tool call and the workflow stops before request three, the bill is $0.012975 because the first two requests were already completed and billed.",
-      "author": "Orion Guo",
-      "date": "2027-01-02",
-      "readTime": "2 min",
-      "section": "software",
-      "tags": [
-        "Software"
-      ],
-      "featured": true,
-      "xpReward": 47,
-      "url": "https://dev.to/mtbdorion/how-mcp-rate-limits-affect-claude-and-gpt-token-bills-4jck",
-      "image": "/images/feed/feed-b5103f332b0b.webp",
-      "source": "Dev.to",
-      "isLive": true
-    },
-    {
-      "id": "feed-f0dec23e6f8b",
-      "title": "API Invoice Dispute Evidence: 4 Checks Against Usage Timeseries After Key Leaks",
-      "excerpt": "A healthtech leaked-key drill needs enough evidence to assign usage to the right tenant, yet retaining every request body makes the evidence store another sensitive system. Resolve that trade-off by p…",
-      "body": "A healthtech leaked-key drill needs enough evidence to assign usage to the right tenant, yet retaining every request body makes the evidence store another sensitive system. Resolve that trade-off by preserving an immutable billing snapshot and its raw usage response, with a small attribution ledger that excludes clinical payloads. Short answer: reconcile API usage invoice disputes by comparing your frozen counters against the platform usage timeseries for the same period and scope. Start with retry double counting and workers absent from your local counter. Those are the first places to investigate. The drill must establish more than successful credential replacement. It must explain which tenant owns each disputed quantity before, during, and after the replacement.",
-      "author": "Rivenor85",
+      "id": "feed-67b599fcb7b4",
+      "title": "How to diff two JSON API responses (and ignore key order)",
+      "excerpt": "Your API returned something different in staging than in production, and diff a.json b.json shows 400 changed lines. Most of them are noise: the same keys in a different order, or a minified file agai…",
+      "body": "Your API returned something different in staging than in production, and diff a.json b.json shows 400 changed lines. Most of them are noise: the same keys in a different order, or a minified file against a pretty one. Here is how to get a diff that only shows what really changed. Why plain text diff fails on JSON JSON objects have no order. {\"a\":1,\"b\":2} and {\"b\":2,\"a\":1} are the same data, but a line diff sees two changes. Whitespace is the same story: one file is minified, the other is indented, and every line is \"different\". So the rule is: normalise first, diff second. Step 1: normalise (sorted keys, fixed indent) With jq , one line does it: jq -S . a.json &gt; a.norm.json jq -S . b.json &gt; b.norm.json diff -u a.norm.json b.norm.json -S sorts keys at every level, and .",
+      "author": "Operator Kits",
       "date": "2027-01-02",
       "readTime": "2 min",
       "section": "software",
@@ -71,18 +14,18 @@
         "Api"
       ],
       "featured": true,
-      "xpReward": 52,
-      "url": "https://dev.to/rivenor85/api-invoice-dispute-evidence-4-checks-against-usage-timeseries-after-key-leaks-43ak",
-      "image": "/images/feed/feed-f0dec23e6f8b.webp",
+      "xpReward": 35,
+      "url": "https://dev.to/operatorkits/how-to-diff-two-json-api-responses-and-ignore-key-order-2757",
+      "image": "/images/feed/feed-67b599fcb7b4.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-b7340a1ab750",
-      "title": "My Three.js game fits in one HTML file. Two thirds of it is music.",
-      "excerpt": "There are five MP3 files in my snowboarding game. Three are songs. One is a volcano. The fifth is a second of silence. I put all five in Ashfall.html. That's the offline version of Ashfall. You open t…",
-      "body": "There are five MP3 files in my snowboarding game. Three are songs. One is a volcano. The fifth is a second of silence. I put all five in Ashfall.html . That's the offline version of Ashfall. You open the file in a browser with WebGL 2 and ride down an erupting volcano on a snowboard. If you see someone stranded on the slope, you can pick them up on the way down. Play Ashfall in your browser · Download Ashfall.html for offline play (v2.0, 13.6 MB) The file in version 2.0 is 13,603,968 bytes. The three songs account for 9,145,281 of them. Turns out it's cheaper to make a volcano erupt than to give it a soundtrack. :-) How much space does a mountain take? Take Crater Basin. It's 3,750 metres long. On a regular run, press R and the bends change.",
-      "author": "Rupert Germann",
+      "id": "feed-2aea689cef63",
+      "title": "Pedido por WhatsApp a despacho con Node-RED: guía práctica sin exponer datos de clientes",
+      "excerpt": "En Automatiza RD automatizamos procesos de pymes en República Dominicana (WhatsApp, cobros, inventario y CRM). Para mostrar cómo trabajamos sin exponer a ningún cliente, abrimos un laboratorio público…",
+      "body": "En Automatiza RD automatizamos procesos de pymes en República Dominicana (WhatsApp, cobros, inventario y CRM). Para mostrar cómo trabajamos sin exponer a ningún cliente, abrimos un laboratorio público con datos ficticios: Repo: https://github.com/automatiza-rd/laboratorio-automatizacion-rd Flujo Node-RED: https://github.com/automatiza-rd/laboratorio-automatizacion-rd/blob/main/node-red/pedido-whatsapp-despacho.json Esta guía explica el patrón, no un caso de cliente. El problema que sí se puede contar Un pedido llega por WhatsApp, alguien lo copia a mano, y despacho trabaja con una versión distinta: falta una cantidad, sobra un producto o nadie sabe si ya salió.",
+      "author": "Abel — Automatiza RD",
       "date": "2027-01-02",
       "readTime": "2 min",
       "section": "software",
@@ -90,18 +33,18 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 30,
-      "url": "https://dev.to/rupertgermann/my-threejs-game-fits-in-one-html-file-two-thirds-of-it-is-music-42g3",
-      "image": "/images/feed/feed-b7340a1ab750.webp",
+      "xpReward": 50,
+      "url": "https://dev.to/abel222209/pedido-por-whatsapp-a-despacho-con-node-red-guia-practica-sin-exponer-datos-de-clientes-17fo",
+      "image": "/images/feed/feed-2aea689cef63.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-5a036c967d26",
-      "title": "CVE-2026-19490: Gateway and AAA scope for NetScaler Defenders",
-      "excerpt": "CVE-2026-19490: Gateway and AAA scope for NetScaler Defenders CVE-2026-19490 affects appliances configured as a Gateway or AAA virtual server. For several newer releases, Citrix also requires a SAML a…",
-      "body": "CVE-2026-19490: Gateway and AAA scope for NetScaler Defenders CVE-2026-19490 affects appliances configured as a Gateway or AAA virtual server. For several newer releases, Citrix also requires a SAML action. The exact branch and build determine which condition applies. Vulnerability overview Citrix classifies CVE-2026-19490 as an authentication bypass using an alternate path (CWE-288). The vendor assigns CVSS v4.0 9.3. CSA describes the issue as allowing a remote unauthenticated attacker to bypass authentication and compromise an affected system, with potential effects on confidentiality, integrity and availability. Check the service role first Citrix says the appliance must be configured as a Gateway (SSL VPN, ICA Proxy, CVPN or RDP Proxy) or an AAA virtual server.",
-      "author": "facilishz",
+      "id": "feed-6eb32457886e",
+      "title": "We thought our app was ready. Only about 80% of the 235 features we checked worked.",
+      "excerpt": "The report said the implementation was complete. No errors. All right, let's try it. I clicked “Create new page.” The menu closed. That was it. True, there were no errors. The app hadn't even tried to…",
+      "body": "The report said the implementation was complete. No errors. All right, let's try it. I clicked “Create new page.” The menu closed. That was it. True, there were no errors. The app hadn't even tried to create a page. So where was the page I'd just asked it to create? This happened in an app we were building last year. I could search for an existing page and open it from that very same menu. I just couldn't create a new one there. On July 4, 2026, we counted 235 things you were supposed to be able to do in the app. We estimated that about 185 of them worked. That's roughly 80%. What counted as a feature? One thing a user could do. Opening an existing page and creating a new one counted as two separate features, even though they shared a menu.",
+      "author": "uehara",
       "date": "2027-01-02",
       "readTime": "2 min",
       "section": "software",
@@ -109,18 +52,75 @@
         "Software"
       ],
       "featured": true,
-      "xpReward": 44,
-      "url": "https://dev.to/facilishz/cve-2026-19490-gateway-and-aaa-scope-for-netscaler-defenders-hh",
-      "image": "/images/feed/feed-5a036c967d26.webp",
+      "xpReward": 51,
+      "url": "https://dev.to/uehara/we-thought-our-app-was-ready-only-about-80-of-the-235-features-we-checked-worked-cpb",
+      "image": "/images/feed/feed-6eb32457886e.webp",
       "source": "Dev.to",
       "isLive": true
     },
     {
-      "id": "feed-e55a9a4d03ae",
-      "title": "How I built SwitchDrop, a Swift macOS client for Sphaira USB transfers",
-      "excerpt": "I built SwitchDrop because I wanted to send a batch of packages from my Mac to my Switch and see which ones still needed attention. It is a native macOS app that works with Sphaira over USB. Games and…",
-      "body": "I built SwitchDrop because I wanted to send a batch of packages from my Mac to my Switch and see which ones still needed attention. It is a native macOS app that works with Sphaira over USB. Games and updates can transfer offline. Optional Switch Control pairing over Wi-Fi lets the app check the installed game before sending DLC. This post explains three decisions behind the transfer flow. The source and transfer notes cover the details. Treat the queue as a plan SwitchDrop accepts NSP, NSZ, XCI and XCZ files, including files in dropped folders. Before transferring, it identifies packages where possible, shows blocked items and lets me remove exact matches from the queue. A filename can suggest a title ID and version, but it does not prove that the file's contents match.",
-      "author": "David Arnal",
+      "id": "feed-c94684ca03ee",
+      "title": "Your Agent Disconnected at Night. Mine Resumed Itself.",
+      "excerpt": "TL;DR: Building tools with an AI coding agent is fast. Keeping a long task alive is the hard part. I fixed three failure points in my Cursor setup — silent disconnects, localization that vanishes afte…",
+      "body": "TL;DR: Building tools with an AI coding agent is fast. Keeping a long task alive is the hard part. I fixed three failure points in my Cursor setup — silent disconnects, localization that vanishes after upgrades, and being locked to built-in models — and the same reliability pattern is now running a 200GB finance workload on one GPU. Failure 1: the task dies quietly You hand a long task to the agent, walk away, and come back to nothing. The network hiccuped or the model session dropped, the task stopped, and nothing restarted it. No error worth reading, just lost hours. My fix is a small toolbox plugin for Cursor that watches for exactly that disconnect and resumes the task on its own. It keeps working while I sleep.",
+      "author": "AI智能体工程师 | Agent Engineer",
+      "date": "2027-01-02",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 34,
+      "url": "https://dev.to/aiinfrastructurelab/your-agent-disconnected-at-night-mine-resumed-itself-1fic",
+      "image": "/images/feed/feed-c94684ca03ee.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-32a60b7e681d",
+      "title": "Validating Belgium and European Peppol Bis 3 Ubl Electronic Invoices Offline in JavaScript",
+      "excerpt": "Belgium's mandatory B2B Peppol e-invoicing law now requires Belgian VAT-registered businesses to issue and receive structured Peppol BIS Billing 3.0 (UBL 2.1 / EN 16931) invoices rather than unstructu…",
+      "body": "Belgium's mandatory B2B Peppol e-invoicing law now requires Belgian VAT-registered businesses to issue and receive structured Peppol BIS Billing 3.0 (UBL 2.1 / EN 16931) invoices rather than unstructured PDFs, with administrative fines ranging from EUR 1,500 to EUR 5,000 for non-compliance. Because B2B invoices contain client pricing, KBO/BCE identifiers, and IBAN details, uploading ERP exports to third-party online validators introduces unnecessary data exposure. Here are the four most common Peppol Access Point rejection errors — and how to pre-validate them offline in zero-dependency JavaScript. 1.",
+      "author": "applecore2002-sketch",
+      "date": "2027-01-02",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Javascript"
+      ],
+      "featured": true,
+      "xpReward": 32,
+      "url": "https://dev.to/applecore2002sketch/validating-belgium-and-european-peppol-bis-3-ubl-electronic-invoices-offline-in-javascript-4pi6",
+      "image": "/images/feed/feed-32a60b7e681d.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-2d7ae530cfd4",
+      "title": "An AI tool call is a proposal, not permission",
+      "excerpt": "A model asks to read note-2. The JSON is valid, the tool name exists, and the explanation sounds reasonable. None of those facts establishes that the current task may read that note. This article is f…",
+      "body": "A model asks to read note-2. The JSON is valid, the tool name exists, and the explanation sounds reasonable. None of those facts establishes that the current task may read that note. This article is for developers connecting an assistant to private data. A small read-only tool keeps identity and task scope on the server, then checks current ownership before returning content. All proposals here are synthetic. No model API is called, and the results are authorization tests rather than a prompt-injection benchmark. Count the read, not just the rejection The fixture below runs the actual readNoteTool three times with an independent store counter per case. Alice may read note-1: one storage read returns the allowed fields.",
+      "author": "Chris Rodriguez",
+      "date": "2027-01-02",
+      "readTime": "2 min",
+      "section": "software",
+      "tags": [
+        "Software"
+      ],
+      "featured": true,
+      "xpReward": 32,
+      "url": "https://dev.to/chriserodriguez/an-ai-tool-call-is-a-proposal-not-permission-1gl",
+      "image": "/images/feed/feed-2d7ae530cfd4.webp",
+      "source": "Dev.to",
+      "isLive": true
+    },
+    {
+      "id": "feed-da25beada76e",
+      "title": "Five bugs a user found in 24 hours — what we fixed and the release gate we built",
+      "excerpt": "A builder on Reddit took a look at our proof-of-spend tool and sent five bugs. None of them was deep cryptography; all of them were the kind that makes a user close the tab and never come back. We fix…",
+      "body": "A builder on Reddit took a look at our proof-of-spend tool and sent five bugs. None of them was deep cryptography; all of them were the kind that makes a user close the tab and never come back. We fixed them the same day and built a gate so the next release can't ship with the same class of defects. The five bugs A $ in an amount silently dropped the row. In the browser spend audit, \"$0.05\" was not a number, the row disappeared, and the summary still said 0 errors . A false all-clear in an audit tool is the worst kind of bug. Now currency symbols and thousands separators are stripped, and skipped rows are counted and shown above the table. The oracle had no before_payment mode. Calling /oracle/evaluate before paying always returned require_approval because there was no receipt yet.",
+      "author": "iamthat",
       "date": "2027-01-02",
       "readTime": "2 min",
       "section": "software",
@@ -129,8 +129,8 @@
       ],
       "featured": false,
       "xpReward": 49,
-      "url": "https://dev.to/david_red/how-i-built-switchdrop-a-swift-macos-client-for-sphaira-usb-transfers-5dhc",
-      "image": "/images/feed/feed-e55a9a4d03ae.webp",
+      "url": "https://dev.to/mrpkk/five-bugs-a-user-found-in-24-hours-what-we-fixed-and-the-release-gate-we-built-368m",
+      "image": "/images/feed/feed-da25beada76e.webp",
       "source": "Dev.to",
       "isLive": true
     },
@@ -147,7 +147,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 42,
       "url": "https://9to5mac.com/2027/01/01/apple-new-year-sale-japan-2027/",
       "image": "/images/feed/feed-696ae6a6c4d7.jpg",
       "source": "9to5Mac",
@@ -166,7 +166,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 32,
       "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
       "image": "/images/feed/feed-cd138b7872ad.jpg",
       "source": "Engadget",
@@ -185,7 +185,7 @@
         "Game"
       ],
       "featured": false,
-      "xpReward": 46,
+      "xpReward": 35,
       "url": "https://www.polygon.com/free-games-right-now-steam-epic-xbox-jan-1-7/",
       "image": "/images/feed/feed-2f1f732a8892.jpg",
       "source": "Polygon",
@@ -204,7 +204,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 32,
       "url": "https://www.polygon.com/new-movies-streaming-this-weekend-netflix-january-1-3/",
       "image": "/images/feed/feed-6940a17f780e.jpg",
       "source": "Polygon",
@@ -223,7 +223,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 41,
       "url": "https://cleantechnica.com/2027/01/01/kehua-tech-ranks-no-1-in-global-pcs-750-kw-shipments-among-chinese-brands-reinforcing-its-strength-in-utility-scale-energy-storage/",
       "image": "/images/feed/feed-79f29b04b9c9.jpg",
       "source": "CleanTechnica",
@@ -242,7 +242,7 @@
         "Hacker"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 50,
       "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
       "image": "/images/feed/feed-2d96de29792e.png",
       "source": "The Verge",
@@ -261,7 +261,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 37,
       "url": "https://www.polygon.com/new-tv-shows-streaming-this-weekend-netflix-january-1-3/",
       "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/thetwin_001-d0db53cfe3758154f1d086a36ec059d6.png",
       "source": "Polygon",
@@ -280,7 +280,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 31,
       "url": "https://9to5mac.com/2027/01/01/homekit-weekly-aqaras-new-smart-lights-bring-adaptive-lighting-indoors-and-out/",
       "image": "/images/feed/feed-81899260abba.jpg",
       "source": "9to5Mac",
@@ -299,7 +299,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 46,
       "url": "https://www.ign.com/articles/sandisk-microsd-express-card-deal-january-2027",
       "image": "/images/feed/feed-89fe240a33be.png",
       "source": "IGN",
@@ -318,7 +318,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 37,
       "url": "https://www.polygon.com/3-sci-fi-masterpieces-netflix-watch-january-2027/",
       "image": "/images/feed/feed-c4b485bba5c8.jpg",
       "source": "Polygon",
@@ -337,7 +337,7 @@
         "Apple Watch"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 53,
       "url": "https://9to5mac.com/2027/01/01/apple-watch-tips-new-years-day-2027/",
       "image": "/images/feed/feed-47244abbc69a.png",
       "source": "9to5Mac",
@@ -356,7 +356,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 35,
       "url": "https://cleantechnica.com/2027/01/01/electric-aircraft-solar-powered-us-army-navy-airforce-marines-drones-votl/",
       "image": "/images/feed/feed-db6df7606ebe.jpg",
       "source": "CleanTechnica",
@@ -375,7 +375,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 38,
       "url": "https://www.polygon.com/public-domain-list-2027/",
       "image": "/images/feed/feed-6948f41e56d8.jpg",
       "source": "Polygon",
@@ -394,7 +394,7 @@
         "Gaming"
       ],
       "featured": false,
-      "xpReward": 30,
+      "xpReward": 45,
       "url": "https://www.ign.com/articles/mattel-reveals-an-epic-lineup-of-dc-comics-figures-for-2027",
       "image": "/images/feed/feed-a54cdb355fbf.jpg",
       "source": "IGN",
@@ -413,7 +413,7 @@
         "Anthropic"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 48,
       "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
       "image": "/images/feed/feed-521b6952a348.jpg",
       "source": "The Verge",
@@ -432,7 +432,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 49,
       "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
       "image": "/images/feed/feed-61d82c66c692.jpg",
       "source": "Engadget",
@@ -451,7 +451,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 50,
+      "xpReward": 32,
       "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
       "image": "/images/feed/feed-9462b29e5b7d.png",
       "source": "Hacker News",
@@ -470,7 +470,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 52,
+      "xpReward": 45,
       "url": "https://www.space.com/space-exploration/on-this-day-in-space-january-1-2027",
       "image": "/images/feed/feed-dc7a17d547a8.jpg",
       "source": "Space.com",
@@ -510,7 +510,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 49,
       "url": "https://www.space.com/space-exploration/missions/artemis-iii-starship-blue-moon-and-more-12-space-missions-to-watch-in-2027",
       "image": "/images/feed/feed-47a44243f9f0.jpg",
       "source": "Space.com",
@@ -529,7 +529,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 47,
       "url": "https://www.space.com/stargazing/venus-mars-and-jupiter-put-on-a-show-this-january-heres-when-to-see-them",
       "image": "/images/feed/feed-5b1e93e1ebd4.jpg",
       "source": "Space.com",
@@ -548,7 +548,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 45,
+      "xpReward": 49,
       "url": "https://9to5mac.com/2027/01/01/security-bite-apple-threat-landscape-review-december/",
       "image": "/images/feed/feed-ffeac8606894.jpg",
       "source": "9to5Mac",
@@ -568,7 +568,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 39,
+      "xpReward": 41,
       "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/",
       "image": "/images/feed/feed-d7534abf14b4.jpg",
       "source": "9to5Mac",
@@ -606,7 +606,7 @@
         "Gadgets"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 46,
       "url": "https://9to5mac.com/2027/01/01/heres-everything-new-apple-tv-has-coming-in-january-2/",
       "image": "/images/feed/feed-b0e09d02f25c.jpg",
       "source": "9to5Mac",
@@ -625,7 +625,7 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 40,
+      "xpReward": 38,
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "image": "/images/feed/feed-ee6092b28699.jpg",
       "source": "BleepingComputer",
@@ -644,7 +644,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 36,
       "url": "https://www.space.com/stargazing/full-moon-names-for-2027-when-to-see-them-and-how-they-got-their-names",
       "image": "/images/feed/feed-a63364080504.jpg",
       "source": "Space.com",
@@ -664,7 +664,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 47,
+      "xpReward": 36,
       "url": "https://insideevs.com/news/820533/glc-epa-ix3-range-test/",
       "image": "/images/feed/feed-e7e3907fc771.jpg",
       "source": "InsideEVs",
@@ -683,7 +683,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 36,
       "url": "https://cleantechnica.com/2027/01/01/china-pushes-local-car-sales-with-revival-of-ev-purchase-rebates/",
       "image": "/images/feed/feed-e3f1fc6871b4.jpg",
       "source": "CleanTechnica",
@@ -703,7 +703,7 @@
         "Exploit"
       ],
       "featured": false,
-      "xpReward": 31,
+      "xpReward": 44,
       "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "image": "/images/feed/feed-52d6acb3ab9b.jpg",
       "source": "The Hacker News",
@@ -722,7 +722,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 48,
+      "xpReward": 38,
       "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
       "image": "/images/feed/feed-619ac23cc23d.png",
       "source": "The Hacker News",
@@ -741,7 +741,7 @@
         "Cybersecurity"
       ],
       "featured": false,
-      "xpReward": 36,
+      "xpReward": 37,
       "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
       "image": "/images/feed/feed-9078b962e74a.jpg",
       "source": "The Hacker News",
@@ -760,7 +760,7 @@
         "Breach"
       ],
       "featured": false,
-      "xpReward": 34,
+      "xpReward": 36,
       "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
       "image": "/images/feed/feed-35eaa951a6a5.png",
       "source": "The Hacker News",
@@ -779,7 +779,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 54,
+      "xpReward": 41,
       "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
       "image": "/images/feed/feed-d1bf67eabf8d.jpg",
       "source": "NASA Breaking News",
@@ -798,7 +798,7 @@
         "Space"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 37,
       "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
       "image": "/images/feed/feed-8fe0b15b0667.jpg",
       "source": "NASA Breaking News",
@@ -818,7 +818,7 @@
         "Ev"
       ],
       "featured": false,
-      "xpReward": 38,
+      "xpReward": 53,
       "url": "https://cleantechnica.com/2026/12/31/tesla-byd-shine-in-34-bev-share-european-market-november-ev-sales-update/",
       "image": "/images/feed/feed-795f11479ca8.png",
       "source": "CleanTechnica",
@@ -837,7 +837,7 @@
         "Cars"
       ],
       "featured": false,
-      "xpReward": 37,
+      "xpReward": 36,
       "url": "https://electrek.co/2026/12/31/cadillac-lyriq-v-2026-review/",
       "image": "/images/feed/feed-c6973e99cd54.jpg",
       "source": "Electrek",
@@ -875,7 +875,7 @@
         "Claude"
       ],
       "featured": false,
-      "xpReward": 42,
+      "xpReward": 51,
       "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
       "image": "/images/feed/feed-6b92e113cd06.jpg",
       "source": "Electrek",
@@ -894,7 +894,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 32,
+      "xpReward": 52,
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800",
       "source": "TechCrunch",
@@ -913,7 +913,7 @@
         "Neural"
       ],
       "featured": false,
-      "xpReward": 51,
+      "xpReward": 47,
       "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
       "image": "/images/feed/feed-ecd9c5425ab0.jpg",
       "source": "MIT Tech Review",
@@ -932,7 +932,7 @@
         "Ai"
       ],
       "featured": false,
-      "xpReward": 44,
+      "xpReward": 33,
       "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
       "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00-hero-2026-static-no-months.max-600x600.format-webp.webp",
       "source": "Google AI Blog",
@@ -940,13 +940,13 @@
     }
   ],
   "breakingNews": [
-    "DEV.TO: Why I built a PDF-to-Word & OCR converter in Rust instead of Python",
-    "DEV.TO: How to answer \"What are your salary expectations?\" on a tech job application",
-    "DEV.TO: How MCP Rate Limits Affect Claude and GPT Token Bills",
-    "DEV.TO: API Invoice Dispute Evidence: 4 Checks Against Usage Timeseries After Key Leaks",
-    "DEV.TO: My Three.js game fits in one HTML file. Two thirds of it is music.",
-    "DEV.TO: CVE-2026-19490: Gateway and AAA scope for NetScaler Defenders",
-    "DEV.TO: How I built SwitchDrop, a Swift macOS client for Sphaira USB transfers",
+    "DEV.TO: How to diff two JSON API responses (and ignore key order)",
+    "DEV.TO: Pedido por WhatsApp a despacho con Node-RED: guía práctica sin exponer datos de clientes",
+    "DEV.TO: We thought our app was ready. Only about 80% of the 235 features we checked worked.",
+    "DEV.TO: Your Agent Disconnected at Night. Mine Resumed Itself.",
+    "DEV.TO: Validating Belgium and European Peppol Bis 3 Ubl Electronic Invoices Offline in JavaScript",
+    "DEV.TO: An AI tool call is a proposal, not permission",
+    "DEV.TO: Five bugs a user found in 24 hours — what we fixed and the release gate we built",
     "9TO5MAC: Apple kicks off New Year sale in Japan with bigger gift cards and free AirTags",
     "ENGADGET: Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
     "POLYGON: Every Free Game on Steam Right Now (Jan. 1-7)"
